@@ -9,11 +9,11 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PlayerAttack _attack;
     [SerializeField] private PlayerVisual _visual;
     [SerializeField] private FieldOfView _fieldOfView;
-    [SerializeField] private PlayerDetection _detection;
+    [SerializeField] private PlayerTargetDetection _targetDetection;
     private List<ulong> _killList = new();
 
     public PlayerStats Stats => _stats;
-    public PlayerDetection Detection => _detection;
+    public PlayerTargetDetection TargetDetection => _targetDetection;
 
     public override void OnNetworkSpawn()
     {
@@ -22,12 +22,12 @@ public class PlayerController : NetworkBehaviour
 
         if (IsOwner)
         {
-            InputActionManager.Instance.ActivatePlayerInputActions();
+            InputActionManager.Instance.ActivatePlayerInputAction();
         }
         else
         {
             _fieldOfView.gameObject.SetActive(false);
-            _detection.gameObject.SetActive(false);
+            _targetDetection.gameObject.SetActive(false);
         }
 
         PlayerDataManager.Instance.RegisterPlayer(OwnerClientId, this);
@@ -42,7 +42,7 @@ public class PlayerController : NetworkBehaviour
 
         if (IsOwner)
         {
-            InputActionManager.Instance.DeactivatePlayerInputActions();
+            InputActionManager.Instance.DeactivateCurrentInputAction();
         }
     }
 
@@ -64,7 +64,7 @@ public class PlayerController : NetworkBehaviour
             if (NetworkManager.Singleton.LocalClient.PlayerObject != null &&
             NetworkManager.Singleton.LocalClient.PlayerObject.TryGetComponent(out PlayerController player))
             {
-                player.Detection.RemoveTarget(transform);
+                player.TargetDetection.RemoveTarget(transform);
             }
         }
     }
