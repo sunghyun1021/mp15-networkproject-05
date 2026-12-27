@@ -416,8 +416,6 @@ GameObject:
   - component: {fileID: 8570056172849207160}
   - component: {fileID: 7515201092150420168}
   - component: {fileID: 8552694380875241960}
-  - component: {fileID: 4205979141819843416}
-  - component: {fileID: 2809553892922843551}
   m_Layer: 6
   m_Name: '[PFB] Player'
   m_TagString: Untagged
@@ -715,28 +713,6 @@ MonoBehaviour:
     m_Bits: 64
   _attackCooldown: 0.2
   _reloadTime: 3
---- !u!114 &4205979141819843416
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4587591357501086540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5634713979f5e4748a1a242706306b7e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAudioListener
-  ShowTopMostFoldoutHeaderGroup: 1
-  _listener: {fileID: 2809553892922843551}
---- !u!81 &2809553892922843551
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4587591357501086540}
-  m_Enabled: 0
 --- !u!1 &5956766774370587714
 GameObject:
   m_ObjectHideFlags: 0
