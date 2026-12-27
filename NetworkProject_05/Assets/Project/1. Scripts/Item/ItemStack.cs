@@ -1,5 +1,5 @@
 
-public class ItemStack
+public struct ItemStack
 {
     public ItemType ItemType;
     public ItemGrade ItemGrade;

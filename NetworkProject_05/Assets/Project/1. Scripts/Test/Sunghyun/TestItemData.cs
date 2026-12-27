@@ -7,7 +7,7 @@ public class TestItemData : MonoBehaviour
     private Helmet _helmet;
     private Vest _vest;
     private Heal _heal;
-    private Bullet _bullet;
+    private Ammo _ammo;
 
     private void Start()
     {
@@ -26,7 +26,7 @@ public class TestItemData : MonoBehaviour
             new Vest(ItemGrade.Epic),
             new Vest(ItemGrade.Legendary),
             new Heal(),
-            new Bullet()
+            new Ammo()
         };
 
         foreach (ICollectable item in items)

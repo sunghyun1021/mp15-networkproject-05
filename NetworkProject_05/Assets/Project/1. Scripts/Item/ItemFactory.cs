@@ -13,8 +13,8 @@ public class ItemFactory
                 return new Vest(grade);
             case ItemType.Heal:
                 return new Heal();
-            case ItemType.Bullet:
-                return new Bullet();
+            case ItemType.Ammo:
+                return new Ammo();
             default:
                 return null;
         }
