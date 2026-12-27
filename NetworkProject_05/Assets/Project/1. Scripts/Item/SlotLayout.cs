@@ -15,6 +15,13 @@ public static class SlotLayout
     
     public const int TOTAL_SLOT = INVENTORY_SLOT_START_INDEX + INVENTORY_SLOT_COUNT;
 
+    public static SlotType GetSlotType(int index)
+    {
+        if (index < QUICK_SLOT_START_INDEX) return SlotType.Equipment;
+        if (index < INVENTORY_SLOT_START_INDEX) return SlotType.QuickSlot;
+        return SlotType.InventorySlot;
+    }
+    
     public static bool CanPlace(ItemStack itemStack, int index)
     {
         if (itemStack.IsEmpty()) return true;
