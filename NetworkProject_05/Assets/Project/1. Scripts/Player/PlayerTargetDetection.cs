@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerDetection : MonoBehaviour
+public class PlayerTargetDetection : MonoBehaviour
 {
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private SphereCollider _collider;

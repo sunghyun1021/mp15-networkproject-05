@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class FieldOfView : MonoBehaviour
 {
-    [SerializeField] private PlayerDetection _detection;
+    [SerializeField] private PlayerTargetDetection _detection;
     [SerializeField] private MeshFilter _viewMeshFilter;
     [SerializeField] private LayerMask _playerLayerMask;
     [SerializeField] private LayerMask _obstacleLayerMask;

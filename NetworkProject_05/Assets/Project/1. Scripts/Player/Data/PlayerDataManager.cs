@@ -71,7 +71,7 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
     {
         foreach (PlayerController player in _playerDictionary.Values)
         {
-            player.Detection.RemoveTarget(targetTransform);
+            player.TargetDetection.RemoveTarget(targetTransform);
         }
     }
 }
