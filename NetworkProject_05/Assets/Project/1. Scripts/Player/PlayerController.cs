@@ -10,7 +10,6 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PlayerVisual _visual;
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private PlayerTargetDetection _targetDetection;
-    private List<ulong> _killList = new();
 
     public PlayerStats Stats => _stats;
     public PlayerTargetDetection TargetDetection => _targetDetection;
@@ -44,13 +43,6 @@ public class PlayerController : NetworkBehaviour
         {
             InputActionManager.Instance.DeactivateCurrentInputAction();
         }
-    }
-
-    [Rpc(SendTo.Everyone)]
-    public void AddKillListRpc(ulong clientId)
-    {
-        _killList.Add(clientId);
-        Debug.Log($"'{OwnerClientId}' killed {_killList.Count} players");
     }
 
     private void CleanUpPlayer()

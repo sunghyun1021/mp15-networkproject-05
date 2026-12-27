@@ -82,7 +82,7 @@ public class PlayerStats : NetworkBehaviour
     private void PlayerDiedRpc(ulong killerId, ulong victimId)
     {
         OnDead?.Invoke();
-        Debug.Log($"'{killerId}' killed '{victimId}'");
+        PlayerDataManager.Instance.OnPlayerDead(killerId, victimId);
     }
 
     private void InitRandom()

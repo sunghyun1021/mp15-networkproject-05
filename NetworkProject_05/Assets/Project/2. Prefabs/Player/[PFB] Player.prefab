@@ -265,7 +265,7 @@ GameObject:
   - component: {fileID: 7285843955473828191}
   - component: {fileID: 8477586536029698025}
   - component: {fileID: 457162470185374876}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: InteractableDetection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
