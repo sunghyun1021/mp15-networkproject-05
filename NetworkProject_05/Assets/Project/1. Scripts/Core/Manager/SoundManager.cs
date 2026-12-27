@@ -28,9 +28,9 @@ public class SoundManager : SingletonBehaviour<SoundManager>
 
     public void PlayBgm(AudioClip clip)
     {
+        _bgmSource.Stop();
         _bgmSource.clip = clip;
         _bgmSource.loop = true;
-        _bgmSource.timeSamples = 0;
         _bgmSource.Play();
     }
 
