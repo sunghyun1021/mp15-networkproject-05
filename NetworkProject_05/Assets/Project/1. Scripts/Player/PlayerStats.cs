@@ -51,7 +51,6 @@ public class PlayerStats : NetworkBehaviour
         if (_health.Value <= 0)
         {
             PlayerDiedRpc(attackerId, OwnerClientId);
-            PlayerDataManager.Instance.GetPlayer(attackerId).AddKillListRpc(OwnerClientId);
             NetworkObject.Despawn(true);
         }
     }
