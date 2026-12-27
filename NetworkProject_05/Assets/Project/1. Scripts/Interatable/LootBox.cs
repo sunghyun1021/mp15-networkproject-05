@@ -9,8 +9,9 @@ public class LootBox : NetworkBehaviour, IInteractable
     [SerializeField] private SfxContext _closeSfx;
     public NetworkVariable<bool> IsOpened { get; } = new(false);
 
-    //TODO : 추후 상자에 데이터 정보 연결
+    // TODO : 추후 상자에 데이터 정보 연결
 
+    // TODO : 추후 상자 UI 바인딩 전용 액션
     public event Action<LootBox> LocalOpened;
     public event Action<LootBox> LocalClosed;
 
@@ -39,11 +40,13 @@ public class LootBox : NetworkBehaviour, IInteractable
 
     public void OnHoverStarted(IInteractor interactor)
     {
+        // TODO : 추후 아웃라인 패키지 도입
         Debug.Log($"{name} : 아웃라인 활성화");
     }
 
     public void OnHoverFinished(IInteractor interactor)
     {
+        // TODO : 추후 아웃라인 패키지 도입
         Debug.Log($"{name} : 아웃라인 비활성화");
     }
 
