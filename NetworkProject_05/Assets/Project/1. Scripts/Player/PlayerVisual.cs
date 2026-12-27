@@ -6,6 +6,7 @@ public class PlayerVisual : MonoBehaviour
     [SerializeField] private MeshRenderer _stencilObjectMeshRenderer;
     [SerializeField] private MeshRenderer _litMeshRenderer;
     [SerializeField] private PlayerUI _playerUI;
+    private bool _isShowing;
 
     public void Init(bool isOwner)
     {
@@ -13,7 +14,6 @@ public class PlayerVisual : MonoBehaviour
         {
             _stencilObjectMeshRenderer.gameObject.SetActive(false);
             _litMeshRenderer.gameObject.SetActive(true);
-            ShowUI();
         }
         else
         {
@@ -25,12 +25,16 @@ public class PlayerVisual : MonoBehaviour
 
     public void Show()
     {
+        if (_isShowing) return;
+        _isShowing = true;
         ShowShadow();
         ShowUI();
     }
 
     public void Hide()
     {
+        if (!_isShowing) return;
+        _isShowing = false;
         HideShadow();
         HideUI();
     }

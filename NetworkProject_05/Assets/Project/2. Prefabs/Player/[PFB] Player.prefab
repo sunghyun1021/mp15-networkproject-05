@@ -907,8 +907,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
   _stats: {fileID: 7515201092150420168}
+  _cinemachineFollow: {fileID: 7667365201820685997}
   _healthImage: {fileID: 395816578164920473}
-  _lerpSpeed: 10
+  _lerpSpeed: 5
 --- !u!1 &5939342681780043116
 GameObject:
   m_ObjectHideFlags: 0

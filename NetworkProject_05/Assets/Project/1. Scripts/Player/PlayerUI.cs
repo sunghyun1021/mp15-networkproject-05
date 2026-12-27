@@ -1,12 +1,13 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PlayerUI : MonoBehaviour
 {
     [SerializeField] private PlayerStats _stats;
+    [SerializeField] private CinemachineFollow _cinemachineFollow;
     [SerializeField] private Image _healthImage;
     [SerializeField] private float _lerpSpeed;
-    private Camera _camera;
     private float _maxHealth => _stats.MaxHealth;
 
     private void Awake() => Init();
@@ -26,20 +27,16 @@ public class PlayerUI : MonoBehaviour
         float healthRate = _stats.Health.Value / _maxHealth;
         if (Mathf.Abs(_healthImage.transform.localScale.x - healthRate) < 0.01f) return;
 
-        Vector3 currentScale = new Vector3(
-                healthRate,
-                _healthImage.transform.localScale.y,
-                _healthImage.transform.localScale.z
-                );
-
-        _healthImage.transform.localScale = Vector3.Lerp(
-            _healthImage.transform.localScale, currentScale, _lerpSpeed * Time.deltaTime);
+        _healthImage.transform.localScale = new Vector3(
+            Mathf.Lerp(_healthImage.transform.localScale.x, healthRate, _lerpSpeed * Time.deltaTime),
+            _healthImage.transform.localScale.y,
+            _healthImage.transform.localScale.z
+            );
     }
     
     private void Init()
     {
-        _camera = Camera.main;
-        transform.LookAt(_camera.transform);
+        transform.LookAt(_cinemachineFollow.FollowOffset);
         transform.Rotate(Vector3.up * 180f);
     }
 }
