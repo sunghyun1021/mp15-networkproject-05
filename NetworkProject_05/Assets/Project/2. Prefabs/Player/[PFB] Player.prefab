@@ -855,6 +855,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _attackAction: {fileID: -6668325324718448851, guid: a0c6aa5ad2ed56e43ae1aeef05f7d2eb, type: 3}
   _reloadAction: {fileID: -7813405196379887522, guid: a0c6aa5ad2ed56e43ae1aeef05f7d2eb, type: 3}
+  _reloadCancelAction: {fileID: -3410975325540199324, guid: a0c6aa5ad2ed56e43ae1aeef05f7d2eb, type: 3}
   _stats: {fileID: 7515201092150420168}
   _fieldOfView: {fileID: 1928876853803730788}
   _muzzlePoint: {fileID: 9054957444999830747}
