@@ -44,6 +44,7 @@ public class KillLogListController : MonoBehaviour
 
     private void UnbindPlayerDeadEvents()
     {
+        if (PlayerDataManager.Instance == null) return;
         PlayerDataManager.Instance.PlayerDead -= AddKillLog;
     }
 }

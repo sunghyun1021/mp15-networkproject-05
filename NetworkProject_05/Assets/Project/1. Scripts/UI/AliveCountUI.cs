@@ -21,6 +21,7 @@ public class AliveCountUI : MonoBehaviour
 
     private void UnbindPlayerEvents()
     {
+        if (PlayerDataManager.Instance == null) return;
         PlayerDataManager.Instance.PlayerRegistered -= UpdateText;
         PlayerDataManager.Instance.PlayerUnregisterd -= UpdateText;
     }

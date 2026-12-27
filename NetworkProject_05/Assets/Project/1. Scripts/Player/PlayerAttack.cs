@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,6 +7,7 @@ public class PlayerAttack : NetworkBehaviour
 {
     [SerializeField] private InputActionReference _attackAction;
     [SerializeField] private InputActionReference _reloadAction;
+    [SerializeField] private InputActionReference _reloadCancelAction;
     [SerializeField] private PlayerStats _stats;
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private Transform _muzzlePoint;
@@ -18,14 +20,23 @@ public class PlayerAttack : NetworkBehaviour
     private bool _isAttacking;
     private bool _isReloading;
     private bool _pressedReload;
+    private bool _pressedReloadCancel;
     private bool _hasRefreshedCooltime;
     private bool _canAttack => (Time.time - _lastAttackTime >= _attackCooldown) &&
-                                _stats.LoadedAmmoCount.Value > 0;
+                                _stats.LoadedAmmoCount.Value > 0 &&
+                                !_isReloading;
     private bool _isReloadFinished => Time.time - _reloadStartTime >= _reloadTime;
 
+    public float ReloadTime => _reloadTime;
+    public float ElapsedTime => Time.time - _reloadStartTime;
     public bool IsAttacking => _isAttacking;
     public bool IsReloading => _isReloading;
     public bool PressedReload => _pressedReload;
+    public bool PressedReloadCancel => _pressedReloadCancel;
+
+    public event Action StartReloading;
+    public event Action FinishReloading;
+    public event Action CancelReload;
 
     public override void OnNetworkSpawn()
     {
@@ -77,11 +88,22 @@ public class PlayerAttack : NetworkBehaviour
     {
         if (IsServer || !_isReloading && !_pressedReload) return;
 
+        if (_isReloading && _pressedReloadCancel)
+        {
+            _isReloading = false;
+            _hasRefreshedCooltime = false;
+            _pressedReload = false;
+            CancelReload?.Invoke();
+            return;
+        }
+
         if (!_isReloading && !_hasRefreshedCooltime)
         {
             _isReloading = true;
+            _pressedReloadCancel = false;
             _hasRefreshedCooltime = true;
             _reloadStartTime = Time.time;
+            StartReloading?.Invoke();
         }
 
         if (_isReloadFinished)
@@ -99,11 +121,22 @@ public class PlayerAttack : NetworkBehaviour
         
         if (!_isReloading && !playerInput.PressedReload) return;
 
+        if (_isReloading && playerInput.PressedReloadCancel)
+        {
+            _isReloading = false;
+            _hasRefreshedCooltime = false;
+            _pressedReload = false;
+            if (IsOwner) CancelReload?.Invoke();
+            return;
+        }
+
         if (!_isReloading && !_hasRefreshedCooltime)
         {
             _isReloading = true;
+            _pressedReloadCancel = false;
             _hasRefreshedCooltime = true;
             _reloadStartTime = Time.time;
+            if (IsOwner) StartReloading?.Invoke();
         }
 
         if (_isReloadFinished)
@@ -146,7 +179,7 @@ public class PlayerAttack : NetworkBehaviour
     [Rpc(SendTo.Owner)]
     private void ReloadRpc()
     {
-        Debug.Log("Owner Reloaded");
+        FinishReloading?.Invoke();
     }
 
     private void HandleAttackActionPerformed(InputAction.CallbackContext context)
@@ -162,8 +195,13 @@ public class PlayerAttack : NetworkBehaviour
     private void HandleReloadAction(InputAction.CallbackContext context)
     {
         if (_isReloading) return;
-        Debug.Log("Pressed Reload");
         _pressedReload = true;
+    }
+
+    private void HandleReloadCancelAction(InputAction.CallbackContext context)
+    {
+        if (!_isReloading) return;
+        _pressedReloadCancel = true;
     }
 
     private void BindInputActions()
@@ -172,6 +210,7 @@ public class PlayerAttack : NetworkBehaviour
         _attackAction.action.performed += HandleAttackActionPerformed;
         _attackAction.action.canceled += HandleAttackActionCanceled;
         _reloadAction.action.performed += HandleReloadAction;
+        _reloadCancelAction.action.performed += HandleReloadCancelAction;
     }
 
     private void UnbindInputActions()
@@ -180,6 +219,7 @@ public class PlayerAttack : NetworkBehaviour
         _attackAction.action.performed -= HandleAttackActionPerformed;
         _attackAction.action.canceled -= HandleAttackActionCanceled;
         _reloadAction.action.performed -= HandleReloadAction;
+        _reloadCancelAction.action.performed -= HandleReloadCancelAction;
     }
 
     private void BindNetworkEvents()
