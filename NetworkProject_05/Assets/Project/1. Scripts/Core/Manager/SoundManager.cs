@@ -30,6 +30,7 @@ public class SoundManager : SingletonBehaviour<SoundManager>
     {
         _bgmSource.clip = clip;
         _bgmSource.loop = true;
+        _bgmSource.timeSamples = 0;
         _bgmSource.Play();
     }
 
