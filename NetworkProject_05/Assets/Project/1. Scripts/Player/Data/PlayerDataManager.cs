@@ -1,10 +1,21 @@
+using System;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerHistoryManager : SingletonBehaviour<PlayerHistoryManager>
+public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 {
     private Dictionary<ulong, PlayerController> _playerDictionary = new();
     private Dictionary<ulong, PlayerHistory> _playerHistoryDictionary = new();
+
+    public event Action OnLocalPlayerRegistered;
+    public event Action OnLocalPlayerUnregistered;
+
+    public PlayerController GetLocalPlayer()
+    {
+        if (!_playerDictionary.TryGetValue(NetworkManager.Singleton.LocalClientId, out PlayerController player)) return null;
+        return player;
+    }
 
     public PlayerController GetPlayer(ulong clientId)
     {
@@ -41,6 +52,9 @@ public class PlayerHistoryManager : SingletonBehaviour<PlayerHistoryManager>
         if (_playerDictionary.ContainsKey(clientId)) return;
         _playerDictionary.Add(clientId, controller);
         _playerHistoryDictionary.Add(clientId, new PlayerHistory());
+
+        if (clientId == NetworkManager.Singleton.LocalClientId)
+            OnLocalPlayerRegistered?.Invoke();
     }
 
     public void UnregisterPlayer(ulong clientId)
@@ -48,6 +62,9 @@ public class PlayerHistoryManager : SingletonBehaviour<PlayerHistoryManager>
         if (!_playerHistoryDictionary.ContainsKey(clientId)) return;
         _playerDictionary.Remove(clientId);
         _playerHistoryDictionary.Remove(clientId);
+
+        if (clientId == NetworkManager.Singleton.LocalClientId)
+            OnLocalPlayerUnregistered?.Invoke();
     }
 
     public void CleanUpPlayer(Transform targetTransform)
