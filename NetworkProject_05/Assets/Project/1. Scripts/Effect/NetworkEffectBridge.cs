@@ -8,8 +8,22 @@ public class NetworkEffectBridge : NetworkBehaviour
     public override void OnNetworkSpawn() => Instance = this;
     public override void OnNetworkDespawn() { if (Instance == this) Instance = null; }
 
-    public void RequestPlayEffect(EffectBase prefab, Transform targetTransform) => RequestPlayEffect(prefab, targetTransform.position, targetTransform.rotation);
+    /// <summary>
+    /// 지점에 이펙트 호출 (멀티)
+    /// </summary>
+    /// <param name="prefab">이펙트 프리팹</param>
+    /// <param name="target">소환 지점</param>
+    public void RequestPlayEffect(EffectBase prefab, Transform target)
+    {
+        RequestPlayEffect(prefab, target.position, target.rotation);
+    }
 
+    /// <summary>
+    /// 지점에 이펙트 호출 (멀티)
+    /// </summary>
+    /// <param name="prefab">이펙트 프리팹</param>
+    /// <param name="position">소환 위치</param>
+    /// <param name="rotation">회전값</param>
     public void RequestPlayEffect(EffectBase prefab, Vector3 position, Quaternion rotation)
     {
         EffectManager.Instance.PlayEffect(prefab, position, rotation);
@@ -17,6 +31,12 @@ public class NetworkEffectBridge : NetworkBehaviour
         PlayEffectRpc(index, position, rotation);
     }
 
+    /// <summary>
+    /// 움직이는 이펙트 호출 (멀티)
+    /// </summary>
+    /// <param name="prefab">이펙트 프리팹</param>
+    /// <param name="start">시작 지점</param>
+    /// <param name="end">종료 지점</param>
     public void RequestPlayTrail(EffectBase prefab, Vector3 start, Vector3 end)
     {
         EffectManager.Instance.PlayTrail(prefab, start, end);
@@ -24,6 +44,11 @@ public class NetworkEffectBridge : NetworkBehaviour
         PlayTrailRpc(index, start, end);
     }
 
+    /// <summary>
+    /// 대상을 따라다니는 이펙트 호출 (멀티)
+    /// </summary>
+    /// <param name="prefab">이펙트 프리팹</param>
+    /// <param name="target">추적 대상</param>
     public void ReqeustPlayAura(EffectBase prefab, Transform target)
     {
         EffectManager.Instance.PlayAura(prefab, target);
@@ -31,6 +56,11 @@ public class NetworkEffectBridge : NetworkBehaviour
         PlayAuraRpc(index, networkTarget);
     }
 
+    /// <summary>
+    /// 대상을 따라다니는 이펙트 종료 (멀티)
+    /// </summary>
+    /// <param name="prefab">이펙트 프리팹</param>
+    /// <param name="target">추적 대상</param>
     public void ReqeustStopAura(EffectBase prefab, Transform target)
     {
         EffectManager.Instance.StopAura(prefab, target);
