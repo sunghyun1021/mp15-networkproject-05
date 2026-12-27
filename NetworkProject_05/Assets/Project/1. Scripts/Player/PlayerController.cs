@@ -12,6 +12,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PlayerTargetDetection _targetDetection;
 
     public PlayerStats Stats => _stats;
+    public PlayerAttack Attack => _attack;
     public PlayerTargetDetection TargetDetection => _targetDetection;
 
     public override void OnNetworkSpawn()
@@ -66,7 +67,8 @@ public class PlayerController : NetworkBehaviour
         NetworkPlayerInput playerInput = new NetworkPlayerInput(
             NetworkManager.Singleton.LocalTime.Tick, /*_movement.MoveDirection, _movement.MouseWorldPosition,*/ 
             _attack.IsAttacking,
-            _attack.PressedReload
+            _attack.PressedReload,
+            _attack.PressedReloadCancel
             );
         SendPlayerInputRpc(playerInput);
     }

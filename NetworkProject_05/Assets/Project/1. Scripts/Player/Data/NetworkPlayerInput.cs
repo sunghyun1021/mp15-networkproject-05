@@ -8,11 +8,13 @@ public struct NetworkPlayerInput : INetworkSerializable
     // public Vector3 MouseWorldPosition;
     public bool IsAttacking;
     public bool PressedReload;
+    public bool PressedReloadCancel;
 
     public NetworkPlayerInput(
         int tick, /*Vector2 moveDirection, Vector3 mouseWorldPosition,*/ 
         bool isAttacking,
-        bool pressedReload
+        bool pressedReload,
+        bool pressedReloadCancel
         )
     {
         Tick = tick;
@@ -20,6 +22,7 @@ public struct NetworkPlayerInput : INetworkSerializable
         // MouseWorldPosition = mouseWorldPosition;
         IsAttacking = isAttacking;
         PressedReload = pressedReload;
+        PressedReloadCancel = pressedReloadCancel;
     }
 
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
@@ -29,10 +32,11 @@ public struct NetworkPlayerInput : INetworkSerializable
         // serializer.SerializeValue(ref MouseWorldPosition);
         serializer.SerializeValue(ref IsAttacking);
         serializer.SerializeValue(ref PressedReload);
+        serializer.SerializeValue(ref PressedReloadCancel);
     }
 
     public void Print()
     {
-        Debug.Log($"Tick : {Tick}, IsAttacking : {IsAttacking}, PressedReload : {PressedReload}");
+        Debug.Log($"Tick : {Tick}, IsAttacking : {IsAttacking}, PressedReload : {PressedReload}, PressedReloadCancel : {PressedReloadCancel}");
     }
 }
