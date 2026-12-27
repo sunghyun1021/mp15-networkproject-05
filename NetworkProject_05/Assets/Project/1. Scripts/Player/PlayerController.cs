@@ -18,7 +18,7 @@ public class PlayerController : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         BindNetworkEvents();
-        _visual.ShowMesh(IsOwner);
+        _visual.Init(IsOwner);
 
         if (!IsOwner)
         {

@@ -908,7 +908,7 @@ GameObject:
   - component: {fileID: 1013841352}
   - component: {fileID: 1013841353}
   m_Layer: 0
-  m_Name: PlayerHistoryManager
+  m_Name: PlayerDataManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -922,8 +922,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1013841351}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1299,7 +1299,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1994899644}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1312,9 +1312,9 @@ SceneRoots:
   m_Roots:
   - {fileID: 879051339}
   - {fileID: 1690773460}
-  - {fileID: 1994899646}
-  - {fileID: 829261783}
   - {fileID: 483059340}
   - {fileID: 406428507}
   - {fileID: 1644777044}
+  - {fileID: 1994899646}
   - {fileID: 1013841352}
+  - {fileID: 829261783}

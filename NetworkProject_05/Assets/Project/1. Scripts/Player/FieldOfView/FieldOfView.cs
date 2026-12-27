@@ -70,7 +70,7 @@ public class FieldOfView : MonoBehaviour
 
             if (target.TryGetComponent(out PlayerVisual visual))
             {
-                visual.HideShadow();
+                visual.Hide();
             }
         }
 
@@ -90,7 +90,7 @@ public class FieldOfView : MonoBehaviour
                     _visibleTargets.Add(target);
                     if (target.TryGetComponent(out PlayerVisual visual))
                     {
-                        visual.ShowShadow();
+                        visual.Show();
                     }
                 }
             }
@@ -101,7 +101,7 @@ public class FieldOfView : MonoBehaviour
                     _visibleTargets.Add(target);
                     if (target.TryGetComponent(out PlayerVisual visual))
                     {
-                        visual.ShowShadow();
+                        visual.Show();
                     }
                 }
             }

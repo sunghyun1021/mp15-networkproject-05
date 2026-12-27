@@ -15,6 +15,7 @@ public class PlayerStats : NetworkBehaviour
     [SerializeField] private NetworkVariable<int> _totalAmmoCount;
     [SerializeField] private NetworkVariable<int> _loadedAmmoCount;
 
+    public float MaxHealth => _initialHealth;
     public NetworkVariable<float> Health => _health;
     public NetworkVariable<float> Attack => _attack;
     public NetworkVariable<float> Armor => _armor;
@@ -40,13 +41,13 @@ public class PlayerStats : NetworkBehaviour
 
     public void AddHealth(float amount)
     {
-        _health.Value = Mathf.Clamp(_health.Value + amount, 0, _initialHealth);
+        _health.Value = Mathf.Clamp(_health.Value + amount, 0, MaxHealth);
     }
 
     public void TakeDamage(ulong attackerId, float damage)
     {
-        _health.Value = Mathf.Clamp(_health.Value - CalculateDamage(damage), 0, _initialHealth);
-        Debug.Log($"플레이어 {OwnerClientId} 데미지 입음, 체력 : {_health.Value}");
+        _health.Value = Mathf.Clamp(_health.Value - CalculateDamage(damage), 0, MaxHealth);
+
         if (_health.Value <= 0)
         {
             PlayerDiedRpc(attackerId, OwnerClientId);
