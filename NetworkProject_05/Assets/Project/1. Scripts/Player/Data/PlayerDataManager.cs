@@ -7,9 +7,15 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 {
     private Dictionary<ulong, PlayerController> _playerDictionary = new();
     private Dictionary<ulong, PlayerHistory> _playerHistoryDictionary = new();
+    private Dictionary<ulong, List<ulong>> _playerKillDictionary = new();
 
-    public event Action OnLocalPlayerRegistered;
-    public event Action OnLocalPlayerUnregistered;
+    public int PlayerCount => _playerDictionary.Count;
+
+    public event Action PlayerRegistered;
+    public event Action PlayerUnregisterd;
+    public event Action LocalPlayerRegistered;
+    public event Action LocalPlayerUnregistered;
+    public event Action<KillData> PlayerDead;
 
     public PlayerController GetLocalPlayer()
     {
@@ -54,7 +60,8 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         _playerHistoryDictionary.Add(clientId, new PlayerHistory());
 
         if (clientId == NetworkManager.Singleton.LocalClientId)
-            OnLocalPlayerRegistered?.Invoke();
+            LocalPlayerRegistered?.Invoke();
+        PlayerRegistered?.Invoke();
     }
 
     public void UnregisterPlayer(ulong clientId)
@@ -64,7 +71,19 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         _playerHistoryDictionary.Remove(clientId);
 
         if (clientId == NetworkManager.Singleton.LocalClientId)
-            OnLocalPlayerUnregistered?.Invoke();
+            LocalPlayerUnregistered?.Invoke();
+        PlayerUnregisterd?.Invoke();
+    }
+
+    public void OnPlayerDead(ulong killerId, ulong victimId)
+    {
+        if (!_playerKillDictionary.TryGetValue(killerId, out List<ulong> killList))
+        {
+            killList = new();
+            _playerKillDictionary.Add(killerId, killList);
+        }
+        killList.Add(victimId);
+        PlayerDead?.Invoke(new KillData(killerId, victimId));
     }
 
     public void CleanUpPlayer(Transform targetTransform)

@@ -53,14 +53,14 @@ public class ReloadTester : MonoBehaviour
 
     private void BindPlayerEvents()
     {
-        PlayerDataManager.Instance.OnLocalPlayerRegistered += BindLocalPlayerEvents;
-        PlayerDataManager.Instance.OnLocalPlayerUnregistered += UnbindLocalPlayerEvents;
+        PlayerDataManager.Instance.LocalPlayerRegistered += BindLocalPlayerEvents;
+        PlayerDataManager.Instance.LocalPlayerUnregistered += UnbindLocalPlayerEvents;
     }
 
     private void UnbindPlayerEvents()
     {
         if (PlayerDataManager.Instance == null) return;
-        PlayerDataManager.Instance.OnLocalPlayerRegistered -= BindLocalPlayerEvents;
-        PlayerDataManager.Instance.OnLocalPlayerUnregistered -= UnbindLocalPlayerEvents;
+        PlayerDataManager.Instance.LocalPlayerRegistered -= BindLocalPlayerEvents;
+        PlayerDataManager.Instance.LocalPlayerUnregistered -= UnbindLocalPlayerEvents;
     }
 }
