@@ -18,9 +18,13 @@ public class PlayerController : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         BindNetworkEvents();
-        _visual.ShowMesh(IsOwner);
+        _visual.Init(IsOwner);
 
-        if (!IsOwner)
+        if (IsOwner)
+        {
+            InputActionManager.Instance.ActivatePlayerInputActions();
+        }
+        else
         {
             _fieldOfView.gameObject.SetActive(false);
             _detection.gameObject.SetActive(false);
@@ -35,6 +39,11 @@ public class PlayerController : NetworkBehaviour
         CleanUpPlayer();
 
         PlayerDataManager.Instance.UnregisterPlayer(OwnerClientId);
+
+        if (IsOwner)
+        {
+            InputActionManager.Instance.DeactivatePlayerInputActions();
+        }
     }
 
     [Rpc(SendTo.Everyone)]

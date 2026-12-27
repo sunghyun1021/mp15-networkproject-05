@@ -1,14 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InputActionManager : MonoBehaviour
+public class InputActionManager : SingletonBehaviour<InputActionManager>
 {
     [SerializeField] private InputActionAsset _playerInputAction;
     private InputActionMap _playerActionMap;
 
     private void Awake() => CacheComponents();
-    private void OnEnable() => ActivatePlayerInputActions();
-    private void OnDisable() => DeactivatePlayerInputActions();
 
     /// <summary>
     /// 플레이어 Input 활성화
@@ -16,6 +14,7 @@ public class InputActionManager : MonoBehaviour
     public void ActivatePlayerInputActions()
     {
         _playerActionMap.Enable();
+        Cursor.visible = false;
     }
 
     /// <summary>
@@ -24,6 +23,7 @@ public class InputActionManager : MonoBehaviour
     public void DeactivatePlayerInputActions()
     {
         _playerActionMap.Disable();
+        Cursor.visible = true;
     }
 
     private void CacheComponents()
