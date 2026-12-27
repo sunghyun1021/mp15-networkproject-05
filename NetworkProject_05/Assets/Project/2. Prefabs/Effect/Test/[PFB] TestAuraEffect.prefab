@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1866646353714389992}
   - component: {fileID: 5018541239458512661}
   - component: {fileID: 6347375176023466782}
+  - component: {fileID: -2590825966320167810}
   m_Layer: 0
   m_Name: '[PFB] TestAuraEffect'
   m_TagString: Untagged
@@ -4836,3 +4837,15 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &-2590825966320167810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4999081151713790418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 404fa1f37ba35a14d9a8da113cc762ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AuraEffect
