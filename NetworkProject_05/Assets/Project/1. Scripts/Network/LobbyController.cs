@@ -50,7 +50,6 @@ public class LobbyController : MonoBehaviour
         BindSessionEvents();
         FlagStartReadyButton(_session.IsHost);
         _startButton.interactable = false;
-        InitCharacterSlots();
         RefreshRoom();
         ShowLobbyPanel();
     }
@@ -89,9 +88,17 @@ public class LobbyController : MonoBehaviour
 
     private void SetInteractable(bool isInteractable)
     {
-        _startButton.interactable = isInteractable;
         _leaveButton.interactable = isInteractable;
         _readyButton.interactable = isInteractable;
+        SetCharacterSlotInteractable(isInteractable);   
+    }
+
+    private void SetCharacterSlotInteractable(bool isInteractable)
+    {
+        foreach (CharacterSlot slot in _characterSlots)
+        {
+            slot.SetInteractable(isInteractable);
+        }
     }
 
     private async void OnStartbuttonClicked()
@@ -122,6 +129,7 @@ public class LobbyController : MonoBehaviour
         {
             _isReady = !_isReady;
             _leaveButton.interactable = !_isReady;
+            SetCharacterSlotInteractable(!_isReady);
             string nextState = _isReady ? _lobbyProperty.Ready : _lobbyProperty.Wait;
 
             _session.CurrentPlayer.SetProperty(
@@ -159,6 +167,9 @@ public class LobbyController : MonoBehaviour
 
     private async void OnCharacterSelectButtonClicked(int index)
     {
+        SetInteractable(false);
+        if (_startButton.interactable) _startButton.interactable = false;
+
         try
         {
             await _characterSlots[index].SetIconPropertyAsync(_session);
@@ -167,6 +178,8 @@ public class LobbyController : MonoBehaviour
         {
             Debug.Log($"{name} : 플레이어 아이콘 세팅 실패 - {e.Error} / {e.Message}");
         }
+
+        SetInteractable(true);
     }
 
     private void BindSessionEvents()
