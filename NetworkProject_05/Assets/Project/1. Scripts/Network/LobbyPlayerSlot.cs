@@ -20,7 +20,6 @@ public class LobbyPlayerSlot : MonoBehaviour
     {
         string name = player.Id.Substring(0, _idLength);
         _playerNameText.text = name;
-        SetIcon(player);
 
         if (isHost)
         {
@@ -42,9 +41,22 @@ public class LobbyPlayerSlot : MonoBehaviour
 
     public void SetIcon(IReadOnlyPlayer player)
     {
-        if (!player.Properties.TryGetValue(_lobbyProperty.SkinKey, out PlayerProperty property)) return;
+        try
+        {
+            _characterIcon.enabled = true;
+            if (!player.Properties.ContainsKey(_lobbyProperty.SkinKey))
+            {
+                _characterIcon.texture = _lobbyProperty.SearchSkinByName(_lobbyProperty.SkinNames[0].SkinName);
+                return;
+            }
 
-        _characterIcon.texture = _lobbyProperty.SearchSkinByName(property.Value);
+            _characterIcon.texture = _lobbyProperty.SearchSkinByName(player.Properties[_lobbyProperty.SkinKey].Value);
+        }
+        catch (SessionException e)
+        {
+            Debug.Log($"LobbyPlayerSlot : 아이콘 세팅 실패 {e.Error} / {e.Message}");
+        }
+        
     }
 
     public void SetServer()

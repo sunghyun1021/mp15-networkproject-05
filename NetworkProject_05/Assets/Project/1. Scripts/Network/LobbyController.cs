@@ -42,16 +42,19 @@ public class LobbyController : MonoBehaviour
         ResetOnExit();
     }
 
-    public void InitLobby(ISession session)
+    public async void InitLobby(ISession session)
     {
         _session = session;
         _sessionNameText.text = _session.Name;
         _sessionCodeText.text = _session.Code;
-        BindSessionEvents();
+        
         FlagStartReadyButton(_session.IsHost);
         _startButton.interactable = false;
-        OnCharacterSelectButtonClicked(0);
+
+        await InitPlayerSkinAsync();
+
         RefreshRoom();
+        BindSessionEvents();
         ShowLobbyPanel();
     }
 
@@ -151,19 +154,6 @@ public class LobbyController : MonoBehaviour
         _readyButton.interactable = true;
     }
 
-    private async Task InitCharacter()
-    {
-        try
-        {
-            _session.CurrentPlayer.SetProperty(_lobbyProperty.SkinKey, new PlayerProperty(_lobbyProperty.SkinNames[0].SkinName, VisibilityPropertyOptions.Member));
-            await _session.SaveCurrentPlayerDataAsync();
-        }
-        catch(SessionException e)
-        {
-            Debug.Log($"{name} : 초기 아이콘 변경 실패 - {e.Error} / {e.Message}");
-        }
-    }
-
     private async void OnLeaveButtonClicked()
     {
         RefreshRoom();
@@ -194,6 +184,7 @@ public class LobbyController : MonoBehaviour
         }
 
         SetInteractable(true);
+        RefreshRoom();
     }
 
     private void BindSessionEvents()
@@ -263,6 +254,7 @@ public class LobbyController : MonoBehaviour
 
     private void HandlePlayerJoinEvents(string player)
     {
+        Debug.Log(player);
         RefreshRoom();
     }
 
@@ -281,6 +273,7 @@ public class LobbyController : MonoBehaviour
 
             bool isHost = _session.Players[i].Id == _session.Host;
             _playerSlots[i].InitInfo(_session.Players[i], isHost);
+            _playerSlots[i].SetIcon(_session.Players[i]);
 
             if (!_playerSlots[i].IsReady) allReady = false;
         }
@@ -292,6 +285,27 @@ public class LobbyController : MonoBehaviour
     {
         if (!_session.IsHost) return;
         _startButton.interactable = allReady;
+    }
+
+    private async Task InitPlayerSkinAsync()
+    {
+        SetInteractable(false);
+        try
+        {
+            _session.CurrentPlayer.SetProperty(_lobbyProperty.SkinKey,
+                new PlayerProperty(
+                    _lobbyProperty.SkinNames[0].SkinName,
+                    VisibilityPropertyOptions.Member
+                    ));
+
+            await _session.SaveCurrentPlayerDataAsync();
+            RefreshRoom();
+        }
+        catch(SessionException e)
+        {
+            Debug.Log($"LobbyController : 플레이어 스킨 초기화 실패 - {e.Error} / {e.Message}");
+        }
+        SetInteractable(true);
     }
 
     private void BindButtonEvents()
