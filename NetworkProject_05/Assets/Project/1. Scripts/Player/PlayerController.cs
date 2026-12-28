@@ -65,11 +65,15 @@ public class PlayerController : NetworkBehaviour
     private void SendPlayerInput()
     {
         NetworkPlayerInput playerInput = new NetworkPlayerInput(
-            NetworkManager.Singleton.LocalTime.Tick, /*_movement.MoveDirection, _movement.MouseWorldPosition,*/ 
+            NetworkManager.Singleton.LocalTime.Tick,
+            _movement.MoveDirection, 
+            _movement.MouseWorldPosition,
             _attack.IsAttacking,
             _attack.PressedReload,
             _attack.PressedReloadCancel
             );
+
+        PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
         SendPlayerInputRpc(playerInput);
     }
 
@@ -100,13 +104,13 @@ public class PlayerController : NetworkBehaviour
     {
         if (!IsOwner) return;
         NetworkManager.Singleton.NetworkTickSystem.Tick += SendPlayerInput;
-        NetworkManager.Singleton.NetworkTickSystem.Tick += SendPlayerState;
+        // NetworkManager.Singleton.NetworkTickSystem.Tick += SendPlayerState;
     }
 
     private void UnbindNetworkEvents()
     {
         if (!IsOwner) return;
         NetworkManager.Singleton.NetworkTickSystem.Tick -= SendPlayerInput;
-        NetworkManager.Singleton.NetworkTickSystem.Tick -= SendPlayerState;
+        // NetworkManager.Singleton.NetworkTickSystem.Tick -= SendPlayerState;
     }
 }
