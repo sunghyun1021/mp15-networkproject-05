@@ -8,7 +8,7 @@ public class SlotUI : MonoBehaviour
     [SerializeField] private Image _iconPanel;
     [SerializeField] private GameObject _countPanel;
     [SerializeField] private TextMeshProUGUI _countText;
-
+    
     private InventoryUIManager _owner;
     private int _index;
     

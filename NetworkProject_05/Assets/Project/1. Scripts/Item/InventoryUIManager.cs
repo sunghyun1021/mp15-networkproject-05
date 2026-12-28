@@ -12,6 +12,7 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     [SerializeField] private IconDraw _iconDraw;
     [SerializeField] private TextMeshProUGUI _inventoryCount;
 
+    private LocalInventory _inventory;
     private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
     
     public IconDraw IconDraw => _iconDraw;
@@ -46,6 +47,14 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
         for (int i = 0; i < _slots.Length; i++)
         {
             _slots[i].Init(this, i);
+        }
+    }
+
+    private void RefreshAll()
+    {
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            _slots[i].SetSlotUI(_inventory.GetSlot(i));
         }
     }
 }

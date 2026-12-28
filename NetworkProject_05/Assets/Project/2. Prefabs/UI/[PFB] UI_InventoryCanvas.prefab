@@ -2065,29 +2065,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUIManager
   _isDontDestroyOnLoad: 0
-  _weaponSlot: {fileID: 0}
-  _helmetSlot: {fileID: 0}
-  _vestSlot: {fileID: 0}
+  _weaponSlot: {fileID: 2849290697088925131}
+  _helmetSlot: {fileID: 2196330394476158279}
+  _vestSlot: {fileID: 2192068773920689612}
   _quickSlots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 6449688176981841003}
+  - {fileID: 6734721576214369624}
+  - {fileID: 4401174765305393060}
+  - {fileID: 1811548813045562405}
   _inventorySlots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  _iconDraw: {fileID: 0}
-  _inventoryCount: {fileID: 0}
+  - {fileID: 4268445747533731270}
+  - {fileID: 5382845919212062207}
+  - {fileID: 5777764400215140794}
+  - {fileID: 8787302152550191676}
+  - {fileID: 989691746690697746}
+  - {fileID: 691749780394320831}
+  - {fileID: 8120430231337133659}
+  - {fileID: 5141948975198067286}
+  - {fileID: 8904391966676509639}
+  - {fileID: 7719393900728824578}
+  - {fileID: 7761948304958569009}
+  - {fileID: 4004620019066387299}
+  _iconDraw: {fileID: 4485007718558945936}
+  _inventoryCount: {fileID: 2578586846006521975}
   IsOpen: 0
 --- !u!1 &1149770114662446967
 GameObject:
@@ -5737,13 +5737,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3747884880862587526}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3728006489954307987}
-  m_Father: {fileID: 2847940037118261389}
+  m_Father: {fileID: 4878016703231549981}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -6409,7 +6409,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ab31ba5980666e46b14156af0fc7651, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IconDraw
-  _icons: []
+  _icons:
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 9bf3d0527336cd5488acf272535f141d, type: 3}
+  - {fileID: 21300000, guid: 57d6a2a965f414349b6ce8b34d61f5ec, type: 3}
+  - {fileID: 21300000, guid: 35f6e2049ceb1244ca5ac68cae68b762, type: 3}
+  - {fileID: 21300000, guid: 869385d2ff644e44496688e2c633877a, type: 3}
+  - {fileID: 21300000, guid: c14805b646ac2804d95111e5ccbd8966, type: 3}
   _colors:
   - {r: 1, g: 1, b: 1, a: 0}
   - {r: 0.2971698, g: 0.47440523, b: 1, a: 0}
@@ -9558,6 +9564,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2847940037118261389}
+  - {fileID: 4768007080063367191}
   m_Father: {fileID: 2598782077963602890}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -10534,7 +10541,7 @@ GameObject:
   - component: {fileID: 888696594757008172}
   - component: {fileID: 2578586846006521975}
   m_Layer: 5
-  m_Name: '[T] QuickSlotText'
+  m_Name: '[T] InventorySlotText'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10551,8 +10558,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4768007080063367191}
+  m_Children: []
   m_Father: {fileID: 4878016703231549981}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
