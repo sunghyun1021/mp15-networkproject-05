@@ -42,7 +42,7 @@ public class LobbyController : MonoBehaviour
         ResetOnExit();
     }
 
-    public async void InitLobby(ISession session)
+    public void InitLobby(ISession session)
     {
         _session = session;
         _sessionNameText.text = _session.Name;
@@ -50,7 +50,7 @@ public class LobbyController : MonoBehaviour
         BindSessionEvents();
         FlagStartReadyButton(_session.IsHost);
         _startButton.interactable = false;
-        await InitCharacter();
+        OnCharacterSelectButtonClicked(0);
         RefreshRoom();
         ShowLobbyPanel();
     }
