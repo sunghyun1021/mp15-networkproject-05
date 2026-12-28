@@ -77,11 +77,10 @@ public class PlayerController : NetworkBehaviour
         SendPlayerInputRpc(playerInput);
     }
 
-    // Client authority이므로, 클라이언트의 player state를 신뢰
     private void SendPlayerState()
     {
         NetworkPlayerState playerState = new NetworkPlayerState(
-            NetworkManager.Singleton.LocalTime.Tick,
+            NetworkManager.Singleton.ServerTime.Tick,
             transform.position, 
             _fieldOfView.transform.forward
             );
@@ -89,28 +88,34 @@ public class PlayerController : NetworkBehaviour
     }
 
     [Rpc(SendTo.Server)]
-    private void SendPlayerInputRpc(NetworkPlayerInput playerInput, RpcParams rpcParams = default)
+    private void SendPlayerInputRpc(NetworkPlayerInput playerInput)
     {
-        PlayerDataManager.Instance.SetPlayerInput(rpcParams.Receive.SenderClientId, playerInput);
+        PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
+        _movement.SetLastReceivedPlayerInput(playerInput);
     }
 
-    [Rpc(SendTo.Server)]
-    private void SendPlayerStateRpc(NetworkPlayerState playerState, RpcParams rpcParams = default)
+    [Rpc(SendTo.ClientsAndHost)]
+    private void SendPlayerStateRpc(NetworkPlayerState playerState)
     {
-        PlayerDataManager.Instance.SetPlayerState(rpcParams.Receive.SenderClientId, playerState);
+        PlayerDataManager.Instance.SetPlayerState(OwnerClientId, playerState);
+        _movement.SetLastReceivedPlayerState(playerState);
     }
 
     private void BindNetworkEvents()
     {
-        if (!IsOwner) return;
-        NetworkManager.Singleton.NetworkTickSystem.Tick += SendPlayerInput;
-        // NetworkManager.Singleton.NetworkTickSystem.Tick += SendPlayerState;
+        if (IsOwner)
+            NetworkManager.Singleton.NetworkTickSystem.Tick += SendPlayerInput;
+        
+        if (IsServer)
+            NetworkManager.Singleton.NetworkTickSystem.Tick += SendPlayerState;
     }
 
     private void UnbindNetworkEvents()
     {
-        if (!IsOwner) return;
-        NetworkManager.Singleton.NetworkTickSystem.Tick -= SendPlayerInput;
-        // NetworkManager.Singleton.NetworkTickSystem.Tick -= SendPlayerState;
+        if (IsOwner)
+            NetworkManager.Singleton.NetworkTickSystem.Tick -= SendPlayerInput;
+        
+        if (IsServer)
+            NetworkManager.Singleton.NetworkTickSystem.Tick -= SendPlayerState;
     }
 }
