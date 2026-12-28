@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 9182316553396157107}
   - component: {fileID: 5369707592595978590}
   - component: {fileID: 730948457008673322}
+  - component: {fileID: 8904391966676509639}
   m_Layer: 5
   m_Name: '[P] ItemPanel8'
   m_TagString: Untagged
@@ -214,6 +215,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8904391966676509639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176369998506300800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 4496760125755186857}
+  _iconPanel: {fileID: 730948457008673322}
+  _countPanel: {fileID: 7418925947782918264}
+  _countText: {fileID: 1596597882598982861}
 --- !u!1 &182344493229326008
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,6 +318,7 @@ GameObject:
   - component: {fileID: 7992642592729905876}
   - component: {fileID: 4019995763068946345}
   - component: {fileID: 3640481476929658371}
+  - component: {fileID: 7761948304958569009}
   m_Layer: 5
   m_Name: '[P] ItemPanel10'
   m_TagString: Untagged
@@ -367,6 +385,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7761948304958569009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206380131127555982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 6450022733969541895}
+  _iconPanel: {fileID: 3640481476929658371}
+  _countPanel: {fileID: 3070286667219083119}
+  _countText: {fileID: 2853368587745292346}
 --- !u!1 &257523039872400123
 GameObject:
   m_ObjectHideFlags: 0
@@ -1241,6 +1275,7 @@ GameObject:
   - component: {fileID: 8816257231908126885}
   - component: {fileID: 5368035865382900012}
   - component: {fileID: 487317214523976569}
+  - component: {fileID: 691749780394320831}
   m_Layer: 5
   m_Name: '[P] ItemPanel5'
   m_TagString: Untagged
@@ -1307,6 +1342,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &691749780394320831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 717742247511162942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 2995238214835458892}
+  _iconPanel: {fileID: 487317214523976569}
+  _countPanel: {fileID: 257523039872400123}
+  _countText: {fileID: 7109889326748860116}
 --- !u!1 &769748505982975864
 GameObject:
   m_ObjectHideFlags: 0
@@ -1907,6 +1958,7 @@ GameObject:
   - component: {fileID: 3031277549992341473}
   - component: {fileID: 2482091070439067905}
   - component: {fileID: 2960902704039807094}
+  - component: {fileID: 7476401969922686238}
   m_Layer: 5
   m_Name: '[PFB] UI_InventoryCanvas'
   m_TagString: Untagged
@@ -2000,6 +2052,43 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &7476401969922686238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124105781113077001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f34b7ac192eba7943b39346ab0808224, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryUIManager
+  _isDontDestroyOnLoad: 0
+  _weaponSlot: {fileID: 0}
+  _helmetSlot: {fileID: 0}
+  _vestSlot: {fileID: 0}
+  _quickSlots:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _inventorySlots:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _iconDraw: {fileID: 0}
+  _inventoryCount: {fileID: 0}
+  IsOpen: 0
 --- !u!1 &1149770114662446967
 GameObject:
   m_ObjectHideFlags: 0
@@ -2586,6 +2675,7 @@ GameObject:
   - component: {fileID: 776989750217122978}
   - component: {fileID: 173049362623413607}
   - component: {fileID: 3649901435104478790}
+  - component: {fileID: 4004620019066387299}
   m_Layer: 5
   m_Name: '[P] ItemPanel11'
   m_TagString: Untagged
@@ -2652,6 +2742,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4004620019066387299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384513108904927230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 30403796293531218}
+  _iconPanel: {fileID: 3649901435104478790}
+  _countPanel: {fileID: 5331149661999301700}
+  _countText: {fileID: 7977527060469560056}
 --- !u!1 &1406606832415941930
 GameObject:
   m_ObjectHideFlags: 0
@@ -2663,6 +2769,7 @@ GameObject:
   - component: {fileID: 2396954028739570735}
   - component: {fileID: 7557600455652243153}
   - component: {fileID: 3243709229742210560}
+  - component: {fileID: 2192068773920689612}
   m_Layer: 5
   m_Name: '[P] VestPanel'
   m_TagString: Untagged
@@ -2729,6 +2836,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2192068773920689612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1406606832415941930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 5714892942718768669}
+  _iconPanel: {fileID: 3243709229742210560}
+  _countPanel: {fileID: 2152548431047707579}
+  _countText: {fileID: 4834918533799625419}
 --- !u!1 &1443448411132532075
 GameObject:
   m_ObjectHideFlags: 0
@@ -3179,6 +3302,7 @@ GameObject:
   - component: {fileID: 6077857719906431103}
   - component: {fileID: 1332999611453210346}
   - component: {fileID: 1564559425060668608}
+  - component: {fileID: 6734721576214369624}
   m_Layer: 5
   m_Name: '[P] ItemPanel1'
   m_TagString: Untagged
@@ -3245,6 +3369,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6734721576214369624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977065894318546181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 8470276126125809771}
+  _iconPanel: {fileID: 1564559425060668608}
+  _countPanel: {fileID: 7798843335519825888}
+  _countText: {fileID: 2413886620317620010}
 --- !u!1 &2075429767059130683
 GameObject:
   m_ObjectHideFlags: 0
@@ -3393,6 +3533,7 @@ GameObject:
   - component: {fileID: 4118863041066884729}
   - component: {fileID: 5860317992728781504}
   - component: {fileID: 3716638978048168552}
+  - component: {fileID: 5382845919212062207}
   m_Layer: 5
   m_Name: '[P] ItemPanel1'
   m_TagString: Untagged
@@ -3459,6 +3600,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5382845919212062207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136592470714581915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 1954714559537772851}
+  _iconPanel: {fileID: 3716638978048168552}
+  _countPanel: {fileID: 4606345177244450878}
+  _countText: {fileID: 7374106482264629192}
 --- !u!1 &2152548431047707579
 GameObject:
   m_ObjectHideFlags: 0
@@ -4126,6 +4283,7 @@ GameObject:
   - component: {fileID: 7902565815918995979}
   - component: {fileID: 6079997461042346688}
   - component: {fileID: 8449616631276683871}
+  - component: {fileID: 8787302152550191676}
   m_Layer: 5
   m_Name: '[P] ItemPanel3'
   m_TagString: Untagged
@@ -4192,6 +4350,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8787302152550191676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2653744915943121327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 8557002095649654273}
+  _iconPanel: {fileID: 8449616631276683871}
+  _countPanel: {fileID: 8846321711856795602}
+  _countText: {fileID: 6115932575042672939}
 --- !u!1 &2670047608113286652
 GameObject:
   m_ObjectHideFlags: 0
@@ -4203,6 +4377,7 @@ GameObject:
   - component: {fileID: 3278919608654242061}
   - component: {fileID: 3634599396177513979}
   - component: {fileID: 8333513335182016265}
+  - component: {fileID: 7719393900728824578}
   m_Layer: 5
   m_Name: '[P] ItemPanel9'
   m_TagString: Untagged
@@ -4269,6 +4444,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7719393900728824578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2670047608113286652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 8744410179174022688}
+  _iconPanel: {fileID: 8333513335182016265}
+  _countPanel: {fileID: 3385674811892930267}
+  _countText: {fileID: 4337643139301137856}
 --- !u!1 &2750938969168397212
 GameObject:
   m_ObjectHideFlags: 0
@@ -4996,6 +5187,7 @@ GameObject:
   - component: {fileID: 8510709137173041037}
   - component: {fileID: 6550935284134929085}
   - component: {fileID: 3135458763369902968}
+  - component: {fileID: 5141948975198067286}
   m_Layer: 5
   m_Name: '[P] ItemPanel7'
   m_TagString: Untagged
@@ -5062,6 +5254,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5141948975198067286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3379382466373836958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 5885394848883552734}
+  _iconPanel: {fileID: 3135458763369902968}
+  _countPanel: {fileID: 5920854374453834092}
+  _countText: {fileID: 9125657358512590611}
 --- !u!1 &3385674811892930267
 GameObject:
   m_ObjectHideFlags: 0
@@ -6218,6 +6426,7 @@ GameObject:
   - component: {fileID: 2794509099113331368}
   - component: {fileID: 7878302891745391634}
   - component: {fileID: 5331442891612004093}
+  - component: {fileID: 2849290697088925131}
   m_Layer: 5
   m_Name: '[P] WeaponPanel'
   m_TagString: Untagged
@@ -6284,6 +6493,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2849290697088925131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4237111595580868251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 7719244270494348561}
+  _iconPanel: {fileID: 5331442891612004093}
+  _countPanel: {fileID: 3628443140798813894}
+  _countText: {fileID: 2968385879439556259}
 --- !u!1 &4456852926621655706
 GameObject:
   m_ObjectHideFlags: 0
@@ -7217,6 +7442,7 @@ GameObject:
   - component: {fileID: 7484726003952580255}
   - component: {fileID: 5199304206015757941}
   - component: {fileID: 5275457024630406017}
+  - component: {fileID: 6449688176981841003}
   m_Layer: 5
   m_Name: '[P] ItemPanel0'
   m_TagString: Untagged
@@ -7283,6 +7509,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6449688176981841003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5247330160919271039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 6077344730492797072}
+  _iconPanel: {fileID: 5275457024630406017}
+  _countPanel: {fileID: 8391883083738687993}
+  _countText: {fileID: 8483219578205326151}
 --- !u!1 &5302897476568046124
 GameObject:
   m_ObjectHideFlags: 0
@@ -7947,6 +8189,7 @@ GameObject:
   - component: {fileID: 8922039891639525506}
   - component: {fileID: 8020228337917325062}
   - component: {fileID: 6563010206672587026}
+  - component: {fileID: 4268445747533731270}
   m_Layer: 5
   m_Name: '[P] ItemPanel0'
   m_TagString: Untagged
@@ -8013,6 +8256,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4268445747533731270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5674967560852180268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 2654445346716635778}
+  _iconPanel: {fileID: 6563010206672587026}
+  _countPanel: {fileID: 4121368453819842325}
+  _countText: {fileID: 547083198908701997}
 --- !u!1 &5694962263720238802
 GameObject:
   m_ObjectHideFlags: 0
@@ -8024,6 +8283,7 @@ GameObject:
   - component: {fileID: 1953380522482291507}
   - component: {fileID: 5920644300227929094}
   - component: {fileID: 86047260609235033}
+  - component: {fileID: 2196330394476158279}
   m_Layer: 5
   m_Name: '[P] HelmatPanel'
   m_TagString: Untagged
@@ -8090,6 +8350,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2196330394476158279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5694962263720238802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 1874166354868237751}
+  _iconPanel: {fileID: 86047260609235033}
+  _countPanel: {fileID: 4722612089890361063}
+  _countText: {fileID: 746579308201685571}
 --- !u!1 &5785510704597487010
 GameObject:
   m_ObjectHideFlags: 0
@@ -8681,6 +8957,7 @@ GameObject:
   - component: {fileID: 8086494069295790587}
   - component: {fileID: 2194346415466158298}
   - component: {fileID: 7489540872513601242}
+  - component: {fileID: 8120430231337133659}
   m_Layer: 5
   m_Name: '[P] ItemPanel6'
   m_TagString: Untagged
@@ -8747,6 +9024,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8120430231337133659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6262471655076126627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 1870250494220186162}
+  _iconPanel: {fileID: 7489540872513601242}
+  _countPanel: {fileID: 7477604339348271407}
+  _countText: {fileID: 7119978255850971456}
 --- !u!1 &6276374825889006452
 GameObject:
   m_ObjectHideFlags: 0
@@ -10071,6 +10364,7 @@ GameObject:
   - component: {fileID: 1882890344632505821}
   - component: {fileID: 6010961952340030712}
   - component: {fileID: 5141536064213985604}
+  - component: {fileID: 4401174765305393060}
   m_Layer: 5
   m_Name: '[P] ItemPanel2'
   m_TagString: Untagged
@@ -10137,6 +10431,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4401174765305393060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6957401496329723519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 370212467677246856}
+  _iconPanel: {fileID: 5141536064213985604}
+  _countPanel: {fileID: 800086102356588362}
+  _countText: {fileID: 8494950109034216641}
 --- !u!1 &7161157510366750375
 GameObject:
   m_ObjectHideFlags: 0
@@ -10361,6 +10671,7 @@ GameObject:
   - component: {fileID: 7522597017378650530}
   - component: {fileID: 4682874213982576745}
   - component: {fileID: 2446987772202747551}
+  - component: {fileID: 989691746690697746}
   m_Layer: 5
   m_Name: '[P] ItemPanel4'
   m_TagString: Untagged
@@ -10427,6 +10738,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &989691746690697746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7256611516382174578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 2946656175499524410}
+  _iconPanel: {fileID: 2446987772202747551}
+  _countPanel: {fileID: 6849125497395761150}
+  _countText: {fileID: 1059658881130965566}
 --- !u!1 &7418925947782918264
 GameObject:
   m_ObjectHideFlags: 0
@@ -11568,6 +11895,7 @@ GameObject:
   - component: {fileID: 7602794945129099354}
   - component: {fileID: 92118182591484204}
   - component: {fileID: 4875960297886777537}
+  - component: {fileID: 5777764400215140794}
   m_Layer: 5
   m_Name: '[P] ItemPanel2'
   m_TagString: Untagged
@@ -11634,6 +11962,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5777764400215140794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8037039365163660606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 4931098392046667007}
+  _iconPanel: {fileID: 4875960297886777537}
+  _countPanel: {fileID: 576765645405845061}
+  _countText: {fileID: 1741785631389530505}
 --- !u!1 &8073126519493342321
 GameObject:
   m_ObjectHideFlags: 0
@@ -12432,6 +12776,7 @@ GameObject:
   - component: {fileID: 6021471829893878198}
   - component: {fileID: 3073197620537246073}
   - component: {fileID: 5147771118480057079}
+  - component: {fileID: 1811548813045562405}
   m_Layer: 5
   m_Name: '[P] ItemPanel3'
   m_TagString: Untagged
@@ -12498,6 +12843,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1811548813045562405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8833429094734414339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53564788a5b5b9e4ca4c2296b1d0cb6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotUI
+  _icon: {fileID: 742042173257206983}
+  _iconPanel: {fileID: 5147771118480057079}
+  _countPanel: {fileID: 5657723315008298473}
+  _countText: {fileID: 1700582697231950609}
 --- !u!1 &8846321711856795602
 GameObject:
   m_ObjectHideFlags: 0

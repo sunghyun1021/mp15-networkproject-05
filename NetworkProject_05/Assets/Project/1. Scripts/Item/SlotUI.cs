@@ -38,6 +38,7 @@ public class SlotUI : MonoBehaviour
             return;
         }
 
+        _icon.enabled = true;
         _icon.sprite = iconDraw.GetIcon(itemStack.ItemType);
         _iconPanel.color = iconDraw.GetGradeColor(itemStack.ItemGrade);
 

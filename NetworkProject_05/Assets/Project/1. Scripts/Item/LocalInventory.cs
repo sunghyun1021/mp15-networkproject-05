@@ -1,5 +1,4 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
@@ -11,7 +10,7 @@ public class LocalInventory : MonoBehaviour
     
     private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
 
-    private event Action OnChnaged;
+    public event Action OnChanged;
         
     private void OnEnable() => BindTestAction();
     private void OnDisable() => UnbindTestAction();
@@ -43,11 +42,11 @@ public class LocalInventory : MonoBehaviour
             if (!_itemStacks[i].IsEmpty()) continue;
 
             int addCount = Mathf.Min(amount, maxQuantity);
-            _itemStacks[i] = new ItemStack(itemType, itemGrade, amount);
+            _itemStacks[i] = new ItemStack(itemType, itemGrade, addCount);
             amount -= addCount;
         }
         
-        if(amount != startAmount) OnChnaged?.Invoke();
+        if(amount != startAmount) OnChanged?.Invoke();
         return amount;
     }
 

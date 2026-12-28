@@ -35,12 +35,12 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
 
         for (int i = 0; i < _quickSlots.Length; i++)
         {
-            _slots[SlotLayout.QUICK_SLOT_START_INDEX] = _quickSlots[i];
+            _slots[SlotLayout.QUICK_SLOT_START_INDEX + i] = _quickSlots[i];
         }
 
         for (int i = 0; i < _inventorySlots.Length; i++)
         {
-            _slots[SlotLayout.INVENTORY_SLOT_START_INDEX] = _inventorySlots[i];
+            _slots[SlotLayout.INVENTORY_SLOT_START_INDEX + i] = _inventorySlots[i];
         }
 
         for (int i = 0; i < _slots.Length; i++)
