@@ -42,7 +42,7 @@ public class LobbyController : MonoBehaviour
         ResetOnExit();
     }
 
-    public void InitLobby(ISession session)
+    public async void InitLobby(ISession session)
     {
         _session = session;
         _sessionNameText.text = _session.Name;
@@ -50,6 +50,7 @@ public class LobbyController : MonoBehaviour
         BindSessionEvents();
         FlagStartReadyButton(_session.IsHost);
         _startButton.interactable = false;
+        await InitCharacter();
         RefreshRoom();
         ShowLobbyPanel();
     }
@@ -148,6 +149,19 @@ public class LobbyController : MonoBehaviour
         }
 
         _readyButton.interactable = true;
+    }
+
+    private async Task InitCharacter()
+    {
+        try
+        {
+            _session.CurrentPlayer.SetProperty(_lobbyProperty.SkinKey, new PlayerProperty(_lobbyProperty.SkinNames[0].SkinName, VisibilityPropertyOptions.Member));
+            await _session.SaveCurrentPlayerDataAsync();
+        }
+        catch(SessionException e)
+        {
+            Debug.Log($"{name} : 초기 아이콘 변경 실패 - {e.Error} / {e.Message}");
+        }
     }
 
     private async void OnLeaveButtonClicked()
