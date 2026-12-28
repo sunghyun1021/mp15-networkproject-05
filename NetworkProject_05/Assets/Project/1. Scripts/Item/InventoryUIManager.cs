@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -13,12 +14,38 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
 
     private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
     
+    public IconDraw IconDraw => _iconDraw;
     public bool IsOpen;
-    
-    
 
     private void Awake()
     {
         SetSingleton();
+    }
+
+    private void Start()
+    {
+        InitSlots();
+    }
+
+    private void InitSlots()
+    {
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX] = _weaponSlot;
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1] = _helmetSlot;
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2] = _vestSlot;
+
+        for (int i = 0; i < _quickSlots.Length; i++)
+        {
+            _slots[SlotLayout.QUICK_SLOT_START_INDEX] = _quickSlots[i];
+        }
+
+        for (int i = 0; i < _inventorySlots.Length; i++)
+        {
+            _slots[SlotLayout.INVENTORY_SLOT_START_INDEX] = _inventorySlots[i];
+        }
+
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            _slots[i].Init(this, i);
+        }
     }
 }
