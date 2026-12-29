@@ -1,4 +1,3 @@
-using JetBrains.Annotations;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -32,18 +31,14 @@ public class PlayerMovement : NetworkBehaviour
         BindNetworkEvents();
     }
 
-    private void FixedUpdate()
-    {
-    }
-
     private void Update()
     {
-        HandleMoveAction();
         SimulateOwnerMove();
         SimulateServerMove();
         SimulateOwnerRotate();
         SimulateServerRotate();
         SimulateClientMovement();
+        HandleMoveAction();
     }
 
     public override void OnNetworkDespawn()
@@ -65,49 +60,37 @@ public class PlayerMovement : NetworkBehaviour
 
     private void SimulateInput()
     {
-        if (_lastReceivedPlayerState.Tick == 0) return;
+        if (_lastReceivedPlayerState.LastReceivedInputLocalTick == 0) return;
 
         int currentTick = NetworkManager.Singleton.LocalTime.Tick;
-        int countTick = _lastReceivedPlayerState.Tick + 1;
+        int countTick = _lastReceivedPlayerState.LastReceivedInputLocalTick + 1;
         float tickDelta = 1 / (float)NetworkManager.Singleton.NetworkConfig.TickRate;
 
         Vector3 position = _lastReceivedPlayerState.Position;
 
-        /*
-        if (!IsServer)
-        {
-            Debug.Log($"SimulateInput : LastReceivedPlayerStatePosition {position}, ClientSimulatedPosition {transform.position}, \n" +
-                $"LastReceivedPlayerState Tick {_lastReceivedPlayerState.Tick}, CurrentTick : {currentTick}");
-        }
-        */
-
         while (countTick <= currentTick)
         {
-            NetworkPlayerInput serverTickPlayerInput = PlayerDataManager.Instance.GetPlayerInputServerTick(OwnerClientId, countTick);
-            // serverTickPlayerInput.Print();
+            NetworkPlayerInput serverTickPlayerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, countTick);
             Vector3 simulatedMove =
                 (_camera.transform.right * serverTickPlayerInput.MoveDirection.x +
                 _camera.transform.up * serverTickPlayerInput.MoveDirection.y) * _moveSpeed * tickDelta;
             simulatedMove.y = 0f;
 
             position += simulatedMove;
-            /*
-            if (!IsServer)
-                Debug.Log($"SimulatedMovePosition {position}");
-            */
+            
             countTick++;
         }
 
         float sqrDistance = Vector3.SqrMagnitude(transform.position - position);
-        /*
+        
         if (!IsServer)
         {
             Debug.Log($"Position Difference : ClientSimulatedPosition {transform.position}, ServerSimulatedPosition {position},\n" +
                 $"SqrDistance : {sqrDistance}");
         }
-        */
-        // if (sqrDistance < 0.01f) return;
-        // transform.position = Vector3.Lerp(transform.position, position, _lerpSpeed);
+        
+        if (sqrDistance < 0.01f) return;
+        transform.position = Vector3.Lerp(transform.position, position, _lerpSpeed);
     }
 
     private void SimulateOwnerMove()
@@ -131,10 +114,8 @@ public class PlayerMovement : NetworkBehaviour
         NetworkPlayerInput playerInput = _lastReceivedPlayerInput;
 
         if (_lastReceivedPlayerInput.LocalTick > currentTick)
-            playerInput = PlayerDataManager.Instance.GetPlayerInputLocalTick(OwnerClientId, currentTick);
+            playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, currentTick);
 
-        // Debug.Log($"SimulateServerMove : ServerTick {currentTick}, LastReceivedPlayerInputLocalTick {_lastReceivedPlayerInput.LocalTick}");
-        // _lastReceivedPlayerInput.Print();
         Vector3 inputDirection = playerInput.MoveDirection.normalized;
 
         Vector3 moveDirection =
@@ -172,7 +153,7 @@ public class PlayerMovement : NetworkBehaviour
         NetworkPlayerInput playerInput = _lastReceivedPlayerInput;
 
         if (_lastReceivedPlayerInput.LocalTick > currentTick)
-            playerInput = PlayerDataManager.Instance.GetPlayerInputLocalTick(OwnerClientId, currentTick);
+            playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, currentTick);
 
         _visual.transform.LookAt(playerInput.MouseWorldPosition);
     }
@@ -181,9 +162,6 @@ public class PlayerMovement : NetworkBehaviour
     {
         int currentTick = NetworkManager.Singleton.ServerTime.Tick;
         NetworkPlayerState playerState = _lastReceivedPlayerState;
-
-        if (_lastReceivedPlayerState.Tick > currentTick)
-            playerState = PlayerDataManager.Instance.GetPlayerState(OwnerClientId, currentTick);
 
         _serverSimulatedPosition = playerState.Position;
         _serverSimulatedForward = playerState.Forward;

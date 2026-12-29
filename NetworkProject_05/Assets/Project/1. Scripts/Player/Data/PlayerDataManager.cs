@@ -31,22 +31,10 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         return player;
     }
 
-    public NetworkPlayerInput GetPlayerInputLocalTick(ulong clientId, int localTick)
+    public NetworkPlayerInput GetPlayerInput(ulong clientId, int localTick)
     {
         if (!_playerHistoryDictionary.TryGetValue(clientId, out PlayerHistory playerHistory)) return default;
         return playerHistory.GetPlayerInputLocalTick(localTick);
-    }
-
-    public NetworkPlayerInput GetPlayerInputServerTick(ulong clientId, int serverTick)
-    {
-        if (!_playerHistoryDictionary.TryGetValue(clientId, out PlayerHistory playerHistory)) return default;
-        return playerHistory.GetPlayerInputServerTick(serverTick);
-    }
-
-    public NetworkPlayerInput GetPlayerInputLastReceivedServerTick(ulong clientId, int serverTick)
-    {
-        if (!_playerHistoryDictionary.TryGetValue(clientId, out PlayerHistory playerHistory)) return default;
-        return playerHistory.GetPlayerInputLastReceivedServerTick(serverTick);
     }
 
     public NetworkPlayerState GetPlayerState(ulong clientId, int tick)
@@ -55,16 +43,10 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         return playerHistory.GetPlayerState(tick);
     }
 
-    public void SetPlayerInputLocalTick(ulong clientId, NetworkPlayerInput playerInput)
+    public void SetPlayerInput(ulong clientId, NetworkPlayerInput playerInput)
     {
         if (!_playerHistoryDictionary.TryGetValue(clientId, out PlayerHistory playerHistory)) return;
         playerHistory.SetPlayerInputLocalTick(playerInput);
-    }
-
-    public void SetPlayerInputServerTick(ulong clientId, NetworkPlayerInput playerInput)
-    {
-        if (!_playerHistoryDictionary.TryGetValue(clientId, out PlayerHistory playerHistory)) return;
-        playerHistory.SetPlayerInputServerTick(playerInput);
     }
 
     public void SetPlayerState(ulong clientId, NetworkPlayerState playerState)
