@@ -1667,6 +1667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Multiplayer.Tools.NetworkSimulator.Runtime::Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulator
   m_PresetAsset: {fileID: 0}
   m_PresetReference:
+    rid: 2653342117011652824
   m_Scenario:
     rid: -2
   m_IsScenarioSettingsFolded: 0
