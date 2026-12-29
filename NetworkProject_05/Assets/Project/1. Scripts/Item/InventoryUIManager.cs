@@ -27,6 +27,12 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     private void Start()
     {
         InitSlots();
+        SetInventory(_testInventory);
+    }
+
+    private void OnDestroy()
+    {
+        _inventory.OnChanged -= RefreshAll;
     }
 
     private void InitSlots()
@@ -53,7 +59,7 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
 
     public void SetInventory(LocalInventory inventory)
     {
-        if (inventory != null) _inventory.OnChanged -= RefreshAll;
+        if (_inventory != null) _inventory.OnChanged -= RefreshAll;
 
         _inventory = inventory;
         if (_inventory == null) return;

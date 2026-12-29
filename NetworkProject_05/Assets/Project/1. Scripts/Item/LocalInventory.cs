@@ -12,8 +12,8 @@ public class LocalInventory : MonoBehaviour
 
     public event Action OnChanged;
         
-    private void OnEnable() => BindTestAction();
-    private void OnDisable() => UnbindTestAction();
+    //private void OnEnable() => BindTestAction();
+    //private void OnDisable() => UnbindTestAction();
     
     public ItemStack GetSlot(int index) => _itemStacks[index];
     
@@ -50,7 +50,7 @@ public class LocalInventory : MonoBehaviour
         return amount;
     }
 
-    private void TestAddItem()
+    public void TestAddItem()
     {
         ItemType itemType = (ItemType)Random.Range(1, 6);
         ItemGrade itemGrade = (ItemGrade)Random.Range(0, 4);
