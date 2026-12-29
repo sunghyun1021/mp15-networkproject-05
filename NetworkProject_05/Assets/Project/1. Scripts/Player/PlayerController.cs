@@ -70,19 +70,12 @@ public class PlayerController : NetworkBehaviour
     {
         NetworkPlayerInput playerInput = new NetworkPlayerInput(
             NetworkManager.Singleton.LocalTime.Tick,
-            NetworkManager.Singleton.ServerTime.Tick,
             _movement.MoveDirection, 
             _movement.MouseWorldPosition,
             _attack.IsAttacking,
             _attack.PressedReload,
             _attack.PressedReloadCancel
             );
-/*
-        if (!IsServer)
-        {
-            Debug.Log($"PlayerController : SendPlayerInput LocalTime {NetworkManager.Singleton.LocalTime.Tick} ServerTime{NetworkManager.Singleton.ServerTime.Tick}");
-            playerInput.Print();
-        }*/
         PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
         SendPlayerInputRpc(playerInput);
     }
@@ -94,12 +87,7 @@ public class PlayerController : NetworkBehaviour
             _lastReceivedPlayerInput.LocalTick,
             transform.position, 
             _fieldOfView.transform.forward
-            );/*
-        if (OwnerClientId != 0)
-        {
-            Debug.Log($"PlayerController : SendPlayerState ServerTime {NetworkManager.Singleton.ServerTime.Tick}");
-            playerState.Print();
-        }*/
+            );
         SendPlayerStateRpc(playerState);
     }
 
@@ -107,13 +95,6 @@ public class PlayerController : NetworkBehaviour
     private void SendPlayerInputRpc(NetworkPlayerInput playerInput, RpcParams rpcParams = default)
     {
         PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
-        /*
-        if (rpcParams.Receive.SenderClientId != 0)
-        {
-            Debug.Log($"PlayerController : ReceivedPlayerInputRpc ServerTime {NetworkManager.Singleton.ServerTime.Tick}");
-            playerInput.Print();
-        }*/
-
         _lastReceivedPlayerInput = playerInput;
         _movement.SetLastReceivedPlayerInput(playerInput);
     }
@@ -124,12 +105,6 @@ public class PlayerController : NetworkBehaviour
         PlayerDataManager.Instance.SetPlayerState(OwnerClientId, playerState);
         _lastReceivedPlayerState = playerState;
         _movement.SetLastReceivedPlayerState(playerState);
-/*
-        if (!IsServer && OwnerClientId != 0)
-        {
-            Debug.Log($"PlayerController : ReceivedPlayerStateRpc LocalTime {NetworkManager.Singleton.LocalTime.Tick} ServerTime{NetworkManager.Singleton.ServerTime.Tick}");
-            playerState.Print();
-        }*/
     }
 
     private void BindNetworkEvents()
