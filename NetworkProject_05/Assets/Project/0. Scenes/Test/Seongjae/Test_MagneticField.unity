@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 147504694}
   m_Layer: 5
-  m_Name: '[PFB] Timer'
+  m_Name: Timer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -904,7 +904,7 @@ GameObject:
   - component: {fileID: 607922531}
   - component: {fileID: 607922532}
   m_Layer: 0
-  m_Name: MagneticFieldController
+  m_Name: SafeZoneController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -967,7 +967,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagneticFieldController
   ShowTopMostFoldoutHeaderGroup: 1
-  _magneticFieldData: {fileID: 11400000, guid: 00ee8c319b974eb43b939d113552ada1, type: 2}
+  _safeZone: {fileID: 701196609}
+  _safeZoneData: {fileID: 11400000, guid: 00ee8c319b974eb43b939d113552ada1, type: 2}
   _countDownTimer: {fileID: 823888881}
   _shrinkTimer: {fileID: 217075276}
   _timer: {fileID: 2003772049}
@@ -981,9 +982,8 @@ GameObject:
   m_Component:
   - component: {fileID: 701196608}
   - component: {fileID: 701196609}
-  - component: {fileID: 701196610}
   m_Layer: 0
-  m_Name: safeZone
+  m_Name: SafeZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1019,39 +1019,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea95a4a3e0fcb5c40bb074ceec9fa8f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShrinkField
-  _duration: 30
   _radiusPivot: {fileID: 257042522}
-  _targetPoint: {x: -15, y: 0, z: 5}
---- !u!114 &701196610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 701196607}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d814923b22c83a34b96bfe60adfe7772, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestKeyListener
-  _testKeyContexts:
-  - Label: "\uC790\uAE30\uC7A5 \uC218\uCD95 / \uD655\uC7A5"
-    ActionReference: {fileID: 6087069432059036989, guid: 25a06bd2baf37784182ade24dc1fc20a, type: 3}
-    Response:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 701196609}
-          m_TargetAssemblyTypeName: ShrinkField, Assembly-CSharp
-          m_MethodName: StartShrink
-          m_Mode: 4
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 10
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!1 &823888879
 GameObject:
   m_ObjectHideFlags: 0
@@ -2363,10 +2331,10 @@ SceneRoots:
   m_Roots:
   - {fileID: 1406229669}
   - {fileID: 843358926}
-  - {fileID: 607922530}
   - {fileID: 2138993903}
   - {fileID: 522747802}
   - {fileID: 1393578903}
-  - {fileID: 1544079489}
   - {fileID: 701196608}
+  - {fileID: 607922530}
   - {fileID: 479997647}
+  - {fileID: 1544079489}

@@ -2,20 +2,22 @@ using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 
-public class MagneticFieldController : NetworkBehaviour
+public class SafeZoneController : NetworkBehaviour
 {
-    [SerializeField] private MagneticFieldDataSO _magneticFieldData;
+    [SerializeField] private SafeZone _safeZone;
+
+    [SerializeField] private SafeZoneDataSO _safeZoneData;
     [SerializeField] private NetworkTimer _countDownTimer;
     [SerializeField] private NetworkTimer _shrinkTimer;
 
     [SerializeField] private TextMeshProUGUI _timer;
 
-    private Vector3 _targetPoint;
     private int _currentWave;
+    private float _radius;
 
     public override void OnNetworkSpawn()
     {
-        _currentWave = _magneticFieldData.WaveCounts + 1;
+        _radius = _safeZoneData.Radius;
         BindCountDownEvents();
         StartCountDown();
     }
@@ -23,26 +25,23 @@ public class MagneticFieldController : NetworkBehaviour
     private void StartCountDown()
     {
         _shrinkTimer.OnTimerFinished -= StartCountDown;
-        _currentWave--;
-
-        Debug.Log($"현재 웨이브 {_currentWave}");
-        
-        if (_currentWave <= 0)
-        {
-            Debug.Log($"웨이브 종료! {_currentWave}");
-            UnbindCountDownEvents();
-            return;
-        }
-        Debug.Log("웨이브 시작");
-        _countDownTimer.StartTimer(_magneticFieldData.CountDown);
+        _countDownTimer.StartTimer(_safeZoneData.CoolDown);
         _countDownTimer.OnTimerFinished += StartShirink;
     }
 
     private void StartShirink()
     {
         _countDownTimer.OnTimerFinished -= StartShirink;
-        _shrinkTimer.StartTimer(_magneticFieldData.Interval);
+        _shrinkTimer.StartTimer(_safeZoneData.ShrinkTime);
         _shrinkTimer.OnTimerFinished += StartCountDown;
+
+        if (_currentWave > _safeZoneData.WaveCounts)
+        {
+            _timer.text = "Final Round";
+
+            UnbindCountDownEvents();
+            return;
+        }
     }
 
     private void OnStartTimer(double time)
@@ -56,6 +55,9 @@ public class MagneticFieldController : NetworkBehaviour
     private void OnStartShrink()
     {
         _timer.text = "Shrinking...";
+        _currentWave++;
+        _safeZone.StartShrink(_radius, (float)_safeZoneData.ShrinkTime);
+        _radius *= _currentWave >= _safeZoneData.WaveCounts ? 0.0f : 0.5f;
     }
 
     private void BindCountDownEvents()
@@ -70,8 +72,9 @@ public class MagneticFieldController : NetworkBehaviour
         _countDownTimer.OnTimerFinished -= OnStartShrink;
     }
 
+    // TODO : 대미지 계산 때 적용
     private float GetCurrentDamage()
     {
-        return _currentWave * _magneticFieldData.DamageRatePerWave * _magneticFieldData.BaseDamage;
+        return _currentWave * _safeZoneData.DamageRatePerWave * _safeZoneData.BaseDamage;
     }
 }
