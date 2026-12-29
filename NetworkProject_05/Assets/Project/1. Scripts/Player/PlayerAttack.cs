@@ -73,7 +73,7 @@ public class PlayerAttack : NetworkBehaviour
     private void SimulateServerAttack()
     {
         int tick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerInput playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, tick);
+        NetworkPlayerInput playerInput = PlayerDataManager.Instance.GetPlayerInputLocalTick(OwnerClientId, tick);
         if (!playerInput.IsAttacking || !_canAttack) return;
         _lastAttackTime = Time.time;
         _stats.UseLoadedAmmo();
@@ -117,7 +117,7 @@ public class PlayerAttack : NetworkBehaviour
     private void SimulateServerReload()
     {
         int tick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerInput playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, tick);
+        NetworkPlayerInput playerInput = PlayerDataManager.Instance.GetPlayerInputLocalTick(OwnerClientId, tick);
         
         if (!_isReloading && !playerInput.PressedReload) return;
 

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -10,6 +11,9 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PlayerVisual _visual;
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private PlayerTargetDetection _targetDetection;
+
+    private NetworkPlayerInput _lastReceivedPlayerInput;
+    private NetworkPlayerState _lastReceivedPlayerState;
 
     public PlayerStats Stats => _stats;
     public PlayerAttack Attack => _attack;
@@ -66,6 +70,7 @@ public class PlayerController : NetworkBehaviour
     {
         NetworkPlayerInput playerInput = new NetworkPlayerInput(
             NetworkManager.Singleton.LocalTime.Tick,
+            NetworkManager.Singleton.ServerTime.Tick,
             _movement.MoveDirection, 
             _movement.MouseWorldPosition,
             _attack.IsAttacking,
@@ -73,7 +78,12 @@ public class PlayerController : NetworkBehaviour
             _attack.PressedReloadCancel
             );
 
-        PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
+        if (!IsServer)
+        {
+            Debug.Log("PlayerController : SendPlayerInput");
+            playerInput.Print();
+        }
+        PlayerDataManager.Instance.SetPlayerInputLocalTick(OwnerClientId, playerInput);
         SendPlayerInputRpc(playerInput);
     }
 
@@ -84,21 +94,40 @@ public class PlayerController : NetworkBehaviour
             transform.position, 
             _fieldOfView.transform.forward
             );
+        Debug.Log("PlayerController : SendPlayerState");
+        playerState.Print();
         SendPlayerStateRpc(playerState);
     }
 
     [Rpc(SendTo.Server)]
-    private void SendPlayerInputRpc(NetworkPlayerInput playerInput)
+    private void SendPlayerInputRpc(NetworkPlayerInput playerInput, RpcParams rpcParams = default)
     {
-        PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
+        PlayerDataManager.Instance.SetPlayerInputLocalTick(OwnerClientId, playerInput);
+        
+        if (rpcParams.Receive.SenderClientId != 0)
+        {
+            Debug.Log($"PlayerController : ReceivedPlayerInputRpc {NetworkManager.NetworkTickSystem.ServerTime.Tick}");
+            playerInput.Print();
+        }
+
+        Debug.Log($"Server ServerTime {NetworkManager.ServerTime.Tick} LocalTime {NetworkManager.LocalTime.Tick}");
+        
+        _lastReceivedPlayerInput = playerInput;
         _movement.SetLastReceivedPlayerInput(playerInput);
     }
 
     [Rpc(SendTo.ClientsAndHost)]
-    private void SendPlayerStateRpc(NetworkPlayerState playerState)
+    private void SendPlayerStateRpc(NetworkPlayerState playerState, RpcParams rpcParams = default)
     {
         PlayerDataManager.Instance.SetPlayerState(OwnerClientId, playerState);
+        _lastReceivedPlayerState = playerState;
         _movement.SetLastReceivedPlayerState(playerState);
+
+        if (rpcParams.Receive.SenderClientId == 0 && !IsServer)
+        {
+            Debug.Log($"PlayerController : ReceivedPlayerStateRpc {NetworkManager.NetworkTickSystem.ServerTime.Tick}");
+            playerState.Print();
+        }
     }
 
     private void BindNetworkEvents()

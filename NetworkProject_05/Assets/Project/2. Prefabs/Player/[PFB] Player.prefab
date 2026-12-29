@@ -602,7 +602,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1509830464
+  GlobalObjectIdHash: 2841534771
   InScenePlacedSourceGlobalObjectIdHash: 1509830464
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -653,8 +653,8 @@ MonoBehaviour:
   _mousePositionAction: {fileID: 4265879563256719979, guid: a0c6aa5ad2ed56e43ae1aeef05f7d2eb, type: 3}
   _visual: {fileID: 742800660087497487}
   _moveSpeed: 5
-  _lerpSpeed: 0.3
-  _slerpSpeed: 0.3
+  _lerpSpeed: 0.5
+  _slerpSpeed: 0.5
 --- !u!114 &5398632052429151584
 MonoBehaviour:
   m_ObjectHideFlags: 0

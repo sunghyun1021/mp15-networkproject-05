@@ -1667,7 +1667,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Multiplayer.Tools.NetworkSimulator.Runtime::Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulator
   m_PresetAsset: {fileID: 0}
   m_PresetReference:
-    rid: 7077825276863053921
   m_Scenario:
     rid: -2
   m_IsScenarioSettingsFolded: 0
@@ -1677,16 +1676,17 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7077825276863053921
+    - rid: 2653342117011652824
       type: {class: NetworkSimulatorPreset, ns: Unity.Multiplayer.Tools.NetworkSimulator.Runtime, asm: Unity.Multiplayer.Tools.NetworkSimulator.Runtime}
       data:
-        <Name>k__BackingField: 'Home Broadband [WIFI, Cable, Console, PC]'
-        <Description>k__BackingField: Typical of desktop and console platforms (and
-          generally speaking most mobile players too).
-        <PacketDelayMs>k__BackingField: 32
-        <PacketJitterMs>k__BackingField: 12
+        <Name>k__BackingField: 'Home Satellite [low Earth orbit]'
+        <Description>k__BackingField: Low Earth orbit satellite network scenario
+          for desktop and console platforms. Bad ping, good jitter and no packet
+          loss.
+        <PacketDelayMs>k__BackingField: 100
+        <PacketJitterMs>k__BackingField: 10
         <PacketLossInterval>k__BackingField: 0
-        <PacketLossPercent>k__BackingField: 2
+        <PacketLossPercent>k__BackingField: 0
 --- !u!1 &879051336
 GameObject:
   m_ObjectHideFlags: 0
