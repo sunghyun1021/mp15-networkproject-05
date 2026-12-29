@@ -16,10 +16,10 @@ public class SafeZone : MonoBehaviour
         _radiusRate = 1.0f / Vector3.Distance(transform.localPosition, _radiusPivot.position);
     }
 
-    public void StartShrink(float targetRadius, float duration)
+    public void StartShrink(float targetRadius, float duration, Vector3 targetPoint)
     {
         if (_shrinkRoutine != null) StopShrink();
-        _shrinkRoutine = StartCoroutine(ShrinkRoutine(targetRadius, duration));
+        _shrinkRoutine = StartCoroutine(ShrinkRoutine(targetRadius, duration, targetPoint));
     }
 
     private void StopShrink()
@@ -29,7 +29,7 @@ public class SafeZone : MonoBehaviour
         _shrinkRoutine = null;
     }
 
-    private IEnumerator ShrinkRoutine(float targetRadius, float duration)
+    private IEnumerator ShrinkRoutine(float targetRadius, float duration, Vector3 targetPoint)
     {
         float elapsed = 0.0f;
         float subElapsed = 0.0f;
@@ -37,7 +37,6 @@ public class SafeZone : MonoBehaviour
         float firstRadius = _currentRadius;
 
         Vector3 startScale = transform.localScale;
-        Vector3 targetPoint = GetValidPoint(targetRadius);
 
         targetRadius *= _radiusRate;
 
@@ -64,21 +63,14 @@ public class SafeZone : MonoBehaviour
         }
     }
 
-    private Vector3 GetValidPoint(float radius)
+    public Vector3 GetValidPoint(float radius, Vector2 randomValue)
     {
-        float randomX = Random.Range(-1.0f, 1.0f);
-        float randomZ = Random.Range(-1.0f, 1.0f);
-
-        Vector3 direction = new(randomX, 0.0f, randomZ) ;
+        Vector3 direction = new(randomValue.x, 0.0f, randomValue.y) ;
         direction = direction.normalized;
         direction *= _currentRadius;
 
         Vector3 edge = transform.position + direction;
         Vector3 targetPoint = Vector3.Lerp(edge, transform.position, radius / _currentRadius);
-        Debug.Log(Vector3.Distance(edge, targetPoint));
-
-        Debug.Log($"목표 위치 : {targetPoint}");
-
         return targetPoint;
     }
 }

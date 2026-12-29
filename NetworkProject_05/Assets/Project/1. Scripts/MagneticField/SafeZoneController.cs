@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class SafeZoneController : NetworkBehaviour
 {
+    private NetworkVariable<Vector2> _randomCoordinate = new();
+
     [SerializeField] private SafeZone _safeZone;
 
     [SerializeField] private SafeZoneDataSO _safeZoneData;
@@ -56,7 +58,10 @@ public class SafeZoneController : NetworkBehaviour
     {
         _timer.text = "Shrinking...";
         _currentWave++;
-        _safeZone.StartShrink(_radius, (float)_safeZoneData.ShrinkTime);
+
+        if (IsHost) _randomCoordinate.Value = new Vector2(Random.Range(-1.0f, 1.0f), Random.Range(-1.0f, 1.0f));
+
+        _safeZone.StartShrink(_radius, (float)_safeZoneData.ShrinkTime, _safeZone.GetValidPoint(_radius, _randomCoordinate.Value));
         _radius *= _currentWave >= _safeZoneData.WaveCounts ? 0.0f : 0.5f;
     }
 
