@@ -2065,6 +2065,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUIManager
   _isDontDestroyOnLoad: 0
+  _testInventory: {fileID: 0}
   _weaponSlot: {fileID: 2849290697088925131}
   _helmetSlot: {fileID: 2196330394476158279}
   _vestSlot: {fileID: 2192068773920689612}
@@ -6412,15 +6413,15 @@ MonoBehaviour:
   _icons:
   - {fileID: 0}
   - {fileID: 21300000, guid: 9bf3d0527336cd5488acf272535f141d, type: 3}
-  - {fileID: 21300000, guid: 57d6a2a965f414349b6ce8b34d61f5ec, type: 3}
-  - {fileID: 21300000, guid: 35f6e2049ceb1244ca5ac68cae68b762, type: 3}
-  - {fileID: 21300000, guid: 869385d2ff644e44496688e2c633877a, type: 3}
+  - {fileID: 21300000, guid: 4702be236ed319b4bb2c52a60406da99, type: 3}
+  - {fileID: 21300000, guid: df6f9429d6d1d48478f1133e34d76850, type: 3}
+  - {fileID: 21300000, guid: f305b838c803597429ae35ed2e1b4afd, type: 3}
   - {fileID: 21300000, guid: c14805b646ac2804d95111e5ccbd8966, type: 3}
   _colors:
-  - {r: 1, g: 1, b: 1, a: 0}
-  - {r: 0.2971698, g: 0.47440523, b: 1, a: 0}
-  - {r: 0.59718764, g: 0.12459949, b: 0.754717, a: 0}
-  - {r: 0.9384706, g: 0.9433962, b: 0.29814878, a: 0}
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 0.4014329, g: 0.521079, b: 0.8773585, a: 1}
+  - {r: 0.69692284, g: 0.38203096, b: 0.8018868, a: 1}
+  - {r: 0.9384706, g: 0.9433962, b: 0.29814878, a: 1}
 --- !u!1 &4237111595580868251
 GameObject:
   m_ObjectHideFlags: 0
@@ -8870,7 +8871,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6002510515525945459}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d95a44178b66eca439c660fd0efdb195, type: 3}
   m_Name: 
