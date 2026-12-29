@@ -1019,9 +1019,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea95a4a3e0fcb5c40bb074ceec9fa8f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShrinkField
-  _duration: 5
+  _duration: 30
   _radiusPivot: {fileID: 257042522}
-  _targetPoint: {x: -25, y: 0, z: 5}
+  _targetPoint: {x: -15, y: 0, z: 5}
 --- !u!114 &701196610
 MonoBehaviour:
   m_ObjectHideFlags: 0

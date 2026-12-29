@@ -47,8 +47,7 @@ public class ShrinkField : MonoBehaviour
             if (distance * _radiusRate > transform.localScale.x - radius)
             {
                 subElapsed += Time.deltaTime;
-                float moveRate = Mathf.Clamp01(subElapsed / distance / (duration - elapsed));
-                moveRate = Mathf.SmoothStep(0.0f, 1.0f, moveRate);
+                float moveRate = Mathf.Clamp01(subElapsed / distance);
                 transform.position = Vector3.Lerp(transform.position, targetPoint, moveRate);
             }
             else
@@ -56,7 +55,7 @@ public class ShrinkField : MonoBehaviour
                 subElapsed = 0.0f;
             }
 
-            float rate = Mathf.Clamp01(elapsed / duration);
+            float rate = Mathf.Clamp01(elapsed / (duration * 0.5f));
             rate = Mathf.SmoothStep(0.0f, 1.0f, rate);
             transform.localScale = Vector3.Lerp(startScale, new Vector3(radius, 1.0f, radius), rate);
             yield return null;
