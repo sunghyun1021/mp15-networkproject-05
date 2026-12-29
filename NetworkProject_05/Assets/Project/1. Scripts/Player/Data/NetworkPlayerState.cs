@@ -3,26 +3,29 @@ using UnityEngine;
 
 public struct NetworkPlayerState : INetworkSerializable
 {
-    public int Tick;
+    public int ServerTick;
+    public int LastReceivedInputLocalTick;
     public Vector3 Position;
     public Vector3 Forward;
 
-    public NetworkPlayerState(int tick, Vector3 position, Vector3 forward)
+    public NetworkPlayerState(int serverTick, int lastReceivedInputLocalTick, Vector3 position, Vector3 forward)
     {
-        Tick = tick;
+        ServerTick = serverTick;
+        LastReceivedInputLocalTick = lastReceivedInputLocalTick;
         Position = position;
         Forward = forward;
     }
 
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
-        serializer.SerializeValue(ref Tick);
+        serializer.SerializeValue(ref ServerTick);
+        serializer.SerializeValue(ref LastReceivedInputLocalTick);
         serializer.SerializeValue(ref Position);
         serializer.SerializeValue(ref Forward);
     }
 
     public void Print()
     {
-        Debug.Log($"Tick : {Tick}, Position : {Position}, Forward : {Forward}");
+        Debug.Log($"ServerTick : {ServerTick}, LastReceivedInputLocalTick : {LastReceivedInputLocalTick}, Position : {Position}, Forward : {Forward}");
     }
 }
