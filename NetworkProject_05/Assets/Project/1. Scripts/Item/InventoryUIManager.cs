@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
 {
+    [SerializeField] private LocalInventory _testInventory;
     [SerializeField] private SlotUI _weaponSlot;
     [SerializeField] private SlotUI _helmetSlot;
     [SerializeField] private SlotUI _vestSlot;
@@ -48,6 +49,17 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
         {
             _slots[i].Init(this, i);
         }
+    }
+
+    public void SetInventory(LocalInventory inventory)
+    {
+        if (inventory != null) _inventory.OnChanged -= RefreshAll;
+
+        _inventory = inventory;
+        if (_inventory == null) return;
+
+        _inventory.OnChanged += RefreshAll;
+        RefreshAll();
     }
 
     private void RefreshAll()
