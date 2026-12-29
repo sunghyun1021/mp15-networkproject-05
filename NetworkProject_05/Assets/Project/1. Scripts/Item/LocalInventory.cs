@@ -1,19 +1,12 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
 public class LocalInventory : MonoBehaviour
 {
-    [SerializeField] private InputActionReference _addTestAction;
-    [SerializeField] private InputActionReference _printTestAction;
-    
     private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
 
     public event Action OnChanged;
-        
-    //private void OnEnable() => BindTestAction();
-    //private void OnDisable() => UnbindTestAction();
     
     public ItemStack GetSlot(int index) => _itemStacks[index];
     
@@ -50,6 +43,8 @@ public class LocalInventory : MonoBehaviour
         return amount;
     }
 
+    // ----------- 테스트 코드 ------------
+    
     public void TestAddItem()
     {
         ItemType itemType = (ItemType)Random.Range(1, 6);
@@ -82,33 +77,5 @@ public class LocalInventory : MonoBehaviour
             else Debug.Log($"[{i}] {slotType} : {stack.ItemType} / {stack.ItemGrade}등급 / {stack.Amount}개");
             
         }
-    }
-
-    private void BindTestAction()
-    {
-        _addTestAction.action.Enable();
-        _printTestAction.action.Enable();
-        
-        _addTestAction.action.performed += HandleAddTestAction;
-        _printTestAction.action.performed += HandlePrintTestAction;
-    }
-
-    private void UnbindTestAction()
-    {
-        _addTestAction.action.Disable();
-        _printTestAction.action.Disable();
-        
-        _addTestAction.action.performed -= HandleAddTestAction;
-        _printTestAction.action.performed -= HandlePrintTestAction;
-    }
-
-    private void HandleAddTestAction(InputAction.CallbackContext context)
-    {
-        TestAddItem();
-    }
-
-    private void HandlePrintTestAction(InputAction.CallbackContext context)
-    {
-        PrintAllSlot();
     }
 }

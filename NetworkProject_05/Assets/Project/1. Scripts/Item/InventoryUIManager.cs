@@ -5,6 +5,9 @@ using UnityEngine;
 public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
 {
     [SerializeField] private LocalInventory _testInventory;
+    [SerializeField] private GameObject _inventoryUI;
+    [SerializeField] private GameObject _lootBoxUI;
+    [SerializeField] private GameObject _deadBoxUI;
     [SerializeField] private SlotUI _weaponSlot;
     [SerializeField] private SlotUI _helmetSlot;
     [SerializeField] private SlotUI _vestSlot;
@@ -17,11 +20,15 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
     
     public IconDraw IconDraw => _iconDraw;
-    public bool IsOpen;
+    
+    [HideInInspector] public bool IsInventoryOpen;
+    [HideInInspector] public bool IsLootBoxOpen;
+    [HideInInspector] public bool IsDeadBoxOpen;
 
     private void Awake()
     {
         SetSingleton();
+        InActiveUI();
     }
 
     private void Start()
@@ -74,5 +81,12 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
         {
             _slots[i].SetSlotUI(_inventory.GetSlot(i));
         }
+    }
+
+    private void InActiveUI()
+    {   
+        _inventoryUI.SetActive(false);
+        _lootBoxUI.SetActive(false);
+        _deadBoxUI.SetActive(false);
     }
 }

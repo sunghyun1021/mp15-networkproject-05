@@ -9,7 +9,11 @@ public class InputActionManager : SingletonBehaviour<InputActionManager>
     private InputActionMap _currentActionMap;
 
 
-    private void Awake() => CacheComponents();
+    private void Awake()
+    {
+        SetSingleton();
+        CacheComponents();
+    }
 
     /// <summary>
     /// 플레이어 Input 활성화
