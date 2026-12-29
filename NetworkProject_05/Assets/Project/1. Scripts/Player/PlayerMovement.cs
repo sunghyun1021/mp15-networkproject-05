@@ -10,7 +10,6 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _lerpSpeed;
     [SerializeField] private float _slerpSpeed;
-    private Rigidbody _rigidbody;
     private Camera _camera;
     private Vector2 _moveDirection;
     private Vector2 _mousePosition;
@@ -82,12 +81,6 @@ public class PlayerMovement : NetworkBehaviour
         }
 
         float sqrDistance = Vector3.SqrMagnitude(transform.position - position);
-        
-        if (!IsServer)
-        {
-            Debug.Log($"Position Difference : ClientSimulatedPosition {transform.position}, ServerSimulatedPosition {position},\n" +
-                $"SqrDistance : {sqrDistance}");
-        }
         
         if (sqrDistance < 0.01f) return;
         transform.position = Vector3.Lerp(transform.position, position, _lerpSpeed);
@@ -224,7 +217,6 @@ public class PlayerMovement : NetworkBehaviour
 
     private void CacheComponents()
     {
-        _rigidbody = GetComponent<Rigidbody>();
         _camera = Camera.main;
     }
 }

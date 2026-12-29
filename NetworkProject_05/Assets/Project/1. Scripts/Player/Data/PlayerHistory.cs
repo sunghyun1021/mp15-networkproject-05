@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class PlayerHistory
 {
     private const int BUFFER_SIZE = 256;
