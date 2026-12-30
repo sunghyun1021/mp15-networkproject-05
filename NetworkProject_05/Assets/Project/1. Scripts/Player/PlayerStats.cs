@@ -16,6 +16,7 @@ public class PlayerStats : NetworkBehaviour
     [SerializeField] private NetworkVariable<int> _loadedAmmoCount;
 
     public float MaxHealth => _initialHealth;
+    public int ReloadCapacity => _reloadCapacity;
     public NetworkVariable<float> Health => _health;
     public NetworkVariable<float> Attack => _attack;
     public NetworkVariable<float> Armor => _armor;

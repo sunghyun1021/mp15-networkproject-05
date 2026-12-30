@@ -8,13 +8,14 @@ public class PlayerAttack : NetworkBehaviour
     [SerializeField] private InputActionReference _attackAction;
     [SerializeField] private InputActionReference _reloadAction;
     [SerializeField] private InputActionReference _reloadCancelAction;
+    [SerializeField] private PlayerController _controller;
     [SerializeField] private PlayerStats _stats;
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private Transform _muzzlePoint;
     [SerializeField] private LayerMask _playerLayerMask;
     [SerializeField] private float _attackCooldown;
     [SerializeField] private float _reloadTime;
-    private GameObject _targetPlayer;
+    private CapsuleCollider _collider;
     private float _lastAttackTime;
     private float _reloadStartTime;
     private bool _isAttacking;
@@ -25,6 +26,7 @@ public class PlayerAttack : NetworkBehaviour
     private bool _canAttack => (Time.time - _lastAttackTime >= _attackCooldown) &&
                                 _stats.LoadedAmmoCount.Value > 0 &&
                                 !_isReloading;
+    private bool _isloadedAmmoFull => _stats.LoadedAmmoCount.Value == _stats.ReloadCapacity;
     private bool _isReloadFinished => Time.time - _reloadStartTime >= _reloadTime;
 
     public float ReloadTime => _reloadTime;
@@ -37,6 +39,8 @@ public class PlayerAttack : NetworkBehaviour
     public event Action StartReloading;
     public event Action FinishReloading;
     public event Action CancelReload;
+
+    private void Awake() => CacheComponents();
 
     public override void OnNetworkSpawn()
     {
@@ -72,21 +76,18 @@ public class PlayerAttack : NetworkBehaviour
 
     private void SimulateServerAttack()
     {
-        int tick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerInput playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, tick);
+        NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
+
         if (!playerInput.IsAttacking || !_canAttack) return;
         _lastAttackTime = Time.time;
         _stats.UseLoadedAmmo();
 
-        NetworkPlayerState playerState = PlayerDataManager.Instance.GetPlayerState(OwnerClientId, tick);
-        Vector3 position = playerState.Position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
-
-        Attack(position, playerState.Forward);
+        Attack(transform.position, _fieldOfView.transform.forward, playerInput.LastReceivedStateServerTick);
     }
 
     private void SimulateClientReload()
     {
-        if (IsServer || !_isReloading && !_pressedReload) return;
+        if (_isloadedAmmoFull || IsServer || !_isReloading && !_pressedReload) return;
 
         if (_isReloading && _pressedReloadCancel)
         {
@@ -116,10 +117,9 @@ public class PlayerAttack : NetworkBehaviour
 
     private void SimulateServerReload()
     {
-        int tick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerInput playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, tick);
-        
-        if (!_isReloading && !playerInput.PressedReload) return;
+        NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
+
+        if (_isloadedAmmoFull || !_isReloading && !playerInput.PressedReload) return;
 
         if (_isReloading && playerInput.PressedReloadCancel)
         {
@@ -148,26 +148,53 @@ public class PlayerAttack : NetworkBehaviour
         }
     }
 
-    private void Attack(Vector3 attackPosition, Vector3 attackDirection)
+    private void Attack(Vector3 attackPosition, Vector3 attackDirection, int lastReceivedStateServerTick)
     {
-        Ray ray = new Ray(attackPosition, attackDirection);
+        ulong targetClientId = OwnerClientId;
+        float targetDistance = _fieldOfView.ViewOuterRadius;
 
-        RaycastHit hit;
+        foreach (ulong id in NetworkManager.Singleton.ConnectedClientsIds)
+        {
+            if (id == OwnerClientId) continue;
 
-        if (!Physics.Raycast(ray, out hit, _fieldOfView.ViewOuterRadius, _playerLayerMask)) return;
+            NetworkPlayerState playerState = 
+                PlayerDataManager.Instance.GetPlayerState(id, lastReceivedStateServerTick);
 
-        GameObject player = hit.collider.gameObject;
-        float distance = hit.distance;
+            float angle = Vector3.Angle(attackDirection, playerState.Position - attackPosition);
+            float playerDistance = Vector3.Distance(playerState.Position, attackPosition);
+            float projectionDistance = playerDistance * Mathf.Sin(angle * Mathf.Deg2Rad);
+            float rayDistance = playerDistance * Mathf.Cos(angle * Mathf.Deg2Rad);
 
-        if (Physics.Raycast(ray, out hit, distance, _fieldOfView.ObstacleLayerMask)) return;
-        _targetPlayer = player;
+            if (projectionDistance > _collider.radius || rayDistance > _fieldOfView.ViewOuterRadius) continue;
 
-        AttackTargetPlayer();
+            if (!CanShootPlayer(attackPosition, attackDirection, rayDistance)) continue;
+
+            if (rayDistance < targetDistance)
+            {
+                targetClientId = id;
+                targetDistance = rayDistance;
+            }
+        }
+
+        if (targetClientId != OwnerClientId)
+        {
+            AttackTargetPlayer(targetClientId);
+        }
     }
 
-    private void AttackTargetPlayer()
+    private bool CanShootPlayer(Vector3 attackPosition, Vector3 attackDirection, float rayDistance)
     {
-        _targetPlayer.GetComponent<PlayerStats>().TakeDamage(OwnerClientId, _stats.Attack.Value);
+        Ray ray = new Ray(attackPosition, attackDirection);
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, rayDistance, _fieldOfView.ObstacleLayerMask)) return false;
+
+        return true;
+    }
+
+    private void AttackTargetPlayer(ulong id)
+    {
+        NetworkManager.Singleton.ConnectedClients[id].PlayerObject.GetComponent<PlayerStats>().TakeDamage(OwnerClientId, _stats.Attack.Value);
     }
 
     private void Reload()
@@ -234,5 +261,10 @@ public class PlayerAttack : NetworkBehaviour
         if (!IsServer) return;
         NetworkManager.Singleton.NetworkTickSystem.Tick -= SimulateServerAttack;
         NetworkManager.Singleton.NetworkTickSystem.Tick -= SimulateServerReload;
+    }
+
+    private void CacheComponents()
+    {
+        _collider = GetComponent<CapsuleCollider>();
     }
 }

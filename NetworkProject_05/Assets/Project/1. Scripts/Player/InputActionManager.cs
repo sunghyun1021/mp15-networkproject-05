@@ -8,7 +8,6 @@ public class InputActionManager : SingletonBehaviour<InputActionManager>
     private InputActionMap _uiActionMap;
     private InputActionMap _currentActionMap;
 
-
     private void Awake()
     {
         SetSingleton();
