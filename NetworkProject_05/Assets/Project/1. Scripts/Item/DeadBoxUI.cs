@@ -1,9 +1,0 @@
-using UnityEngine;
-
-public class DeadBoxUI : MonoBehaviour
-{
-    private void OnDisable()
-    {
-        InventoryUIManager.Instance.IsDeadBoxOpen = false;
-    }
-}

@@ -2,17 +2,27 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class LocalInventory : InventoryBase
+public class PlayerInventory : InventoryBase
 {
+    [SerializeField] private SlotUI _weaponSlot;
+    [SerializeField] private SlotUI _helmetSlot;
+    [SerializeField] private SlotUI _vestSlot;
+    [SerializeField] private SlotUI[] _quickSlots = new SlotUI[SlotLayout.QUICK_SLOT_COUNT];
+    [SerializeField] private SlotUI[] _inventorySlots = new SlotUI[SlotLayout.INVENTORY_SLOT_COUNT];
+    
+    private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
     private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
 
-    private void Update()
+    private void Awake()
     {
-        Debug.Log($"{InventoryType.name}");
+        InitSlots();
+        RefreshAll();
     }
-    
-    public ItemStack GetSlot(int index) => _itemStacks[index];
-    
+
+    private void OnEnable() => BindChangeEvent();
+
+    private void OnDisable() => UnbindChangeEvent();
+
     public int AddItem(ItemType itemType, ItemGrade itemGrade, int amount)
     {
         int maxQuantity = ItemFactory.GetMaxQuantity(itemType);
@@ -45,6 +55,46 @@ public class LocalInventory : InventoryBase
         if(amount != startAmount) OnChanged?.Invoke();
         return amount;
     }
+    
+    private void RefreshAll()
+    {
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            _slots[i].SetSlotUI(_itemStacks[i]);
+        }
+    }
+    
+    private void InitSlots()
+    {
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX] = _weaponSlot;
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1] = _helmetSlot;
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2] = _vestSlot;
+
+        for (int i = 0; i < _quickSlots.Length; i++)
+        {
+            _slots[SlotLayout.QUICK_SLOT_START_INDEX + i] = _quickSlots[i];
+        }
+
+        for (int i = 0; i < _inventorySlots.Length; i++)
+        {
+            _slots[SlotLayout.INVENTORY_SLOT_START_INDEX + i] = _inventorySlots[i];
+        }
+
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            _slots[i].Init(this, i);
+        }
+    }
+
+    private void BindChangeEvent()
+    {
+        OnChanged += RefreshAll;
+    }
+    
+    private void UnbindChangeEvent()
+    {
+        OnChanged -= RefreshAll;
+    }
 
     // ----------- 테스트 코드 ------------
     
@@ -69,7 +119,7 @@ public class LocalInventory : InventoryBase
         Debug.Log($"추가된 아이템 : {itemType}, 등급 : {itemGrade}, 수량 : {count} ");
     }
 
-    private void PrintAllSlot()
+    public void PrintAllSlot()
     {
         for (int i = 0; i < SlotLayout.TOTAL_SLOT; i++)
         {
@@ -78,7 +128,6 @@ public class LocalInventory : InventoryBase
             
             if(stack.IsEmpty()) Debug.Log($"[{i}] {slotType} 비어있음");
             else Debug.Log($"[{i}] {slotType} : {stack.ItemType} / {stack.ItemGrade}등급 / {stack.Amount}개");
-            
         }
     }
 }

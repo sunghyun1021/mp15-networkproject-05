@@ -4,29 +4,23 @@ using UnityEngine.UI;
 
 public class SlotUI : MonoBehaviour
 {
+    [SerializeField] private InventoryBase _owner;
     [SerializeField] private Image _icon;
     [SerializeField] private Image _iconPanel;
     [SerializeField] private GameObject _countPanel;
     [SerializeField] private TextMeshProUGUI _countText;
     
-    private InventoryUIManager _owner;
     private int _index;
-    
-    
-    private void Start()
-    {
-        
-    }
 
-    public void Init(InventoryUIManager owner, int index)
+    public void Init(InventoryBase inventory, int index)
     {
-        _owner = owner;
+        _owner = inventory;
         _index = index;
     }
 
     public void SetSlotUI(ItemStack itemStack)
     {
-        IconDraw iconDraw = _owner.IconDraw;
+        IconDraw iconDraw = InventoryUIManager.Instance.IconDraw;
         
         if (itemStack.IsEmpty())
         {
