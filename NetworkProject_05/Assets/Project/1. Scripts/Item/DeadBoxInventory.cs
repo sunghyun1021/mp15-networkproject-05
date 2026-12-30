@@ -15,4 +15,9 @@ public class DeadBoxInventory : InventoryBase
     {
         InventoryUIManager.Instance.IsLootBoxOpen = false;
     }
+
+    public override void TryMoveItem(int index)
+    {
+        
+    }
 }

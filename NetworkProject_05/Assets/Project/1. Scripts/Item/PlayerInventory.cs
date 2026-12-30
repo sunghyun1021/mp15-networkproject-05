@@ -56,6 +56,30 @@ public class PlayerInventory : InventoryBase
         return amount;
     }
     
+    public override void TryMoveItem(int index)
+    {
+        MoveItem(index);
+    }
+
+    private void MoveItem(int index)
+    {
+        PlayerInventory playerInventory = InventoryUIManager.Instance.PlayerInventory;
+        ItemStack itemStack = _itemStacks[index];
+        
+        int remainItem = playerInventory.AddItem(itemStack.ItemType, itemStack.ItemGrade, itemStack.Amount);
+        
+        if (remainItem != 0)
+        {
+            itemStack.Amount -= remainItem;
+        }
+        else
+        {
+            _itemStacks[index] = default;
+        }
+        
+        OnChanged?.Invoke();
+    }
+    
     private void RefreshAll()
     {
         for (int i = 0; i < _slots.Length; i++)

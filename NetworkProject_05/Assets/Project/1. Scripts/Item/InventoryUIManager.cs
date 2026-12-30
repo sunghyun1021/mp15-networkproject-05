@@ -29,13 +29,17 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     private void Awake()
     {
         SetSingleton();
-        //InActiveUI();
+        
     }
 
     private void OnEnable() => BindUIEvents();
 
-    private void OnDisable() => UnbindUIEvents();
+    private void Start()
+    {
+        //InActiveUI();
+    }
     
+    private void OnDisable() => UnbindUIEvents();
     
     private void InActiveUI()
     {   
