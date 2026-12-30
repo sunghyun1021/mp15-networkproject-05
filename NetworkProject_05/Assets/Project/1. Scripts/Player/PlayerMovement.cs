@@ -37,7 +37,6 @@ public class PlayerMovement : NetworkBehaviour
         SimulateOwnerRotate();
         SimulateServerRotate();
         SimulateClientMovement();
-        HandleMoveAction();
     }
 
     public override void OnNetworkDespawn()
@@ -179,7 +178,7 @@ public class PlayerMovement : NetworkBehaviour
             );
     }
 
-    private void HandleMoveAction()
+    private void HandleMoveAction(InputAction.CallbackContext context)
     {
         _moveDirection = _moveAction.action.ReadValue<Vector2>();
     }
@@ -193,6 +192,8 @@ public class PlayerMovement : NetworkBehaviour
     {
         if (!IsOwner) return;
 
+        _moveAction.action.performed += HandleMoveAction;
+        _moveAction.action.canceled += HandleMoveAction;
         _mousePositionAction.action.performed += HandleMousePositionAction;
     }
 
@@ -200,6 +201,8 @@ public class PlayerMovement : NetworkBehaviour
     {
         if (!IsOwner) return;
 
+        _moveAction.action.performed -= HandleMoveAction;
+        _moveAction.action.canceled -= HandleMoveAction;
         _mousePositionAction.action.performed -= HandleMousePositionAction;
     }
 
