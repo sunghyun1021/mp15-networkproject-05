@@ -119,52 +119,28 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &302651405
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 302651407}
-  - component: {fileID: 302651406}
-  m_Layer: 0
-  m_Name: LocalInventory
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &302651406
+--- !u!114 &139286098 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 4055911728297484869, guid: 3f2bf8eefc130b548ba916b06709b7fe, type: 3}
+  m_PrefabInstance: {fileID: 5097400178093344327}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 302651405}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d95a44178b66eca439c660fd0efdb195, type: 3}
+  m_Script: {fileID: 11500000, guid: d204dd50c7a9bc347847be7451a9c02f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LocalInventory
-  _addTestAction: {fileID: 0}
-  _printTestAction: {fileID: 0}
---- !u!4 &302651407
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::DeadBoxInventory
+--- !u!114 &318414141 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7476401969922686238, guid: 3f2bf8eefc130b548ba916b06709b7fe, type: 3}
+  m_PrefabInstance: {fileID: 5097400178093344327}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 302651405}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.79023, y: 0, z: -1.69625}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f34b7ac192eba7943b39346ab0808224, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryUIManager
 --- !u!1 &487734529
 GameObject:
   m_ObjectHideFlags: 0
@@ -374,13 +350,35 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 580418978}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1218365807 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3000004713384768675, guid: 3f2bf8eefc130b548ba916b06709b7fe, type: 3}
+  m_PrefabInstance: {fileID: 5097400178093344327}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d95a44178b66eca439c660fd0efdb195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+--- !u!114 &1549072262 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 664621230568656993, guid: 3f2bf8eefc130b548ba916b06709b7fe, type: 3}
+  m_PrefabInstance: {fileID: 5097400178093344327}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9805e08d8288b945a7345a59a2bb086, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootBoxUI
 --- !u!1 &2041036490
 GameObject:
   m_ObjectHideFlags: 0
@@ -416,8 +414,93 @@ MonoBehaviour:
     Response:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 302651406}
-          m_TargetAssemblyTypeName: LocalInventory, Assembly-CSharp
+        - m_Target: {fileID: 1549072262}
+          m_TargetAssemblyTypeName: LootBoxInventory, Assembly-CSharp
+          m_MethodName: TestAddItem
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - Label: 
+    ActionReference: {fileID: -717536268785536985, guid: 25a06bd2baf37784182ade24dc1fc20a, type: 3}
+    Response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1218365807}
+          m_TargetAssemblyTypeName: PlayerInventory, Assembly-CSharp
+          m_MethodName: TestAddItem
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - Label: 
+    ActionReference: {fileID: 5781415456888434863, guid: 25a06bd2baf37784182ade24dc1fc20a, type: 3}
+    Response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 318414141}
+          m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
+          m_MethodName: OpenInventoryUI
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - Label: 
+    ActionReference: {fileID: 574523169405476843, guid: 25a06bd2baf37784182ade24dc1fc20a, type: 3}
+    Response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 318414141}
+          m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
+          m_MethodName: OpenLootBoxUI
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - Label: 
+    ActionReference: {fileID: -7247071076972116904, guid: 25a06bd2baf37784182ade24dc1fc20a, type: 3}
+    Response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 318414141}
+          m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
+          m_MethodName: OpenDeadBoxUI
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - Label: 
+    ActionReference: {fileID: -7447253961427597550, guid: 25a06bd2baf37784182ade24dc1fc20a, type: 3}
+    Response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 139286098}
+          m_TargetAssemblyTypeName: DeadBoxInventory, Assembly-CSharp
           m_MethodName: TestAddItem
           m_Mode: 1
           m_Arguments:
@@ -662,10 +745,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7476401969922686238, guid: 3f2bf8eefc130b548ba916b06709b7fe, type: 3}
-      propertyPath: _testInventory
-      value: 
-      objectReference: {fileID: 302651406}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -680,4 +759,3 @@ SceneRoots:
   - {fileID: 5097400178093344327}
   - {fileID: 580418981}
   - {fileID: 2041036492}
-  - {fileID: 302651407}

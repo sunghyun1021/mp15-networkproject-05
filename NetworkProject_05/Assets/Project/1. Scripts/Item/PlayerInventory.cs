@@ -1,0 +1,167 @@
+using System;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+public class PlayerInventory : InventoryBase
+{
+    [SerializeField] private SlotUI _weaponSlot;
+    [SerializeField] private SlotUI _helmetSlot;
+    [SerializeField] private SlotUI _vestSlot;
+    [SerializeField] private SlotUI[] _quickSlots = new SlotUI[SlotLayout.QUICK_SLOT_COUNT];
+    [SerializeField] private SlotUI[] _inventorySlots = new SlotUI[SlotLayout.INVENTORY_SLOT_COUNT];
+    
+    private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
+    private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
+
+    private void Awake()
+    {
+        InitSlots();
+        RefreshAll();
+    }
+
+    private void OnEnable() => BindChangeEvent();
+
+    private void OnDisable() => UnbindChangeEvent();
+
+    public override int AddItem(ItemType itemType, ItemGrade itemGrade, int amount)
+    {
+        int maxQuantity = ItemFactory.GetMaxQuantity(itemType);
+        if (!ItemFactory.HasGrade(itemType)) itemGrade = ItemGrade.Normal;
+        
+        ItemStack tempStack = new ItemStack(itemType, itemGrade, amount);
+        int startAmount = amount;
+
+        for (int i = SlotLayout.QUICK_SLOT_START_INDEX; i < SlotLayout.TOTAL_SLOT; i++)
+        {
+            ItemStack stack = _itemStacks[i];
+            if (!stack.CanStackMore(tempStack) || stack.Amount >= maxQuantity) continue;
+            
+            int addCount = Mathf.Min(amount, maxQuantity - stack.Amount);
+             stack.Amount += addCount;
+             _itemStacks[i] = stack;
+             amount -= addCount;
+        }
+
+        for (int i = SlotLayout.QUICK_SLOT_START_INDEX; i < SlotLayout.TOTAL_SLOT; i++)
+        {
+            if (amount <= 0) break;
+            if (!_itemStacks[i].IsEmpty()) continue;
+
+            int addCount = Mathf.Min(amount, maxQuantity);
+            _itemStacks[i] = new ItemStack(itemType, itemGrade, addCount);
+            amount -= addCount;
+        }
+        
+        if(amount != startAmount) OnChanged?.Invoke();
+        return amount;
+    }
+    
+    public override void TryMoveItem(int index)
+    {
+        MoveItem(index);
+    }
+
+    private void MoveItem(int index)
+    {
+        InventoryBase targetInventory;
+
+        if (InventoryUIManager.Instance.IsLootBoxOpen) targetInventory = InventoryUIManager.Instance.LootBoxInventory;
+        else if (InventoryUIManager.Instance.IsDeadBoxOpen) targetInventory = InventoryUIManager.Instance.DeadBoxInventory;
+        else
+        {
+            Debug.Log("PlayerInventory - targetInventory 켜져있지 않음.");
+            return;
+        }
+        
+        ItemStack itemStack = _itemStacks[index];
+        if (itemStack.IsEmpty()) return;
+        
+        int remainItem = targetInventory.AddItem(itemStack.ItemType, itemStack.ItemGrade, itemStack.Amount);
+        
+        if (remainItem != 0)
+        {
+            itemStack.Amount -= remainItem;
+        }
+        else
+        {
+            _itemStacks[index] = default;
+        }
+        
+        OnChanged?.Invoke();
+    }
+    
+    private void RefreshAll()
+    {
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            _slots[i].SetSlotUI(_itemStacks[i]);
+        }
+    }
+    
+    private void InitSlots()
+    {
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX] = _weaponSlot;
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1] = _helmetSlot;
+        _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2] = _vestSlot;
+
+        for (int i = 0; i < _quickSlots.Length; i++)
+        {
+            _slots[SlotLayout.QUICK_SLOT_START_INDEX + i] = _quickSlots[i];
+        }
+
+        for (int i = 0; i < _inventorySlots.Length; i++)
+        {
+            _slots[SlotLayout.INVENTORY_SLOT_START_INDEX + i] = _inventorySlots[i];
+        }
+
+        for (int i = 0; i < _slots.Length; i++)
+        {
+            _slots[i].Init(this, i);
+        }
+    }
+
+    private void BindChangeEvent()
+    {
+        OnChanged += RefreshAll;
+    }
+    
+    private void UnbindChangeEvent()
+    {
+        OnChanged -= RefreshAll;
+    }
+
+    // ----------- 테스트 코드 ------------
+    
+    public void TestAddItem()
+    {
+        ItemType itemType = (ItemType)Random.Range(1, 6);
+        ItemGrade itemGrade = (ItemGrade)Random.Range(0, 4);
+
+        int count = 1;
+        if (itemType == ItemType.Ammo)
+        {
+            itemGrade = ItemGrade.Normal;
+            count = 30;
+        }
+        if (itemType == ItemType.Heal)
+        {
+            itemGrade = ItemGrade.Normal;
+            count = 5;
+        }
+
+        AddItem(itemType, itemGrade, count);
+        Debug.Log($"추가된 아이템 : {itemType}, 등급 : {itemGrade}, 수량 : {count} ");
+    }
+
+    public void PrintAllSlot()
+    {
+        for (int i = 0; i < SlotLayout.TOTAL_SLOT; i++)
+        {
+            ItemStack stack = _itemStacks[i];
+            string slotType = SlotLayout.GetSlotType(i).ToString();
+            
+            if(stack.IsEmpty()) Debug.Log($"[{i}] {slotType} 비어있음");
+            else Debug.Log($"[{i}] {slotType} : {stack.ItemType} / {stack.ItemGrade}등급 / {stack.Amount}개");
+        }
+    }
+}
