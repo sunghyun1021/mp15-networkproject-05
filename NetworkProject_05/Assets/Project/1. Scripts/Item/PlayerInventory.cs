@@ -23,7 +23,7 @@ public class PlayerInventory : InventoryBase
 
     private void OnDisable() => UnbindChangeEvent();
 
-    public int AddItem(ItemType itemType, ItemGrade itemGrade, int amount)
+    public override int AddItem(ItemType itemType, ItemGrade itemGrade, int amount)
     {
         int maxQuantity = ItemFactory.GetMaxQuantity(itemType);
         if (!ItemFactory.HasGrade(itemType)) itemGrade = ItemGrade.Normal;
@@ -63,10 +63,19 @@ public class PlayerInventory : InventoryBase
 
     private void MoveItem(int index)
     {
-        PlayerInventory playerInventory = InventoryUIManager.Instance.PlayerInventory;
+        InventoryBase targetInventory;
+
+        if (InventoryUIManager.Instance.IsLootBoxOpen) targetInventory = InventoryUIManager.Instance.LootBoxInventory;
+        else if (InventoryUIManager.Instance.IsDeadBoxOpen) targetInventory = InventoryUIManager.Instance.DeadBoxInventory;
+        else
+        {
+            Debug.Log("PlayerInventory - targetInventory 켜져있지 않음.");
+            return;
+        }
+        
         ItemStack itemStack = _itemStacks[index];
         
-        int remainItem = playerInventory.AddItem(itemStack.ItemType, itemStack.ItemGrade, itemStack.Amount);
+        int remainItem = targetInventory.AddItem(itemStack.ItemType, itemStack.ItemGrade, itemStack.Amount);
         
         if (remainItem != 0)
         {

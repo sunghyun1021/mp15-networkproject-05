@@ -24,7 +24,7 @@ public class LootBoxInventory : InventoryBase
         UnbindChangeEvent();
     }
     
-    public int AddItem(ItemType itemType, ItemGrade itemGrade, int amount)
+    public override int AddItem(ItemType itemType, ItemGrade itemGrade, int amount)
     {
         int maxQuantity = ItemFactory.GetMaxQuantity(itemType);
         if (!ItemFactory.HasGrade(itemType)) itemGrade = ItemGrade.Normal;
