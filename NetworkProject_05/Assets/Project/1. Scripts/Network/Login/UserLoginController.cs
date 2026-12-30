@@ -1,6 +1,5 @@
 using Firebase;
 using Firebase.Auth;
-using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,6 +13,7 @@ public class UserLoginController : MonoBehaviour
     [SerializeField] private GameObject _loginPanel;
     [SerializeField] private GameObject _registerPanel;
     [SerializeField] private GameObject _verifyPanel;
+    [SerializeField] private GameObject _titlePanel;
 
     [Header("Input Fields")]
     [SerializeField] private TMP_InputField _emailInputField;
@@ -56,6 +56,18 @@ public class UserLoginController : MonoBehaviour
         _verifyPanel.SetActive(true);
     }
 
+    private void ChangeToTitlePanel()
+    {
+        _loginPanel.SetActive(false);
+        _titlePanel.SetActive(true);
+    }
+
+    private void InitInputFields()
+    {
+        _emailInputField.text = string.Empty;
+        _passwordInputField.text = string.Empty;
+    }
+
     private async void Login()
     {
         SetInteractable(false);
@@ -67,7 +79,11 @@ public class UserLoginController : MonoBehaviour
 
             AuthResult result = await _auth.SignInWithEmailAndPasswordAsync(email, password);
             SetUseAutoLogin(toggleValue);
-            ChangeToVerifyPanel();
+
+            InitInputFields();
+
+            if (_auth.CurrentUser.IsEmailVerified) ChangeToTitlePanel();
+            else ChangeToVerifyPanel();
         }
         catch (FirebaseException e)
         {

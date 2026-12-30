@@ -10,6 +10,7 @@ public class AuthenticationProvider : MonoBehaviour
     [Header("Panels")]
     [SerializeField] private GameObject _loginPanel;
     [SerializeField] private GameObject _verifyPanel;
+    [SerializeField] private GameObject _titlePanel;
 
     [Header("Database References")]
     [SerializeField] private FirebaseReference _userInfoRef;
@@ -18,6 +19,7 @@ public class AuthenticationProvider : MonoBehaviour
     [SerializeField] private UserLoginController _userLogin;
     [SerializeField] private UserRegisterController _userRegister;
     [SerializeField] private UserVerifyController _userVerify;
+    [SerializeField] private TitlePanelController _title;
 
     private FirebaseAuth _auth;
 
@@ -35,7 +37,11 @@ public class AuthenticationProvider : MonoBehaviour
         }
         else
         {
-            if (_auth.CurrentUser.IsEmailVerified) return;
+            if (_auth.CurrentUser.IsEmailVerified)
+            {
+                _titlePanel.SetActive(true);
+                return;
+            }
             _verifyPanel.SetActive(true);
         }
     } 
@@ -45,6 +51,7 @@ public class AuthenticationProvider : MonoBehaviour
         _userLogin.SetAuthentication(_auth);
         _userRegister.SetAuthentication(_auth);
         _userVerify.SetAuthentication(_auth);
+        _title.SetAuthentication(_auth);
     }
 
     private async Task InitFirebaseAsync()

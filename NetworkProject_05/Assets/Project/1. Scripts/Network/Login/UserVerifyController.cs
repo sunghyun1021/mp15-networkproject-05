@@ -13,6 +13,7 @@ public class UserVerifyController : MonoBehaviour
     [Header("Panels")]
     [SerializeField] private GameObject _verifyPanel;
     [SerializeField] private GameObject _loginPanel;
+    [SerializeField] private GameObject _titlePanel;
 
     [Header("Texts")]
     [SerializeField] private TextMeshProUGUI _emailGuideText;
@@ -21,6 +22,8 @@ public class UserVerifyController : MonoBehaviour
     [SerializeField] private Button _completeButton;
     [SerializeField] private Button _sendEmailButton;
     [SerializeField] private Button _logOutButton;
+
+    private bool _isVerified;
 
     private void OnEnable() => BindButtonEvents();
     private void OnDisable() => UnbindButtonEvents();
@@ -39,17 +42,24 @@ public class UserVerifyController : MonoBehaviour
         _loginPanel.SetActive(true);
     }
 
-    private async void SendEmail()
+    private void ChangeToTitlePanel()
+    {
+        _verifyPanel.SetActive(false);
+        _titlePanel.SetActive(true);
+    }
+
+    public async void SendEmail()
     {
         await _auth.CurrentUser.SendEmailVerificationAsync();
     }
 
     private void Verify()
     {
-        if (_auth.CurrentUser.IsEmailVerified)
+        if (_isVerified)
         {
             _verifyPanel.SetActive(false);
             Debug.Log("UserVerifyController : 인증 성공");
+            ChangeToTitlePanel();
             return;
         }
         Debug.Log("UserVerifyController : 인증 실패");
@@ -79,6 +89,7 @@ public class UserVerifyController : MonoBehaviour
     {
         if (_auth.CurrentUser == null) return;
         _emailGuideText.text = _auth.CurrentUser.Email;
+        _isVerified = _auth.CurrentUser.IsEmailVerified;
     }
 
     private void BindAuthStateEvents()
