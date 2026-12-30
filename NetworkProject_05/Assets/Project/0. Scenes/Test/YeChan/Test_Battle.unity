@@ -464,7 +464,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 729426502}
-    PlayerPrefab: {fileID: 8098395478798066313, guid: e0eda2757397d40499788ffea2475dd0, type: 3}
+    PlayerPrefab: {fileID: 0}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: e3cbebae1f9e8a64db28e71f7b4c7f6b, type: 2}
@@ -1619,7 +1619,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1975841857}
-  - component: {fileID: 1975841856}
+  - component: {fileID: 1975841858}
   m_Layer: 0
   m_Name: PlayerSpawner
   m_TagString: Untagged
@@ -1627,23 +1627,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1975841856
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975841855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa091f87aabfcb640b11f90ead914d84, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPointPlayerSpawner
-  _playerPrefab: {fileID: 3758159420243685772, guid: e0eda2757397d40499788ffea2475dd0, type: 3}
-  _spawnPoints:
-  - {fileID: 451319455}
-  - {fileID: 1614061792}
-  - {fileID: 528835166}
 --- !u!4 &1975841857
 Transform:
   m_ObjectHideFlags: 0
@@ -1659,12 +1642,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1975841858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1975841855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d25491cd44717040a7ff8395edd2ae9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawner
+  _playerPrefab: {fileID: 3758159420243685772, guid: e0eda2757397d40499788ffea2475dd0, type: 3}
+  _spawnPoints:
+  - {fileID: 451319455}
+  - {fileID: 1614061792}
+  - {fileID: 528835166}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1322183773}
   - {fileID: 1683508743}
+  - {fileID: 1975841857}
   - {fileID: 451319455}
   - {fileID: 1614061792}
   - {fileID: 528835166}
@@ -1672,4 +1673,3 @@ SceneRoots:
   - {fileID: 729426504}
   - {fileID: 1557801417}
   - {fileID: 75704841}
-  - {fileID: 1975841857}
