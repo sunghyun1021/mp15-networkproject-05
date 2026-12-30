@@ -66,6 +66,7 @@ public class LootBoxInventory : InventoryBase
     {
         PlayerInventory playerInventory = InventoryUIManager.Instance.PlayerInventory;
         ItemStack itemStack = _itemStacks[index];
+        if (itemStack.IsEmpty()) return;
         
         int remainItem = playerInventory.AddItem(itemStack.ItemType, itemStack.ItemGrade, itemStack.Amount);
         

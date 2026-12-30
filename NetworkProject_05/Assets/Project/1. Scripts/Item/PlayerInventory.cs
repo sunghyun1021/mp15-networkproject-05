@@ -74,6 +74,7 @@ public class PlayerInventory : InventoryBase
         }
         
         ItemStack itemStack = _itemStacks[index];
+        if (itemStack.IsEmpty()) return;
         
         int remainItem = targetInventory.AddItem(itemStack.ItemType, itemStack.ItemGrade, itemStack.Amount);
         

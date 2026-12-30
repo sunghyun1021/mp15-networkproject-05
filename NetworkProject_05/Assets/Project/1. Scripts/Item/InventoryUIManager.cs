@@ -29,18 +29,34 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     private void Awake()
     {
         SetSingleton();
-        
     }
 
     private void OnEnable() => BindUIEvents();
 
     private void Start()
     {
-        //InActiveUI();
+        InActiveUI();
     }
     
     private void OnDisable() => UnbindUIEvents();
-    
+
+    public void OpenInventoryUI()
+    {
+        OnPlayerInventoryUIOpen?.Invoke(!IsInventoryOpen);
+    }
+
+    public void OpenLootBoxUI()
+    {
+        OnPlayerInventoryUIOpen?.Invoke(!IsInventoryOpen);
+        OnLootBoxUIOpen?.Invoke(!IsLootBoxOpen);
+    }
+
+    public void OpenDeadBoxUI()
+    {
+        OnPlayerInventoryUIOpen?.Invoke(!IsInventoryOpen);
+        OnDeadBoxUIOpen?.Invoke(!IsDeadBoxOpen);
+    }
+
     private void InActiveUI()
     {   
         _inventoryUI.SetActive(false);
