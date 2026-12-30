@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "729867903603",
+    "firebase_url": "https://network-team5-cat-astrophe-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "network-team5-cat-astrophe",
+    "storage_bucket": "network-team5-cat-astrophe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:729867903603:android:df0f426358562c8da6c006",
+        "android_client_info": {
+          "package_name": "com.mp15.team5.catastrophe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPFgIZ0LLnG-5mJMoQ-YX5I0y2FUF7bek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

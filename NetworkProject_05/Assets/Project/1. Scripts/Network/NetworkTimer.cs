@@ -1,11 +1,14 @@
 using System;
 using Unity.Netcode;
+using UnityEngine;
 
 public class NetworkTimer : NetworkBehaviour
 {
     private NetworkVariable<double> _endTime = new();
+
     public event Action<double> OnTimerRefreshed;
     public event Action OnTimerFinished;
+
     private bool _isRunning;
     private double _remain;
 

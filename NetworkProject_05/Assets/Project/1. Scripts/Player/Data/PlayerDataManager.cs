@@ -17,6 +17,8 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
     public event Action LocalPlayerUnregistered;
     public event Action<KillData> PlayerDead;
 
+    private void Awake() => SetSingleton();
+
     public PlayerController GetLocalPlayer()
     {
         if (!_playerDictionary.TryGetValue(NetworkManager.Singleton.LocalClientId, out PlayerController player)) return null;
@@ -29,10 +31,10 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         return player;
     }
 
-    public NetworkPlayerInput GetPlayerInput(ulong clientId, int tick)
+    public NetworkPlayerInput GetPlayerInput(ulong clientId, int localTick)
     {
         if (!_playerHistoryDictionary.TryGetValue(clientId, out PlayerHistory playerHistory)) return default;
-        return playerHistory.GetPlayerInput(tick);
+        return playerHistory.GetPlayerInputLocalTick(localTick);
     }
 
     public NetworkPlayerState GetPlayerState(ulong clientId, int tick)
@@ -44,7 +46,7 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
     public void SetPlayerInput(ulong clientId, NetworkPlayerInput playerInput)
     {
         if (!_playerHistoryDictionary.TryGetValue(clientId, out PlayerHistory playerHistory)) return;
-        playerHistory.SetPlayerInput(playerInput);
+        playerHistory.SetPlayerInputLocalTick(playerInput);
     }
 
     public void SetPlayerState(ulong clientId, NetworkPlayerState playerState)

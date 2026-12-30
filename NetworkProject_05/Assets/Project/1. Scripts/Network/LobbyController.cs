@@ -120,7 +120,7 @@ public class LobbyController : MonoBehaviour
         }
         catch (SessionException e)
         {
-            Debug.Log($"{name} : ¹æ Àá±Ý ½ÇÆÐ - {e.Error} / {e.Message}");
+            Debug.Log($"{name} : ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ - {e.Error} / {e.Message}");
             _leaveButton.interactable = true;
             RefreshRoom();
         }
@@ -148,7 +148,7 @@ public class LobbyController : MonoBehaviour
         {
             _isReady = !_isReady;
             _leaveButton.interactable = !_isReady;
-            Debug.Log($"{name} : ÁØºñ »óÅÂ º¯°æ ½ÇÆÐ - {e.Error} / {e.Message}");
+            Debug.Log($"{name} : - {e.Error} / {e.Message}");
         }
 
         _readyButton.interactable = true;
@@ -165,7 +165,7 @@ public class LobbyController : MonoBehaviour
         }
         catch (SessionException e)
         {
-            Debug.Log($"{name} : ¼¼¼Ç ÅðÀå ½ÇÆÐ - {e.Error} / {e.Message}");
+            Debug.Log($"{name} : ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ - {e.Error} / {e.Message}");
         }
     }
 
@@ -226,7 +226,7 @@ public class LobbyController : MonoBehaviour
         }
         catch (SessionException e)
         {
-            Debug.Log($"{name} : ÁØºñ »óÅÂ ÃÊ±âÈ­ ½ÇÆÐ - {e.Error} / {e.Message}");
+            Debug.Log($"{name} : - {e.Error} / {e.Message}");
         }
     }
 
