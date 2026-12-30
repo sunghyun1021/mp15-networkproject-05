@@ -2,11 +2,14 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class LocalInventory : MonoBehaviour
+public class LocalInventory : InventoryBase
 {
     private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
 
-    public event Action OnChanged;
+    private void Update()
+    {
+        Debug.Log($"{InventoryType.name}");
+    }
     
     public ItemStack GetSlot(int index) => _itemStacks[index];
     

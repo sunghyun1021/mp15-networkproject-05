@@ -18,6 +18,10 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
 
     private LocalInventory _inventory;
     private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
+
+    public Action<bool> OnPlayerInventoryUIOpen;
+    public Action<bool> OnLootBoxUIOpen;
+    public Action<bool> OnDeadBoxUIOpen;
     
     public IconDraw IconDraw => _iconDraw;
     
@@ -31,17 +35,32 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
         InActiveUI();
     }
 
+    private void OnEnable() => BindUIEvents();
+
     private void Start()
     {
         InitSlots();
         SetInventory(_testInventory);
     }
 
+    private void OnDisable() => UnbindUIEvents();
+
     private void OnDestroy()
     {
         _inventory.OnChanged -= RefreshAll;
     }
 
+    public void SetInventory(LocalInventory inventory)
+    {
+        if (_inventory != null) _inventory.OnChanged -= RefreshAll;
+
+        _inventory = inventory;
+        if (_inventory == null) return;
+
+        _inventory.OnChanged += RefreshAll;
+        RefreshAll();
+    }
+    
     private void InitSlots()
     {
         _slots[SlotLayout.EQUIPMENT_SLOT_START_INDEX] = _weaponSlot;
@@ -64,17 +83,6 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
         }
     }
 
-    public void SetInventory(LocalInventory inventory)
-    {
-        if (_inventory != null) _inventory.OnChanged -= RefreshAll;
-
-        _inventory = inventory;
-        if (_inventory == null) return;
-
-        _inventory.OnChanged += RefreshAll;
-        RefreshAll();
-    }
-
     private void RefreshAll()
     {
         for (int i = 0; i < _slots.Length; i++)
@@ -88,5 +96,37 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
         _inventoryUI.SetActive(false);
         _lootBoxUI.SetActive(false);
         _deadBoxUI.SetActive(false);
+    }
+
+    private void BindUIEvents()
+    {
+        OnPlayerInventoryUIOpen += OpenPlayerInventoryUIEvent;
+        OnLootBoxUIOpen += OpenBindLootBoxUIEvent;
+        OnDeadBoxUIOpen += OpenBindDeadBoxUIEvent;
+    }
+
+    private void UnbindUIEvents()
+    {
+        OnPlayerInventoryUIOpen -= OpenPlayerInventoryUIEvent;
+        OnLootBoxUIOpen -= OpenBindLootBoxUIEvent;
+        OnDeadBoxUIOpen -= OpenBindDeadBoxUIEvent;
+    }
+
+    private void OpenPlayerInventoryUIEvent(bool isOpen)
+    {
+        _inventoryUI.SetActive(isOpen);
+        IsInventoryOpen = isOpen;
+    }
+    
+    private void OpenBindLootBoxUIEvent(bool isOpen)
+    {
+        _lootBoxUI.SetActive(isOpen);
+        IsLootBoxOpen = isOpen;
+    }
+    
+    private void OpenBindDeadBoxUIEvent(bool isOpen)
+    {
+        _deadBoxUI.SetActive(isOpen);
+        IsDeadBoxOpen = isOpen;
     }
 }
