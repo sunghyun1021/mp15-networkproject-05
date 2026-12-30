@@ -51,7 +51,7 @@ public class PlayerStats : NetworkBehaviour
 
         if (_health.Value <= 0)
         {
-            PlayerDiedRpc(attackerId, OwnerClientId);
+            SendPlayerDiedRpc(attackerId, OwnerClientId);
             NetworkObject.Despawn(true);
         }
     }
@@ -79,7 +79,7 @@ public class PlayerStats : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    private void PlayerDiedRpc(ulong killerId, ulong victimId)
+    private void SendPlayerDiedRpc(ulong killerId, ulong victimId)
     {
         OnDead?.Invoke();
         PlayerDataManager.Instance.OnPlayerDead(killerId, victimId);

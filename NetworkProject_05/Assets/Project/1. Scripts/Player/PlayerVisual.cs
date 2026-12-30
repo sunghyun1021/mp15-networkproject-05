@@ -3,6 +3,8 @@ using UnityEngine.Rendering;
 
 public class PlayerVisual : MonoBehaviour
 {
+    [SerializeField] private GameObject _stencilObject;
+    [SerializeField] private GameObject _originalObject;
     [SerializeField] private SkinnedMeshRenderer _stencilMeshRenderer;
     [SerializeField] private SkinnedMeshRenderer _originalMeshRenderer;
     [SerializeField] private PlayerUI _playerUI;
@@ -12,13 +14,13 @@ public class PlayerVisual : MonoBehaviour
     {
         if (isOwner)
         {
-            _stencilMeshRenderer.gameObject.SetActive(false);
-            _originalMeshRenderer.gameObject.SetActive(true);
+            _stencilObject.SetActive(false);
+            _originalObject.SetActive(true);
         }
         else
         {
-            _stencilMeshRenderer.gameObject.SetActive(true);
-            _originalMeshRenderer.gameObject.SetActive(false);
+            _stencilObject.SetActive(true);
+            _originalObject.SetActive(false);
             HideUI();
         }
     }

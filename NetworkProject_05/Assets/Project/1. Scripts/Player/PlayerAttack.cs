@@ -39,6 +39,7 @@ public class PlayerAttack : NetworkBehaviour
     public event Action StartReloading;
     public event Action FinishReloading;
     public event Action CancelReload;
+    public event Action<bool> OnAttack;
 
     private void Awake() => CacheComponents();
 
@@ -69,20 +70,32 @@ public class PlayerAttack : NetworkBehaviour
 
     private void SimulateClientAttack()
     {
-        if (IsServer || !IsOwner || !_isAttacking || !_canAttack) return;
-        Vector3 position = transform.position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
+        if (IsServer || !IsOwner) return;
+
+        if (!_isAttacking || !_canAttack)
+        {
+            OnAttack?.Invoke(false);
+            return;
+        }
         _lastAttackTime = Time.time;
+        OnAttack?.Invoke(true);
     }
 
     private void SimulateServerAttack()
     {
         NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
 
-        if (!playerInput.IsAttacking || !_canAttack) return;
+        if (!playerInput.IsAttacking || !_canAttack)
+        {
+            SendAttackRpc(false);
+            return;
+        }
+
         _lastAttackTime = Time.time;
         _stats.UseLoadedAmmo();
 
         Attack(transform.position, _fieldOfView.transform.forward, playerInput.LastReceivedStateServerTick);
+        SendAttackRpc(true);
     }
 
     private void SimulateClientReload()
@@ -157,7 +170,7 @@ public class PlayerAttack : NetworkBehaviour
         {
             if (id == OwnerClientId) continue;
 
-            NetworkPlayerState playerState = 
+            NetworkPlayerState playerState =
                 PlayerDataManager.Instance.GetPlayerState(id, lastReceivedStateServerTick);
 
             float angle = Vector3.Angle(attackDirection, playerState.Position - attackPosition);
@@ -197,14 +210,20 @@ public class PlayerAttack : NetworkBehaviour
         NetworkManager.Singleton.ConnectedClients[id].PlayerObject.GetComponent<PlayerStats>().TakeDamage(OwnerClientId, _stats.Attack.Value);
     }
 
-    private void Reload()
+    [Rpc(SendTo.Everyone)]
+    private void SendAttackRpc(bool isAttacking)
+    {
+        if (!IsOwner || IsServer) OnAttack?.Invoke(isAttacking);
+    }
+
+    private void Reload() 
     {
         _stats.Reload();
-        ReloadRpc();
+        SendReloadRpc();
     }
 
     [Rpc(SendTo.Owner)]
-    private void ReloadRpc()
+    private void SendReloadRpc()
     {
         FinishReloading?.Invoke();
     }

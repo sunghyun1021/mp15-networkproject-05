@@ -1,5 +1,7 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : NetworkBehaviour
@@ -20,6 +22,8 @@ public class PlayerMovement : NetworkBehaviour
 
     public Vector2 MoveDirection => _moveDirection;
     public Vector3 MouseWorldPosition => _mouseWorldPosition;
+
+    public event Action<bool> OnMove;
 
     private void Awake() => CacheComponents();
 
@@ -84,6 +88,9 @@ public class PlayerMovement : NetworkBehaviour
             _camera.transform.up * _moveDirection.y);
         moveDirection.y = 0f;
         transform.position += moveDirection * _moveSpeed * Time.deltaTime;
+
+        if (moveDirection == Vector3.zero) OnMove?.Invoke(false);
+        else OnMove?.Invoke(true);
     }
 
     private void SimulateServerMove()
@@ -103,6 +110,9 @@ public class PlayerMovement : NetworkBehaviour
             _camera.transform.up * inputDirection.y);
         moveDirection.y = 0f;
         transform.position += moveDirection * _moveSpeed * Time.deltaTime;
+
+        if (moveDirection == Vector3.zero) OnMove?.Invoke(false);
+        else OnMove?.Invoke(true);
     }
 
     private void SimulateOwnerRotate()
@@ -164,6 +174,9 @@ public class PlayerMovement : NetworkBehaviour
             _serverSimulatedForward,
             _slerpSpeed
             );
+
+        if (sqrDistance < 0.1f) OnMove?.Invoke(false);
+        else OnMove?.Invoke(true);
     }
 
     private void HandleMoveAction(InputAction.CallbackContext context)

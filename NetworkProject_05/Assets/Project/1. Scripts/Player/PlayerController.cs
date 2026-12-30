@@ -15,6 +15,7 @@ public class PlayerController : NetworkBehaviour
 
     public PlayerStats Stats => _stats;
     public PlayerAttack Attack => _attack;
+    public PlayerVisual Visual => _visual;
     public PlayerTargetDetection TargetDetection => _targetDetection;
     public NetworkPlayerInput LastReceivedPlayerInput => _lastReceivedPlayerInput;
     public NetworkPlayerState LastReceivedPlayerState => _lastReceivedPlayerState;
