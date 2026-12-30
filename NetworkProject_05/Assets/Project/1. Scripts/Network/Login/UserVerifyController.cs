@@ -13,6 +13,7 @@ public class UserVerifyController : MonoBehaviour
     [Header("Panels")]
     [SerializeField] private GameObject _verifyPanel;
     [SerializeField] private GameObject _loginPanel;
+    [SerializeField] private GameObject _titlePanel;
 
     [Header("Texts")]
     [SerializeField] private TextMeshProUGUI _emailGuideText;
@@ -32,6 +33,13 @@ public class UserVerifyController : MonoBehaviour
         BindAuthStateEvents();
     }
 
+    private void SetInteractable(bool isInteractable)
+    {
+        _completeButton.interactable = isInteractable;
+        _sendEmailButton.interactable = isInteractable;
+        _logOutButton.interactable = isInteractable;
+    }
+
     private void ReturnToLoginPanelWithSignOut()
     {
         _auth.SignOut();
@@ -39,17 +47,29 @@ public class UserVerifyController : MonoBehaviour
         _loginPanel.SetActive(true);
     }
 
-    private async void SendEmail()
+    private void ChangeToTitlePanel()
     {
-        await _auth.CurrentUser.SendEmailVerificationAsync();
+        _verifyPanel.SetActive(false);
+        _titlePanel.SetActive(true);
     }
 
-    private void Verify()
+    public async void SendEmail()
     {
+        SetInteractable(false);
+        await _auth.CurrentUser.SendEmailVerificationAsync();
+        SetInteractable(true);
+    }
+
+    private async void Verify()
+    {
+        SetInteractable(false);
+        await _auth.CurrentUser.ReloadAsync();
+        SetInteractable(true);
         if (_auth.CurrentUser.IsEmailVerified)
         {
             _verifyPanel.SetActive(false);
             Debug.Log("UserVerifyController : 인증 성공");
+            ChangeToTitlePanel();
             return;
         }
         Debug.Log("UserVerifyController : 인증 실패");
