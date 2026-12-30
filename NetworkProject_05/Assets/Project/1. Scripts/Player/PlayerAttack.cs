@@ -11,6 +11,7 @@ public class PlayerAttack : NetworkBehaviour
     [SerializeField] private PlayerController _controller;
     [SerializeField] private PlayerStats _stats;
     [SerializeField] private FieldOfView _fieldOfView;
+    [SerializeField] private PlayerAttackEffect _attackEffect;
     [SerializeField] private Transform _muzzlePoint;
     [SerializeField] private LayerMask _playerLayerMask;
     [SerializeField] private float _attackCooldown;
@@ -78,6 +79,13 @@ public class PlayerAttack : NetworkBehaviour
             return;
         }
         _lastAttackTime = Time.time;
+
+        Vector3 position = Attack(
+             transform.position,
+             _fieldOfView.transform.forward,
+             _controller.LastReceivedPlayerState.ServerTick
+             );
+        _attackEffect.Play(_muzzlePoint.position, position);
         OnAttack?.Invoke(true);
     }
 
@@ -94,8 +102,12 @@ public class PlayerAttack : NetworkBehaviour
         _lastAttackTime = Time.time;
         _stats.UseLoadedAmmo();
 
-        Attack(transform.position, _fieldOfView.transform.forward, playerInput.LastReceivedStateServerTick);
-        SendAttackRpc(true);
+        Vector3 position = Attack(
+            transform.position, 
+            _fieldOfView.transform.forward, 
+            playerInput.LastReceivedStateServerTick
+            );
+        SendAttackRpc(true, position);
     }
 
     private void SimulateClientReload()
@@ -161,10 +173,11 @@ public class PlayerAttack : NetworkBehaviour
         }
     }
 
-    private void Attack(Vector3 attackPosition, Vector3 attackDirection, int lastReceivedStateServerTick)
+    private Vector3 Attack(Vector3 attackPosition, Vector3 attackDirection, int lastReceivedStateServerTick)
     {
         ulong targetClientId = OwnerClientId;
         float targetDistance = _fieldOfView.ViewOuterRadius;
+        Vector3 targetPosition = Vector3.zero;
 
         foreach (ulong id in NetworkManager.Singleton.ConnectedClientsIds)
         {
@@ -186,13 +199,27 @@ public class PlayerAttack : NetworkBehaviour
             {
                 targetClientId = id;
                 targetDistance = rayDistance;
+                targetPosition = playerState.Position;
             }
         }
 
         if (targetClientId != OwnerClientId)
         {
-            AttackTargetPlayer(targetClientId);
+            if (IsServer) AttackTargetPlayer(targetClientId);
+            return targetPosition;
         }
+
+        return attackPosition + attackDirection * GetShootDistance(attackPosition, attackDirection, _fieldOfView.ViewOuterRadius);
+    }
+
+    private float GetShootDistance(Vector3 attackPosition, Vector3 attackDirection, float rayDistance)
+    {
+        Ray ray = new Ray(attackPosition, attackDirection);
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, rayDistance, _fieldOfView.ObstacleLayerMask)) return hit.distance;
+
+        return rayDistance;
     }
 
     private bool CanShootPlayer(Vector3 attackPosition, Vector3 attackDirection, float rayDistance)
@@ -211,9 +238,15 @@ public class PlayerAttack : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    private void SendAttackRpc(bool isAttacking)
+    private void SendAttackRpc(bool isAttacking, Vector3 targetPosition = default)
     {
-        if (!IsOwner || IsServer) OnAttack?.Invoke(isAttacking);
+        if (!IsOwner || IsServer)
+        {
+            OnAttack?.Invoke(isAttacking);
+
+            if (isAttacking)
+                _attackEffect.Play(_muzzlePoint.position, targetPosition);
+        }
     }
 
     private void Reload() 
