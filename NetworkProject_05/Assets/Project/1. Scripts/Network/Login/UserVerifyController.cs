@@ -23,8 +23,6 @@ public class UserVerifyController : MonoBehaviour
     [SerializeField] private Button _sendEmailButton;
     [SerializeField] private Button _logOutButton;
 
-    private bool _isVerified;
-
     private void OnEnable() => BindButtonEvents();
     private void OnDisable() => UnbindButtonEvents();
     private void OnDestroy() => UnbindAuthStateEvents();
@@ -33,6 +31,13 @@ public class UserVerifyController : MonoBehaviour
     {
         _auth = auth;
         BindAuthStateEvents();
+    }
+
+    private void SetInteractable(bool isInteractable)
+    {
+        _completeButton.interactable = isInteractable;
+        _sendEmailButton.interactable = isInteractable;
+        _logOutButton.interactable = isInteractable;
     }
 
     private void ReturnToLoginPanelWithSignOut()
@@ -50,12 +55,17 @@ public class UserVerifyController : MonoBehaviour
 
     public async void SendEmail()
     {
+        SetInteractable(false);
         await _auth.CurrentUser.SendEmailVerificationAsync();
+        SetInteractable(true);
     }
 
-    private void Verify()
+    private async void Verify()
     {
-        if (_isVerified)
+        SetInteractable(false);
+        await _auth.CurrentUser.ReloadAsync();
+        SetInteractable(true);
+        if (_auth.CurrentUser.IsEmailVerified)
         {
             _verifyPanel.SetActive(false);
             Debug.Log("UserVerifyController : 인증 성공");
@@ -89,7 +99,6 @@ public class UserVerifyController : MonoBehaviour
     {
         if (_auth.CurrentUser == null) return;
         _emailGuideText.text = _auth.CurrentUser.Email;
-        _isVerified = _auth.CurrentUser.IsEmailVerified;
     }
 
     private void BindAuthStateEvents()

@@ -8677,7 +8677,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AuthenticationProvider
   _loginPanel: {fileID: 1904883769}
   _verifyPanel: {fileID: 347026501}
-  _titlePanel: {fileID: 0}
+  _titlePanel: {fileID: 49754714}
   _userInfoRef: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _userLogin: {fileID: 1631537844}
   _userRegister: {fileID: 620877603}
