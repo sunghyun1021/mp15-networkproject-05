@@ -7,13 +7,20 @@ public class PlayerStats : NetworkBehaviour
     [SerializeField] private float _initialHealth;
     [SerializeField] private float _initialAttack;
     [SerializeField] private float _initialArmor;
+    [SerializeField] private int _initialAmmoCount;
+    [SerializeField] private int _reloadCapacity;
     [SerializeField] private NetworkVariable<float> _health;
     [SerializeField] private NetworkVariable<float> _attack;
     [SerializeField] private NetworkVariable<float> _armor;
+    [SerializeField] private NetworkVariable<int> _totalAmmoCount;
+    [SerializeField] private NetworkVariable<int> _loadedAmmoCount;
 
+    public float MaxHealth => _initialHealth;
     public NetworkVariable<float> Health => _health;
     public NetworkVariable<float> Attack => _attack;
     public NetworkVariable<float> Armor => _armor;
+    public NetworkVariable<int> TotalAmmoCount => _totalAmmoCount;
+    public NetworkVariable<int> LoadedAmmoCount => _loadedAmmoCount;
 
     public event Action OnDead;
 
@@ -29,22 +36,44 @@ public class PlayerStats : NetworkBehaviour
         _health.Value = _initialHealth;
         _attack.Value = _initialAttack;
         _armor.Value = _initialArmor;
+        _totalAmmoCount.Value = _initialAmmoCount;
     }
 
     public void AddHealth(float amount)
     {
-        _health.Value = Mathf.Clamp(_health.Value + amount, 0, _initialHealth);
+        _health.Value = Mathf.Clamp(_health.Value + amount, 0, MaxHealth);
     }
 
     public void TakeDamage(ulong attackerId, float damage)
     {
-        _health.Value = Mathf.Clamp(_health.Value - CalculateDamage(damage), 0, _initialHealth);
-        Debug.Log($"플레이어 {OwnerClientId} 데미지 입음, 체력 : {_health.Value}");
+        _health.Value = Mathf.Clamp(_health.Value - CalculateDamage(damage), 0, MaxHealth);
+
         if (_health.Value <= 0)
         {
             PlayerDiedRpc(attackerId, OwnerClientId);
-            PlayerHistoryManager.Instance.GetPlayer(attackerId).AddKillListRpc(OwnerClientId);
             NetworkObject.Despawn(true);
+        }
+    }
+
+    public void UseLoadedAmmo()
+    {
+        if (_loadedAmmoCount.Value == 0) return;
+        _loadedAmmoCount.Value--;
+    }
+
+    public void Reload()
+    {
+        int loadableAmmoCount = _reloadCapacity - _loadedAmmoCount.Value;
+
+        if (_totalAmmoCount.Value >= loadableAmmoCount)
+        {
+            _loadedAmmoCount.Value += loadableAmmoCount;
+            _totalAmmoCount.Value -= loadableAmmoCount;
+        }
+        else
+        {
+            _loadedAmmoCount.Value += _totalAmmoCount.Value;
+            _totalAmmoCount.Value = 0;
         }
     }
 
@@ -52,7 +81,7 @@ public class PlayerStats : NetworkBehaviour
     private void PlayerDiedRpc(ulong killerId, ulong victimId)
     {
         OnDead?.Invoke();
-        Debug.Log($"'{killerId}' killed '{victimId}'");
+        PlayerDataManager.Instance.OnPlayerDead(killerId, victimId);
     }
 
     private void InitRandom()

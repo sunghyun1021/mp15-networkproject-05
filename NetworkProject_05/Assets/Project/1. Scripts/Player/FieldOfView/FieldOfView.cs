@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class FieldOfView : MonoBehaviour
 {
-    [SerializeField] private PlayerDetection _detection;
+    [SerializeField] private PlayerTargetDetection _detection;
     [SerializeField] private MeshFilter _viewMeshFilter;
     [SerializeField] private LayerMask _playerLayerMask;
     [SerializeField] private LayerMask _obstacleLayerMask;
@@ -22,7 +22,6 @@ public class FieldOfView : MonoBehaviour
     [SerializeField] private int _circleVertices;
     private WaitForSeconds _waitDetectionDelay;
     private List<Transform> _detectedTargets => _detection.DetectedTargets;
-    private List<Transform> _visibleTargets = new();
     private List<Vector3> _viewPoints = new();
     private List<Vector3> _vertices = new();
     private List<int> _triangles = new();
@@ -33,7 +32,6 @@ public class FieldOfView : MonoBehaviour
     public float ViewOuterRadius => _viewOuterRadius;
     public float ViewInnerRadius => _viewInnerRadius;
     public float ViewAngle => _viewAngle;
-    public List<Transform> VisibleTargets => _visibleTargets;
 
     private void Awake() => CacheComponents();
     private void Start()
@@ -64,21 +62,9 @@ public class FieldOfView : MonoBehaviour
 
     private void FindVisibleTargets()
     {
-        foreach (Transform target in _visibleTargets)
-        {
-            if (target == null) continue;
-
-            if (target.TryGetComponent(out PlayerVisual visual))
-            {
-                visual.HideShadow();
-            }
-        }
-
-        _visibleTargets.Clear();
-
         foreach (Transform target in _detectedTargets)
         {
-            if (target == null) continue;
+            if (target == null || !target.TryGetComponent(out PlayerVisual visual)) continue;
 
             Vector3 dirToTarget = (target.position - transform.position).normalized;
             float distanceToTarget = Vector3.Distance(transform.position, target.position);
@@ -87,24 +73,20 @@ public class FieldOfView : MonoBehaviour
             {
                 if (!Physics.Raycast(transform.position, dirToTarget, distanceToTarget, _obstacleLayerMask))
                 {
-                    _visibleTargets.Add(target);
-                    if (target.TryGetComponent(out PlayerVisual visual))
-                    {
-                        visual.ShowShadow();
-                    }
+                    visual.Show();
+                    continue;
                 }
             }
             else if (distanceToTarget <= _viewInnerRadius)
             {
                 if (!Physics.Raycast(transform.position, dirToTarget, distanceToTarget, _obstacleLayerMask))
                 {
-                    _visibleTargets.Add(target);
-                    if (target.TryGetComponent(out PlayerVisual visual))
-                    {
-                        visual.ShowShadow();
-                    }
+                    visual.Show();
+                    continue;
                 }
             }
+
+            visual.Hide();
         }
     }
 

@@ -129,3 +129,9 @@ InitTestScene*.unity*
 
 # .idea
 .idea
+
+# Firebase SDK Mac(.bundle), Linus(.so)
+/[Aa]ssets/Firebase/Plugins/x86_64/*.bundle
+/[Aa]ssets/Firebase/Plugins/x86_64/*.bundle.meta
+/[Aa]ssets/Firebase/Plugins/x86_64/*.so
+/[Aa]ssets/Firebase/Plugins/x86_64/*.so.meta

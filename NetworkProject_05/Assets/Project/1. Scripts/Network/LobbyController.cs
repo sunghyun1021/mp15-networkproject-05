@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
 using Unity.Netcode;
@@ -11,6 +9,7 @@ using UnityEngine.UI;
 
 public class LobbyController : MonoBehaviour
 {
+    [SerializeField] private LobbyProperties _lobbyProperty;
     [SerializeField] private string _gameSceneName;
 
     [SerializeField] private int _minPlayers;
@@ -19,17 +18,23 @@ public class LobbyController : MonoBehaviour
     [SerializeField] private Button _leaveButton;
     [SerializeField] private Button _readyButton;
     [SerializeField] private Button _startButton;
+    private Button[] _chracterSelectButtons;
 
     [SerializeField] private TextMeshProUGUI _sessionNameText;
     [SerializeField] private TextMeshProUGUI _sessionCodeText;
 
     [SerializeField] private LobbyPlayerSlot[] _playerSlots;
+    [SerializeField] private CharacterSlot[] _characterSlots;
 
     public event Action OnLeaveSession;
     private ISession _session;
     private bool _isReady;
 
-    private void OnEnable() => BindButtonEvents();
+    private void OnEnable()
+    {
+        InitCharacterSlots();
+        BindButtonEvents();
+    }
     private void OnDisable() => UnbindButtonEvents();
     private void OnDestroy()
     {
@@ -37,15 +42,19 @@ public class LobbyController : MonoBehaviour
         ResetOnExit();
     }
 
-    public void InitLobby(ISession session)
+    public async void InitLobby(ISession session)
     {
         _session = session;
         _sessionNameText.text = _session.Name;
         _sessionCodeText.text = _session.Code;
-        BindSessionEvents();
+        
         FlagStartReadyButton(_session.IsHost);
         _startButton.interactable = false;
+
+        await InitPlayerSkinAsync();
+
         RefreshRoom();
+        BindSessionEvents();
         ShowLobbyPanel();
     }
 
@@ -71,11 +80,29 @@ public class LobbyController : MonoBehaviour
         _readyButton.gameObject.SetActive(!isHost);
     }
 
+    private void InitCharacterSlots()
+    {
+        _chracterSelectButtons = new Button[_characterSlots.Length];
+        for(int i = 0; i < _characterSlots.Length; i++)
+        {
+            _characterSlots[i].InitSlot(_lobbyProperty, _lobbyProperty.SkinNames[i]);
+            _chracterSelectButtons[i] = _characterSlots[i].CharacterSelectButton;
+        }
+    }
+
     private void SetInteractable(bool isInteractable)
     {
-        _startButton.interactable = isInteractable;
         _leaveButton.interactable = isInteractable;
         _readyButton.interactable = isInteractable;
+        SetCharacterSlotInteractable(isInteractable);   
+    }
+
+    private void SetCharacterSlotInteractable(bool isInteractable)
+    {
+        foreach (CharacterSlot slot in _characterSlots)
+        {
+            slot.SetInteractable(isInteractable);
+        }
     }
 
     private async void OnStartbuttonClicked()
@@ -106,10 +133,11 @@ public class LobbyController : MonoBehaviour
         {
             _isReady = !_isReady;
             _leaveButton.interactable = !_isReady;
-            string nextState = _isReady ? LobbyPlayerSlot.STATE_READY : LobbyPlayerSlot.STATE_WAIT;
+            SetCharacterSlotInteractable(!_isReady);
+            string nextState = _isReady ? _lobbyProperty.Ready : _lobbyProperty.Wait;
 
             _session.CurrentPlayer.SetProperty(
-                LobbyPlayerSlot.STATE_KEY,
+                _lobbyProperty.StateKey,
                 new PlayerProperty(nextState, VisibilityPropertyOptions.Member)
                 );
 
@@ -139,6 +167,24 @@ public class LobbyController : MonoBehaviour
         {
             Debug.Log($"{name} : ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ - {e.Error} / {e.Message}");
         }
+    }
+
+    private async void OnCharacterSelectButtonClicked(int index)
+    {
+        SetInteractable(false);
+        if (_startButton.interactable) _startButton.interactable = false;
+
+        try
+        {
+            await _characterSlots[index].SetIconPropertyAsync(_session);
+        }
+        catch(SessionException e)
+        {
+            Debug.Log($"{name} : ÇÃ·¹ÀÌ¾î ¾ÆÀÌÄÜ ¼¼ÆÃ ½ÇÆÐ - {e.Error} / {e.Message}");
+        }
+
+        SetInteractable(true);
+        RefreshRoom();
     }
 
     private void BindSessionEvents()
@@ -174,8 +220,8 @@ public class LobbyController : MonoBehaviour
         try
         {
             _session.CurrentPlayer.SetProperty(
-            LobbyPlayerSlot.STATE_KEY,
-            new PlayerProperty(LobbyPlayerSlot.STATE_WAIT, VisibilityPropertyOptions.Member));
+            _lobbyProperty.StateKey,
+            new PlayerProperty(_lobbyProperty.Wait, VisibilityPropertyOptions.Member));
             await _session.SaveCurrentPlayerDataAsync();
         }
         catch (SessionException e)
@@ -208,6 +254,7 @@ public class LobbyController : MonoBehaviour
 
     private void HandlePlayerJoinEvents(string player)
     {
+        Debug.Log(player);
         RefreshRoom();
     }
 
@@ -226,6 +273,7 @@ public class LobbyController : MonoBehaviour
 
             bool isHost = _session.Players[i].Id == _session.Host;
             _playerSlots[i].InitInfo(_session.Players[i], isHost);
+            _playerSlots[i].SetIcon(_session.Players[i]);
 
             if (!_playerSlots[i].IsReady) allReady = false;
         }
@@ -239,11 +287,38 @@ public class LobbyController : MonoBehaviour
         _startButton.interactable = allReady;
     }
 
+    private async Task InitPlayerSkinAsync()
+    {
+        SetInteractable(false);
+        try
+        {
+            _session.CurrentPlayer.SetProperty(_lobbyProperty.SkinKey,
+                new PlayerProperty(
+                    _lobbyProperty.SkinNames[0].SkinName,
+                    VisibilityPropertyOptions.Member
+                    ));
+
+            await _session.SaveCurrentPlayerDataAsync();
+            RefreshRoom();
+        }
+        catch(SessionException e)
+        {
+            Debug.Log($"LobbyController : ÇÃ·¹ÀÌ¾î ½ºÅ² ÃÊ±âÈ­ ½ÇÆÐ - {e.Error} / {e.Message}");
+        }
+        SetInteractable(true);
+    }
+
     private void BindButtonEvents()
     {
         _leaveButton.onClick.AddListener(OnLeaveButtonClicked);
         _readyButton.onClick.AddListener(OnReadyButtonClicked);
         _startButton.onClick.AddListener(OnStartbuttonClicked);
+
+        for(int i = 0; i < _chracterSelectButtons.Length; i++)
+        {
+            int index = i;
+            _chracterSelectButtons[i].onClick.AddListener(() => OnCharacterSelectButtonClicked(index));
+        }
     }
 
     private void UnbindButtonEvents()
@@ -251,5 +326,10 @@ public class LobbyController : MonoBehaviour
         _leaveButton.onClick.RemoveListener(OnLeaveButtonClicked);
         _readyButton.onClick.RemoveListener(OnReadyButtonClicked);
         _startButton.onClick.RemoveListener(OnStartbuttonClicked);
+
+        foreach(Button characterSelectButton in _chracterSelectButtons)
+        {
+            characterSelectButton.onClick.RemoveAllListeners();
+        }
     }
 }

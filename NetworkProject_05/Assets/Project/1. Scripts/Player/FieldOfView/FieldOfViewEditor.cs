@@ -16,12 +16,6 @@ public class FieldOfViewEditor : Editor
 
         Handles.DrawLine(fieldOfView.transform.position, fieldOfView.transform.position + viewAngleA * fieldOfView.ViewOuterRadius);
         Handles.DrawLine(fieldOfView.transform.position, fieldOfView.transform.position + viewAngleB * fieldOfView.ViewOuterRadius);
-
-        Handles.color = Color.red;
-        foreach (Transform transform in fieldOfView.VisibleTargets)
-        {
-            Handles.DrawLine(fieldOfView.transform.position, transform.position);
-        }
     }
 }
 #endif

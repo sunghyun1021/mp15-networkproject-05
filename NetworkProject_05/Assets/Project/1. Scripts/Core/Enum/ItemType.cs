@@ -6,5 +6,5 @@ public enum ItemType
     Helmet,
     Vest,
     Heal,
-    Bullet
+    Ammo
 }
