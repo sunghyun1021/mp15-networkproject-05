@@ -4,6 +4,7 @@ using UnityEngine;
 public struct NetworkPlayerInput : INetworkSerializable
 {
     public int LocalTick;
+    public int LastReceivedStateServerTick;
     public Vector2 MoveDirection;
     public Vector3 MouseWorldPosition;
     public bool IsAttacking;
@@ -12,6 +13,7 @@ public struct NetworkPlayerInput : INetworkSerializable
 
     public NetworkPlayerInput(
         int localTick,
+        int lastReceivedStateServerTick,
         Vector2 moveDirection, 
         Vector3 mouseWorldPosition, 
         bool isAttacking,
@@ -20,6 +22,7 @@ public struct NetworkPlayerInput : INetworkSerializable
         )
     {
         LocalTick = localTick;
+        LastReceivedStateServerTick = lastReceivedStateServerTick;
         MoveDirection = moveDirection;
         MouseWorldPosition = mouseWorldPosition;
         IsAttacking = isAttacking;
@@ -30,6 +33,7 @@ public struct NetworkPlayerInput : INetworkSerializable
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
         serializer.SerializeValue(ref LocalTick);
+        serializer.SerializeValue(ref LastReceivedStateServerTick);
         serializer.SerializeValue(ref MoveDirection);
         serializer.SerializeValue(ref MouseWorldPosition);
         serializer.SerializeValue(ref IsAttacking);
@@ -39,7 +43,7 @@ public struct NetworkPlayerInput : INetworkSerializable
 
     public void Print()
     {
-        Debug.Log($"LocalTick : {LocalTick}, MoveDirection : {MoveDirection}, MouseWorldPosition : {MouseWorldPosition},\n" +
+        Debug.Log($"LocalTick : {LocalTick}, LastReceivedStateServerTick : {LastReceivedStateServerTick}, MoveDirection : {MoveDirection}, MouseWorldPosition : {MouseWorldPosition},\n" +
             $"IsAttacking : {IsAttacking}, PressedReload : {PressedReload}, PressedReloadCancel : {PressedReloadCancel}");
     }
 }

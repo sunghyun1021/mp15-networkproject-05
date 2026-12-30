@@ -6,6 +6,7 @@ public class PlayerMovement : NetworkBehaviour
 {
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _mousePositionAction;
+    [SerializeField] private PlayerController _controller;
     [SerializeField] private GameObject _visual;
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _lerpSpeed;
@@ -14,8 +15,6 @@ public class PlayerMovement : NetworkBehaviour
     private Vector2 _moveDirection;
     private Vector2 _mousePosition;
     private Vector3 _mouseWorldPosition;
-    private NetworkPlayerInput _lastReceivedPlayerInput;
-    private NetworkPlayerState _lastReceivedPlayerState;
     private Vector3 _serverSimulatedPosition;
     private Vector3 _serverSimulatedForward;
 
@@ -45,26 +44,15 @@ public class PlayerMovement : NetworkBehaviour
         UnbindNetworkEvents();
     }
 
-    public void SetLastReceivedPlayerInput(NetworkPlayerInput playerInput)
-    {
-        _lastReceivedPlayerInput = playerInput;
-    }
-
-
-    public void SetLastReceivedPlayerState(NetworkPlayerState playerState)
-    {
-        _lastReceivedPlayerState = playerState;
-    }
-
     private void SimulateInput()
     {
-        if (_lastReceivedPlayerState.LastReceivedInputLocalTick == 0) return;
+        if (_controller.LastReceivedPlayerState.LastReceivedInputLocalTick == 0) return;
 
         int currentTick = NetworkManager.Singleton.LocalTime.Tick;
-        int countTick = _lastReceivedPlayerState.LastReceivedInputLocalTick + 1;
+        int countTick = _controller.LastReceivedPlayerState.LastReceivedInputLocalTick + 1;
         float tickDelta = 1 / (float)NetworkManager.Singleton.NetworkConfig.TickRate;
 
-        Vector3 position = _lastReceivedPlayerState.Position;
+        Vector3 position = _controller.LastReceivedPlayerState.Position;
 
         while (countTick <= currentTick)
         {
@@ -103,9 +91,9 @@ public class PlayerMovement : NetworkBehaviour
         if (IsOwner || !IsServer) return;
 
         int currentTick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerInput playerInput = _lastReceivedPlayerInput;
+        NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
 
-        if (_lastReceivedPlayerInput.LocalTick > currentTick)
+        if (_controller.LastReceivedPlayerInput.LocalTick > currentTick)
             playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, currentTick);
 
         Vector3 inputDirection = playerInput.MoveDirection.normalized;
@@ -142,9 +130,9 @@ public class PlayerMovement : NetworkBehaviour
         if (IsOwner || !IsServer) return;
 
         int currentTick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerInput playerInput = _lastReceivedPlayerInput;
+        NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
 
-        if (_lastReceivedPlayerInput.LocalTick > currentTick)
+        if (_controller.LastReceivedPlayerInput.LocalTick > currentTick)
             playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, currentTick);
 
         _visual.transform.LookAt(playerInput.MouseWorldPosition);
@@ -153,7 +141,7 @@ public class PlayerMovement : NetworkBehaviour
     private void ReceivePlayerState()
     {
         int currentTick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerState playerState = _lastReceivedPlayerState;
+        NetworkPlayerState playerState = _controller.LastReceivedPlayerState;
 
         _serverSimulatedPosition = playerState.Position;
         _serverSimulatedForward = playerState.Forward;

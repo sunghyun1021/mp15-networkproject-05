@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -18,6 +16,8 @@ public class PlayerController : NetworkBehaviour
     public PlayerStats Stats => _stats;
     public PlayerAttack Attack => _attack;
     public PlayerTargetDetection TargetDetection => _targetDetection;
+    public NetworkPlayerInput LastReceivedPlayerInput => _lastReceivedPlayerInput;
+    public NetworkPlayerState LastReceivedPlayerState => _lastReceivedPlayerState;
 
     public override void OnNetworkSpawn()
     {
@@ -70,6 +70,7 @@ public class PlayerController : NetworkBehaviour
     {
         NetworkPlayerInput playerInput = new NetworkPlayerInput(
             NetworkManager.Singleton.LocalTime.Tick,
+            _lastReceivedPlayerState.ServerTick,
             _movement.MoveDirection, 
             _movement.MouseWorldPosition,
             _attack.IsAttacking,
@@ -96,7 +97,6 @@ public class PlayerController : NetworkBehaviour
     {
         PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
         _lastReceivedPlayerInput = playerInput;
-        _movement.SetLastReceivedPlayerInput(playerInput);
     }
 
     [Rpc(SendTo.ClientsAndHost)]
@@ -104,7 +104,6 @@ public class PlayerController : NetworkBehaviour
     {
         PlayerDataManager.Instance.SetPlayerState(OwnerClientId, playerState);
         _lastReceivedPlayerState = playerState;
-        _movement.SetLastReceivedPlayerState(playerState);
     }
 
     private void BindNetworkEvents()
