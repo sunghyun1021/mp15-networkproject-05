@@ -3,8 +3,8 @@ using UnityEngine.Rendering;
 
 public class PlayerVisual : MonoBehaviour
 {
-    [SerializeField] private MeshRenderer _stencilObjectMeshRenderer;
-    [SerializeField] private MeshRenderer _litMeshRenderer;
+    [SerializeField] private SkinnedMeshRenderer _stencilMeshRenderer;
+    [SerializeField] private SkinnedMeshRenderer _originalMeshRenderer;
     [SerializeField] private PlayerUI _playerUI;
     private bool _isShowing;
 
@@ -12,13 +12,13 @@ public class PlayerVisual : MonoBehaviour
     {
         if (isOwner)
         {
-            _stencilObjectMeshRenderer.gameObject.SetActive(false);
-            _litMeshRenderer.gameObject.SetActive(true);
+            _stencilMeshRenderer.gameObject.SetActive(false);
+            _originalMeshRenderer.gameObject.SetActive(true);
         }
         else
         {
-            _stencilObjectMeshRenderer.gameObject.SetActive(true);
-            _litMeshRenderer.gameObject.SetActive(false);
+            _stencilMeshRenderer.gameObject.SetActive(true);
+            _originalMeshRenderer.gameObject.SetActive(false);
             HideUI();
         }
     }
@@ -41,12 +41,12 @@ public class PlayerVisual : MonoBehaviour
 
     private void ShowShadow()
     {
-        _stencilObjectMeshRenderer.shadowCastingMode = ShadowCastingMode.On;
+        _stencilMeshRenderer.shadowCastingMode = ShadowCastingMode.On;
     }
 
     private void HideShadow()
     {
-        _stencilObjectMeshRenderer.shadowCastingMode = ShadowCastingMode.Off;
+        _stencilMeshRenderer.shadowCastingMode = ShadowCastingMode.Off;
     }
 
     private void ShowUI()
