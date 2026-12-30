@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public class UserRegisterController : MonoBehaviour
 {
-    [Header("Firebase Reference")]
+    [Header("Database Reference")]
     [SerializeField] private FirebaseReference _userInfoRef;
 
     [Header("Panels")]
@@ -39,29 +39,23 @@ public class UserRegisterController : MonoBehaviour
         BindButtonEvents();
         BindInputFieldEvents();
     }
-    private async void Start() => await InitFirebaseAsync();
     private void OnDisable()
     {
         UnbindButtonEvents();
         UnbindInputFieldEvents();
     }
 
-    private async Task InitFirebaseAsync()
+    public void SetAuthentication(FirebaseAuth auth)
     {
-        try
-        {
-            DependencyStatus status = await FirebaseApp.CheckAndFixDependenciesAsync();
-            if (status != DependencyStatus.Available)
-            {
-                return;
-            }
-        }
-        catch(FirebaseException e)
-        {
-            Debug.Log($"UserRegisterController : 파이어베이스 초기화 실패 - {(AuthError)e.ErrorCode} / {e.Message}");
-        }
+        _auth = auth;
+    }
 
-        _auth = FirebaseAuth.DefaultInstance;
+    private void InitInputField()
+    {
+        _emailInputField.text = string.Empty;
+        _passwordInputField.text = string.Empty;
+        _passwordConfirmInputField.text = string.Empty;
+        _nicknameInputField.text = string.Empty;
     }
 
     private void SetInteractable(bool isInteractable)
@@ -75,11 +69,17 @@ public class UserRegisterController : MonoBehaviour
     {
         _loginPanel.gameObject.SetActive(true);
         _registerPanel.gameObject.SetActive(false);
+
+        _isNicknameValid = false;
+        InitInputField();
     }
 
     private void ShowPassword(TMP_InputField inputField)
     {
-        inputField.shouldHideSoftKeyboard = !inputField.shouldHideSoftKeyboard;
+        if (inputField.inputType == TMP_InputField.InputType.Password) inputField.inputType = TMP_InputField.InputType.Standard;
+        else inputField.inputType = TMP_InputField.InputType.Password;
+
+        inputField.Select();
     }
 
     private bool TryGetPassword(out string password)
@@ -106,9 +106,14 @@ public class UserRegisterController : MonoBehaviour
 
             foreach(DataSnapshot child in snapshot.Children)
             {
-                if (name == (string)child.Child("_name").Value) return false;
+                if (name == (string)child.Child("_nickname").Value)
+                {
+                    Debug.Log("UserRegisterController : 중복된 닉네임");
+                    return false;
+                }
             }
 
+            Debug.Log("UserRegisterController : 사용 가능한 닉네임");
             return true;
         }
         catch(FirebaseException e)
@@ -119,9 +124,15 @@ public class UserRegisterController : MonoBehaviour
 
     private async Task SaveNameAsync(string name)
     {
-        UserInfo userInfo = new(_auth.CurrentUser.UserId, name);
+        UserInfo userInfo = new 
+            UserInfoBuilder(name)
+            .SetUseAutoLogin(false)
+            .Build();
+        
         string json = JsonUtility.ToJson(userInfo);
-        await _userInfoRef.Value.SetRawJsonValueAsync(json);
+        string userId = _auth.CurrentUser.UserId;
+
+        await _userInfoRef.Value.Child(userId).SetRawJsonValueAsync(json);
     }
 
     private async void Register()
@@ -140,7 +151,7 @@ public class UserRegisterController : MonoBehaviour
 
         if (!_isNicknameValid)
         {
-            Debug.Log("UserRegisterController : 닉네임이 유효성 검사 실패");
+            Debug.Log("UserRegisterController : 닉네임 유효성 검사 실패");
             SetInteractable(true);
 
             return;
@@ -150,16 +161,15 @@ public class UserRegisterController : MonoBehaviour
         {
             AuthResult result = await _auth.CreateUserWithEmailAndPasswordAsync(email, password);
             await SaveNameAsync(nickname);
+            Debug.Log("UserRegisterController : 회원가입 성공");
+            ReturnToLoginPanel();
         }
         catch(FirebaseException e)
         {
             Debug.Log($"UserRegisterController : 회원가입 실패 - {(AuthError)e.ErrorCode} / {e.Message}");
         }
 
-
-        Debug.Log("UserRegisterController : 회원가입 성공");
-        SetInteractable(true);
-        ReturnToLoginPanel();
+        SetInteractable(true);        
     }
 
     private void OnShowPasswordButtonClicked() => ShowPassword(_passwordInputField);

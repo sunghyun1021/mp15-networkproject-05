@@ -6,6 +6,7 @@ public class FirebaseReference : ScriptableObject
 {
     [Header("Path")]
     [SerializeField] private string _path;
+
     public DatabaseReference Value => GetRefrence();
 
     private DatabaseReference GetRefrence()
