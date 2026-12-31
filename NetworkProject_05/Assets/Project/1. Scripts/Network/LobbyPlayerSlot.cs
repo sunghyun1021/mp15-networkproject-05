@@ -1,3 +1,6 @@
+using Firebase;
+using Firebase.Auth;
+using Firebase.Database;
 using System.Threading.Tasks;
 using TMPro;
 using Unity.Services.Multiplayer;
@@ -6,6 +9,7 @@ using UnityEngine.UI;
 
 public class LobbyPlayerSlot : MonoBehaviour
 {
+    [SerializeField] private FirebaseReference _userInfo;
     [SerializeField] private LobbyProperties _lobbyProperty;
 
     public bool IsReady { get; private set; }
@@ -16,10 +20,14 @@ public class LobbyPlayerSlot : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _playerStateText;
     [SerializeField] private RawImage _characterIcon;
 
-    public void InitInfo(IReadOnlyPlayer player, bool isHost)
-    {
-        string name = player.Id.Substring(0, _idLength);
-        _playerNameText.text = name;
+    public void InitInfo(IReadOnlyPlayer player, bool isHost, FirebaseAuth auth)
+    {        
+        if(player.Properties.TryGetValue(_lobbyProperty.NameKey, out PlayerProperty nameValue))
+        {
+            _playerNameText.text = nameValue.Value;
+        }
+        else _playerNameText.text = player.Id.Substring(0, _idLength);
+
 
         if (isHost)
         {
@@ -54,7 +62,7 @@ public class LobbyPlayerSlot : MonoBehaviour
         }
         catch (SessionException e)
         {
-            Debug.Log($"LobbyPlayerSlot : 아이콘 세팅 실패 {e.Error} / {e.Message}");
+            Debug.Log($"LobbyPlayerSlot : Can't set icon {e.Error} / {e.Message}");
         }
         
     }

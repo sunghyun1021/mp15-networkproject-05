@@ -1,3 +1,6 @@
+using Firebase;
+using Firebase.Auth;
+using Firebase.Database;
 using System;
 using System.Threading.Tasks;
 using TMPro;
@@ -9,6 +12,7 @@ using UnityEngine.UI;
 
 public class LobbyController : MonoBehaviour
 {
+    [SerializeField] private FirebaseReference _userInfo;
     [SerializeField] private LobbyProperties _lobbyProperty;
     [SerializeField] private string _gameSceneName;
 
@@ -27,6 +31,7 @@ public class LobbyController : MonoBehaviour
     [SerializeField] private CharacterSlot[] _characterSlots;
 
     public event Action OnLeaveSession;
+    private FirebaseAuth _auth;
     private ISession _session;
     private bool _isReady;
 
@@ -47,10 +52,12 @@ public class LobbyController : MonoBehaviour
         _session = session;
         _sessionNameText.text = _session.Name;
         _sessionCodeText.text = _session.Code;
-        
+        _auth = FirebaseAuth.DefaultInstance;
+
         FlagStartReadyButton(_session.IsHost);
         _startButton.interactable = false;
 
+        SetPlayerName();
         await InitPlayerSkinAsync();
 
         RefreshRoom();
@@ -120,7 +127,7 @@ public class LobbyController : MonoBehaviour
         }
         catch (SessionException e)
         {
-            Debug.Log($"{name} : ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ - {e.Error} / {e.Message}");
+            Debug.Log($"LobbyController : Can't start game - {e.Error} / {e.Message}");
             _leaveButton.interactable = true;
             RefreshRoom();
         }
@@ -148,7 +155,7 @@ public class LobbyController : MonoBehaviour
         {
             _isReady = !_isReady;
             _leaveButton.interactable = !_isReady;
-            Debug.Log($"{name} : - {e.Error} / {e.Message}");
+            Debug.Log($"LobbyController : Fail to Ready - {e.Error} / {e.Message}");
         }
 
         _readyButton.interactable = true;
@@ -165,7 +172,7 @@ public class LobbyController : MonoBehaviour
         }
         catch (SessionException e)
         {
-            Debug.Log($"{name} : ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ - {e.Error} / {e.Message}");
+            Debug.Log($"LobbyController : Can't leave room - {e.Error} / {e.Message}");
         }
     }
 
@@ -180,7 +187,7 @@ public class LobbyController : MonoBehaviour
         }
         catch(SessionException e)
         {
-            Debug.Log($"{name} : ÇÃ·¹ÀÌ¾î ¾ÆÀÌÄÜ ¼¼ÆÃ ½ÇÆÐ - {e.Error} / {e.Message}");
+            Debug.Log($"LobbyController : Fail to set player's icon - {e.Error} / {e.Message}");
         }
 
         SetInteractable(true);
@@ -226,7 +233,7 @@ public class LobbyController : MonoBehaviour
         }
         catch (SessionException e)
         {
-            Debug.Log($"{name} : - {e.Error} / {e.Message}");
+            Debug.Log($"LobbyController : Fail to exit - {e.Error} / {e.Message}");
         }
     }
 
@@ -239,6 +246,26 @@ public class LobbyController : MonoBehaviour
 
         HideLobbyPanel();
         OnLeaveSession?.Invoke();
+    }
+
+    private async void SetPlayerName()
+    {
+        try
+        {
+            DataSnapshot snapshot = await _userInfo.Value.Child(_auth.CurrentUser.UserId).Child("_nickname").GetValueAsync();
+            _session.CurrentPlayer.SetProperty(_lobbyProperty.NameKey, new PlayerProperty((string)snapshot.Value, VisibilityPropertyOptions.Member));
+            await _session.SaveCurrentPlayerDataAsync();
+        }
+        catch(SessionException e)
+        {
+            Debug.Log($"LobbyController : Fail to set player name properties - {e.Error} / {e.Message}");
+        }
+        catch(FirebaseException e)
+        {
+            Debug.Log($"LobbyController : Fail to load player nickname from database - {(AuthError)e.ErrorCode} / {e.Message}");
+        }
+
+        RefreshRoom();
     }
 
     private async Task LeaveSessionAsync()
@@ -272,7 +299,7 @@ public class LobbyController : MonoBehaviour
             }
 
             bool isHost = _session.Players[i].Id == _session.Host;
-            _playerSlots[i].InitInfo(_session.Players[i], isHost);
+            _playerSlots[i].InitInfo(_session.Players[i], isHost, _auth);
             _playerSlots[i].SetIcon(_session.Players[i]);
 
             if (!_playerSlots[i].IsReady) allReady = false;

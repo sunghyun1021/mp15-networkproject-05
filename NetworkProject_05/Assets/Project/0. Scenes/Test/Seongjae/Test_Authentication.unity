@@ -10584,7 +10584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cf9be2af1b3f6d448961ded95611991, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitlePanelController
-  _lobbySceneName: SampleScene
+  _lobbySceneName: Test_Session_List
   _titlePanel: {fileID: 49754714}
   _loginPanel: {fileID: 1904883769}
   _gameStartButton: {fileID: 10689572}

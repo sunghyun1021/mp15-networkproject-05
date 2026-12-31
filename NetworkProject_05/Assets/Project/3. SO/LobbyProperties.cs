@@ -9,6 +9,8 @@ public class LobbyProperties : ScriptableObject
     public string Wait = "WAIT";
     public string Host = "HOST";
 
+    public string NameKey = "NAME_KEY";
+
     public string SkinKey = "SKIN_KEY";
     public PlayerPrefabContext[] SkinNames;
 
