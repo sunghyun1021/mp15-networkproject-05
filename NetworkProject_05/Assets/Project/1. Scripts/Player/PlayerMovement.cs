@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,9 +9,11 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private InputActionReference _mousePositionAction;
     [SerializeField] private PlayerController _controller;
     [SerializeField] private GameObject _visual;
+    [SerializeField] private Transform _muzzlePoint;
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _lerpSpeed;
     [SerializeField] private float _slerpSpeed;
+    [SerializeField] private float _distanceThreshold;
     private Camera _camera;
     private Vector2 _moveDirection;
     private Vector2 _mousePosition;
@@ -20,6 +23,8 @@ public class PlayerMovement : NetworkBehaviour
 
     public Vector2 MoveDirection => _moveDirection;
     public Vector3 MouseWorldPosition => _mouseWorldPosition;
+
+    public event Action<bool> OnMove;
 
     private void Awake() => CacheComponents();
 
@@ -34,7 +39,6 @@ public class PlayerMovement : NetworkBehaviour
         SimulateOwnerMove();
         SimulateServerMove();
         SimulateOwnerRotate();
-        SimulateServerRotate();
         SimulateClientMovement();
     }
 
@@ -84,6 +88,9 @@ public class PlayerMovement : NetworkBehaviour
             _camera.transform.up * _moveDirection.y);
         moveDirection.y = 0f;
         transform.position += moveDirection * _moveSpeed * Time.deltaTime;
+
+        if (moveDirection == Vector3.zero) OnMove?.Invoke(false);
+        else OnMove?.Invoke(true);
     }
 
     private void SimulateServerMove()
@@ -103,6 +110,9 @@ public class PlayerMovement : NetworkBehaviour
             _camera.transform.up * inputDirection.y);
         moveDirection.y = 0f;
         transform.position += moveDirection * _moveSpeed * Time.deltaTime;
+
+        if (moveDirection == Vector3.zero) OnMove?.Invoke(false);
+        else OnMove?.Invoke(true);
     }
 
     private void SimulateOwnerRotate()
@@ -122,20 +132,22 @@ public class PlayerMovement : NetworkBehaviour
             mouseWorldPosition.z
             );
 
-        _visual.transform.LookAt(_mouseWorldPosition);
-    }
+        float distance = Vector3.Distance(_mouseWorldPosition, transform.position);
+        Vector3 muzzlePoint = _muzzlePoint.position;
+        muzzlePoint.y = 0f;
 
-    private void SimulateServerRotate()
-    {
-        if (IsOwner || !IsServer) return;
+        Vector3 muzzleDirection = (_mouseWorldPosition - muzzlePoint).normalized;
 
-        int currentTick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
-
-        if (_controller.LastReceivedPlayerInput.LocalTick > currentTick)
-            playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, currentTick);
-
-        _visual.transform.LookAt(playerInput.MouseWorldPosition);
+        if (distance < _distanceThreshold)
+        {
+            Vector3 adjustedPoint = Vector3.Lerp(transform.position, muzzlePoint, distance / _distanceThreshold);
+            Vector3 adjustedDirection = (_mouseWorldPosition - adjustedPoint).normalized;
+            _visual.transform.forward = adjustedDirection;
+        }
+        else
+        {
+            _visual.transform.forward = muzzleDirection;
+        }
     }
 
     private void ReceivePlayerState()
@@ -149,7 +161,7 @@ public class PlayerMovement : NetworkBehaviour
 
     private void SimulateClientMovement()
     {
-        if (IsOwner || IsServer) return;
+        if (IsOwner) return;
 
         float sqrDistance = Vector3.SqrMagnitude(transform.position - _serverSimulatedPosition);
 
@@ -159,11 +171,16 @@ public class PlayerMovement : NetworkBehaviour
             _lerpSpeed
             );
 
+        Debug.Log($"Current forward {_visual.transform.forward} SimulatedForward {_serverSimulatedForward}");
+
         _visual.transform.forward = Vector3.Slerp(
             _visual.transform.forward,
             _serverSimulatedForward,
             _slerpSpeed
             );
+
+        if (sqrDistance < 0.1f) OnMove?.Invoke(false);
+        else OnMove?.Invoke(true);
     }
 
     private void HandleMoveAction(InputAction.CallbackContext context)

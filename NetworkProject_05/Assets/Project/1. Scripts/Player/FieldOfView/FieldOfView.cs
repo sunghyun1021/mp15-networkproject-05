@@ -64,7 +64,7 @@ public class FieldOfView : MonoBehaviour
     {
         foreach (Transform target in _detectedTargets)
         {
-            if (target == null || !target.TryGetComponent(out PlayerVisual visual)) continue;
+            if (target == null || !target.TryGetComponent(out PlayerController playerController)) continue;
 
             Vector3 dirToTarget = (target.position - transform.position).normalized;
             float distanceToTarget = Vector3.Distance(transform.position, target.position);
@@ -73,7 +73,7 @@ public class FieldOfView : MonoBehaviour
             {
                 if (!Physics.Raycast(transform.position, dirToTarget, distanceToTarget, _obstacleLayerMask))
                 {
-                    visual.Show();
+                    playerController.Visual.Show();
                     continue;
                 }
             }
@@ -81,12 +81,12 @@ public class FieldOfView : MonoBehaviour
             {
                 if (!Physics.Raycast(transform.position, dirToTarget, distanceToTarget, _obstacleLayerMask))
                 {
-                    visual.Show();
+                    playerController.Visual.Show();
                     continue;
                 }
             }
 
-            visual.Hide();
+            playerController.Visual.Hide();
         }
     }
 
