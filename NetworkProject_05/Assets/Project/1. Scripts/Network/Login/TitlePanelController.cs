@@ -38,6 +38,7 @@ public class TitlePanelController : MonoBehaviour
 
     private void GoToLobby()
     {
+        LoginChecker.IsLoggedIn = true;
         SceneManager.LoadScene(_lobbySceneName);
     }
 
@@ -50,6 +51,7 @@ public class TitlePanelController : MonoBehaviour
     {
         if (_auth == null) return;
         _auth.SignOut();
+        LoginChecker.IsLoggedIn = false;
         ReturnToLoginPanel();
     }
 

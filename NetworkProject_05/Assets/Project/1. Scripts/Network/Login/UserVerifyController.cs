@@ -43,6 +43,7 @@ public class UserVerifyController : MonoBehaviour
     private void ReturnToLoginPanelWithSignOut()
     {
         _auth.SignOut();
+        LoginChecker.IsLoggedIn = false;
         _verifyPanel.SetActive(false);
         _loginPanel.SetActive(true);
     }

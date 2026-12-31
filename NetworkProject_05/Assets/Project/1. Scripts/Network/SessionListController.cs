@@ -6,11 +6,13 @@ using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.Multiplayer;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SessionListController : MonoBehaviour
 {
     [SerializeField] private GameObject _sessionPanel;
+    [SerializeField] private string _titleSceneName;
 
     [SerializeField] private TMP_InputField _sessionCodeInputField;
     [SerializeField] private Button _sessionCodeEnterButton;
@@ -18,6 +20,7 @@ public class SessionListController : MonoBehaviour
     [SerializeField] private GameObject _sessionSlotPrefab;
     [SerializeField] private Transform _content;
     [SerializeField] private Button _refreshButton;
+    [SerializeField] private Button _returnToTitleButton;
 
     private List<SessionSlotController> _sessionSlots = new();
     public event Action<ISession> OnEnterSession;
@@ -162,6 +165,7 @@ public class SessionListController : MonoBehaviour
         _refreshButton.interactable = canInteract;
         _sessionCodeEnterButton.interactable = canInteract;
         _sessionCodeInputField.interactable = canInteract;
+        _returnToTitleButton.interactable = canInteract;
 
         foreach(SessionSlotController slot in _sessionSlots)
         {
@@ -174,9 +178,9 @@ public class SessionListController : MonoBehaviour
         _sessionCodeInputField.text = string.Empty;
     }
 
-    private void ShowSessionListPanel()
+    private void ReturnToTitle()
     {
-        _sessionPanel.SetActive(true);
+        SceneManager.LoadScene(_titleSceneName);
     }
 
     private void HideSessionListPanel()
@@ -188,11 +192,13 @@ public class SessionListController : MonoBehaviour
     {
         _refreshButton.onClick.AddListener(OnRefreshButtonClicked);
         _sessionCodeEnterButton.onClick.AddListener(OnSessionCodeEnterButtonClicked);
+        _returnToTitleButton.onClick.AddListener(ReturnToTitle);
     }
 
     private void UnbindButtonEvents()
     {
         _refreshButton.onClick.RemoveListener(OnRefreshButtonClicked);
         _sessionCodeEnterButton.onClick.RemoveListener(OnSessionCodeEnterButtonClicked);
+        _returnToTitleButton.onClick.RemoveListener(ReturnToTitle);
     }
 }
