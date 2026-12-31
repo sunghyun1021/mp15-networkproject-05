@@ -1667,7 +1667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Multiplayer.Tools.NetworkSimulator.Runtime::Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulator
   m_PresetAsset: {fileID: 0}
   m_PresetReference:
-    rid: 2653342139929067665
+    rid: 2653342162426789977
   m_Scenario:
     rid: -2
   m_IsScenarioSettingsFolded: 0
@@ -1677,7 +1677,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2653342139929067665
+    - rid: 2653342162426789977
       type: {class: NetworkSimulatorPreset, ns: Unity.Multiplayer.Tools.NetworkSimulator.Runtime, asm: Unity.Multiplayer.Tools.NetworkSimulator.Runtime}
       data:
         <Name>k__BackingField: 'Home Satellite [low Earth orbit]'
@@ -1767,7 +1767,7 @@ Transform:
   m_GameObject: {fileID: 879051336}
   serializedVersion: 2
   m_LocalRotation: {x: 0.49960864, y: -0.20974469, z: 0.12604181, w: 0.83097047}
-  m_LocalPosition: {x: 14.05, y: 56.1, z: -26}
+  m_LocalPosition: {x: 18.41192, y: 56.1, z: -29.14403}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

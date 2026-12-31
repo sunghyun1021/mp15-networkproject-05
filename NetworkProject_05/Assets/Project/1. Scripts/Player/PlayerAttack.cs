@@ -24,10 +24,9 @@ public class PlayerAttack : NetworkBehaviour
     private bool _pressedReload;
     private bool _pressedReloadCancel;
     private bool _hasRefreshedCooltime;
-    private bool _canAttack => (Time.time - _lastAttackTime >= _attackCooldown) &&
-                                _stats.LoadedAmmoCount.Value > 0 &&
-                                !_isReloading;
-    private bool _isloadedAmmoFull => _stats.LoadedAmmoCount.Value == _stats.ReloadCapacity;
+    private bool _canAttack => _stats.LoadedAmmoCount.Value > 0 && !_isReloading;
+    private bool _isCooledDown => Time.time - _lastAttackTime >= _attackCooldown;
+    private bool _isLoadedAmmoFull => _stats.LoadedAmmoCount.Value == _stats.ReloadCapacity;
     private bool _isReloadFinished => Time.time - _reloadStartTime >= _reloadTime;
 
     public float ReloadTime => _reloadTime;
@@ -78,6 +77,13 @@ public class PlayerAttack : NetworkBehaviour
             OnAttack?.Invoke(false);
             return;
         }
+
+        if (!_isCooledDown)
+        {
+            OnAttack?.Invoke(true);
+            return;
+        }
+
         _lastAttackTime = Time.time;
 
         Vector3 position = Attack(
@@ -95,7 +101,13 @@ public class PlayerAttack : NetworkBehaviour
 
         if (!playerInput.IsAttacking || !_canAttack)
         {
-            SendAttackRpc(false);
+            SendIsAttackingRpc(false);
+            return;
+        }
+
+        if (!_isCooledDown)
+        {
+            SendIsAttackingRpc(true);
             return;
         }
 
@@ -107,12 +119,12 @@ public class PlayerAttack : NetworkBehaviour
             _fieldOfView.transform.forward, 
             playerInput.LastReceivedStateServerTick
             );
-        SendAttackRpc(true, position);
+        SendAttackEffectRpc(position);
     }
 
     private void SimulateClientReload()
     {
-        if (_isloadedAmmoFull || IsServer || !_isReloading && !_pressedReload) return;
+        if (_isLoadedAmmoFull || IsServer || !_isReloading && !_pressedReload) return;
 
         if (_isReloading && _pressedReloadCancel)
         {
@@ -144,7 +156,7 @@ public class PlayerAttack : NetworkBehaviour
     {
         NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
 
-        if (_isloadedAmmoFull || !_isReloading && !playerInput.PressedReload) return;
+        if (_isLoadedAmmoFull || !_isReloading && !playerInput.PressedReload) return;
 
         if (_isReloading && playerInput.PressedReloadCancel)
         {
@@ -238,14 +250,20 @@ public class PlayerAttack : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    private void SendAttackRpc(bool isAttacking, Vector3 targetPosition = default)
+    private void SendIsAttackingRpc(bool isAttacking)
     {
         if (!IsOwner || IsServer)
         {
             OnAttack?.Invoke(isAttacking);
+        }
+    }
 
-            if (isAttacking)
-                _attackEffect.Play(_muzzlePoint.position, targetPosition);
+    [Rpc(SendTo.Everyone)]
+    private void SendAttackEffectRpc(Vector3 targetPosition)
+    {
+        if (!IsOwner || IsServer)
+        {
+            _attackEffect.Play(_muzzlePoint.position, targetPosition);
         }
     }
 
