@@ -53,19 +53,12 @@ public class PlayerAttack : NetworkBehaviour
     {
         SimulateClientAttack();
         SimulateClientReload();
-        DrawRay();
     }
 
     public override void OnNetworkDespawn()
     {
         UnbindInputActions();
         UnbindNetworkEvents();
-    }
-
-    // µð¹ö±ë¿ë
-    private void DrawRay()
-    {
-        Debug.DrawRay(_muzzlePoint.position, _fieldOfView.transform.forward * _fieldOfView.ViewOuterRadius, Color.red);
     }
 
     private void SimulateClientAttack()

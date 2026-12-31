@@ -1,7 +1,6 @@
 using System;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : NetworkBehaviour
@@ -10,9 +9,11 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private InputActionReference _mousePositionAction;
     [SerializeField] private PlayerController _controller;
     [SerializeField] private GameObject _visual;
+    [SerializeField] private Transform _muzzlePoint;
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _lerpSpeed;
     [SerializeField] private float _slerpSpeed;
+    [SerializeField] private float _distanceThreshold;
     private Camera _camera;
     private Vector2 _moveDirection;
     private Vector2 _mousePosition;
@@ -132,7 +133,22 @@ public class PlayerMovement : NetworkBehaviour
             mouseWorldPosition.z
             );
 
-        _visual.transform.LookAt(_mouseWorldPosition);
+        float distance = Vector3.Distance(_mouseWorldPosition, transform.position);
+        Vector3 muzzlePoint = _muzzlePoint.position;
+        muzzlePoint.y = 0f;
+
+        Vector3 muzzleDirection = (_mouseWorldPosition - muzzlePoint).normalized;
+
+        if (distance < _distanceThreshold)
+        {
+            Vector3 adjustedPoint = Vector3.Lerp(transform.position, muzzlePoint, distance / _distanceThreshold);
+            Vector3 adjustedDirection = (_mouseWorldPosition - adjustedPoint).normalized;
+            _visual.transform.forward = adjustedDirection;
+        }
+        else
+        {
+            _visual.transform.forward = muzzleDirection;
+        }
     }
 
     private void SimulateServerRotate()
@@ -145,7 +161,23 @@ public class PlayerMovement : NetworkBehaviour
         if (_controller.LastReceivedPlayerInput.LocalTick > currentTick)
             playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, currentTick);
 
-        _visual.transform.LookAt(playerInput.MouseWorldPosition);
+        float distance = Vector3.Distance(playerInput.MouseWorldPosition, transform.position);
+        Vector3 muzzlePoint = _muzzlePoint.position;
+        muzzlePoint.y = 0f;
+
+        Vector3 muzzleDirection = (playerInput.MouseWorldPosition - muzzlePoint).normalized;
+
+        Debug.Log($"Distance {distance} MuzzleDirection {muzzleDirection}");
+        if (distance < _distanceThreshold)
+        {
+            Vector3 adjustedPoint = Vector3.Lerp(transform.position, muzzlePoint, distance /_distanceThreshold);
+            Vector3 adjustedDirection = (_mouseWorldPosition - adjustedPoint).normalized;
+            _visual.transform.forward = adjustedDirection;
+        }
+        else
+        {
+            _visual.transform.forward = muzzleDirection;
+        }
     }
 
     private void ReceivePlayerState()
