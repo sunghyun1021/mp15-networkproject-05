@@ -30,7 +30,7 @@ public class AuthenticationProvider : MonoBehaviour
 
         ProvideAuthentication();
 
-        if (!useAutoLogin)
+        if (!useAutoLogin && !LoginChecker.IsLoggedIn)
         {
             _auth.SignOut();
             _loginPanel.SetActive(true);
