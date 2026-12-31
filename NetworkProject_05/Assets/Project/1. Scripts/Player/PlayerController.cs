@@ -73,7 +73,7 @@ public class PlayerController : NetworkBehaviour
             NetworkManager.Singleton.LocalTime.Tick,
             _lastReceivedPlayerState.ServerTick,
             _movement.MoveDirection, 
-            _movement.MouseWorldPosition,
+            _visual.transform.forward,
             _attack.IsAttacking,
             _attack.PressedReload,
             _attack.PressedReloadCancel
@@ -87,8 +87,8 @@ public class PlayerController : NetworkBehaviour
         NetworkPlayerState playerState = new NetworkPlayerState(
             NetworkManager.Singleton.ServerTime.Tick,
             _lastReceivedPlayerInput.LocalTick,
-            transform.position, 
-            _fieldOfView.transform.forward
+            transform.position,
+            _lastReceivedPlayerInput.Forward.normalized
             );
         SendPlayerStateRpc(playerState);
     }

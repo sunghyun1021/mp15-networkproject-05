@@ -39,7 +39,6 @@ public class PlayerMovement : NetworkBehaviour
         SimulateOwnerMove();
         SimulateServerMove();
         SimulateOwnerRotate();
-        SimulateServerRotate();
         SimulateClientMovement();
     }
 
@@ -151,35 +150,6 @@ public class PlayerMovement : NetworkBehaviour
         }
     }
 
-    private void SimulateServerRotate()
-    {
-        if (IsOwner || !IsServer) return;
-
-        int currentTick = NetworkManager.Singleton.ServerTime.Tick;
-        NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
-
-        if (_controller.LastReceivedPlayerInput.LocalTick > currentTick)
-            playerInput = PlayerDataManager.Instance.GetPlayerInput(OwnerClientId, currentTick);
-
-        float distance = Vector3.Distance(playerInput.MouseWorldPosition, transform.position);
-        Vector3 muzzlePoint = _muzzlePoint.position;
-        muzzlePoint.y = 0f;
-
-        Vector3 muzzleDirection = (playerInput.MouseWorldPosition - muzzlePoint).normalized;
-
-        Debug.Log($"Distance {distance} MuzzleDirection {muzzleDirection}");
-        if (distance < _distanceThreshold)
-        {
-            Vector3 adjustedPoint = Vector3.Lerp(transform.position, muzzlePoint, distance /_distanceThreshold);
-            Vector3 adjustedDirection = (_mouseWorldPosition - adjustedPoint).normalized;
-            _visual.transform.forward = adjustedDirection;
-        }
-        else
-        {
-            _visual.transform.forward = muzzleDirection;
-        }
-    }
-
     private void ReceivePlayerState()
     {
         int currentTick = NetworkManager.Singleton.ServerTime.Tick;
@@ -191,7 +161,7 @@ public class PlayerMovement : NetworkBehaviour
 
     private void SimulateClientMovement()
     {
-        if (IsOwner || IsServer) return;
+        if (IsOwner) return;
 
         float sqrDistance = Vector3.SqrMagnitude(transform.position - _serverSimulatedPosition);
 
@@ -200,6 +170,8 @@ public class PlayerMovement : NetworkBehaviour
             _serverSimulatedPosition,
             _lerpSpeed
             );
+
+        Debug.Log($"Current forward {_visual.transform.forward} SimulatedForward {_serverSimulatedForward}");
 
         _visual.transform.forward = Vector3.Slerp(
             _visual.transform.forward,
