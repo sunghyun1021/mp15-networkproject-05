@@ -309,6 +309,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4f44551ee2ad4469091c3d4e15b616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerSlot
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _idLength: 4
   _playerNameText: {fileID: 3195492978442374645}
@@ -4079,6 +4080,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4f44551ee2ad4469091c3d4e15b616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerSlot
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _idLength: 4
   _playerNameText: {fileID: 7349611840920009461}
@@ -4613,6 +4615,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4f44551ee2ad4469091c3d4e15b616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerSlot
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _idLength: 4
   _playerNameText: {fileID: 3621649062529503460}
@@ -5345,6 +5348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4f44551ee2ad4469091c3d4e15b616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerSlot
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _idLength: 4
   _playerNameText: {fileID: 1988419908991114447}
@@ -7615,6 +7619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4f44551ee2ad4469091c3d4e15b616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerSlot
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _idLength: 4
   _playerNameText: {fileID: 1087150262282656531}
@@ -8770,6 +8775,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4f44551ee2ad4469091c3d4e15b616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerSlot
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _idLength: 4
   _playerNameText: {fileID: 1259466191766113121}
@@ -9160,6 +9166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cae8f3de41930dd419646d1a3042226d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyController
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _gameSceneName: SampleScene
   _minPlayers: 2
@@ -9880,6 +9887,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4f44551ee2ad4469091c3d4e15b616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerSlot
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _idLength: 4
   _playerNameText: {fileID: 7552291212708728541}
@@ -11211,6 +11219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf4f44551ee2ad4469091c3d4e15b616, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyPlayerSlot
+  _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
   _idLength: 4
   _playerNameText: {fileID: 114329609462004250}
