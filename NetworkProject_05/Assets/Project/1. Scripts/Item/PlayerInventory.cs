@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
 public class PlayerInventory : InventoryBase
@@ -9,6 +10,8 @@ public class PlayerInventory : InventoryBase
     [SerializeField] private SlotUI _vestSlot;
     [SerializeField] private SlotUI[] _quickSlots = new SlotUI[SlotLayout.QUICK_SLOT_COUNT];
     [SerializeField] private SlotUI[] _inventorySlots = new SlotUI[SlotLayout.INVENTORY_SLOT_COUNT];
+    [SerializeField] private InputActionReference _openInventoryAction;
+    [SerializeField] private InputActionReference _closeInventoryAction;
     
     private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
     private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
@@ -19,9 +22,17 @@ public class PlayerInventory : InventoryBase
         RefreshAll();
     }
 
-    private void OnEnable() => BindChangeEvent();
+    private void OnEnable()
+    {
+        BindChangeEvent();
+        BindInventoryEvent();
+    }
 
-    private void OnDisable() => UnbindChangeEvent();
+    private void OnDisable()
+    {
+        UnbindChangeEvent();
+        UnbindInventoryEvent();
+    }
 
     public override int AddItem(ItemType itemType, ItemGrade itemGrade, int amount)
     {
@@ -156,6 +167,18 @@ public class PlayerInventory : InventoryBase
     private void UnbindChangeEvent()
     {
         OnChanged -= RefreshAll;
+    }
+
+    private void BindInventoryEvent()
+    {
+        _openInventoryAction.action.performed += InventoryUIManager.Instance.HandleInventoryUI;
+        _closeInventoryAction.action.performed += InventoryUIManager.Instance.HandleInventoryUI;
+    }
+
+    private void UnbindInventoryEvent()
+    {
+        _openInventoryAction.action.performed -= InventoryUIManager.Instance.HandleInventoryUI;
+        _closeInventoryAction.action.performed -= InventoryUIManager.Instance.HandleInventoryUI;
     }
 
     // ----------- 테스트 코드 ------------

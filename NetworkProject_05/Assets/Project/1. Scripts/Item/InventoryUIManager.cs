@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
 {
@@ -40,12 +41,15 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     
     private void OnDisable() => UnbindUIEvents();
 
-    public void OpenInventoryUI()
+    public void HandleInventoryUI(InputAction.CallbackContext context)
     {
+        if(IsInventoryOpen) InputActionManager.Instance.ActivatePlayerInputAction();
+        else InputActionManager.Instance.ActivateUIInputAction();
+        
         OnPlayerInventoryUIOpen?.Invoke(!IsInventoryOpen);
     }
 
-    public void OpenLootBoxUI()
+    public void HandleLootBoxUI()
     {
         OnPlayerInventoryUIOpen?.Invoke(!IsInventoryOpen);
         OnLootBoxUIOpen?.Invoke(!IsLootBoxOpen);
