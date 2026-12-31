@@ -30,9 +30,16 @@ public class PlayerInventory : InventoryBase
         
         ItemStack tempStack = new ItemStack(itemType, itemGrade, amount);
         int startAmount = amount;
+        
+        if (tempStack.ItemType == ItemType.Weapon || tempStack.ItemType == ItemType.Helmet || tempStack.ItemType == ItemType.Vest)
+        {
+            if (TryAddEquipmentItem(tempStack)) amount = 0;
+        }
 
         for (int i = SlotLayout.QUICK_SLOT_START_INDEX; i < SlotLayout.TOTAL_SLOT; i++)
         {
+            if (amount <= 0) break;
+            
             ItemStack stack = _itemStacks[i];
             if (!stack.CanStackMore(tempStack) || stack.Amount >= maxQuantity) continue;
             
@@ -66,13 +73,13 @@ public class PlayerInventory : InventoryBase
         InventoryBase targetInventory;
 
         if (InventoryUIManager.Instance.IsLootBoxOpen) targetInventory = InventoryUIManager.Instance.LootBoxInventory;
-        else if (InventoryUIManager.Instance.IsDeadBoxOpen) targetInventory = InventoryUIManager.Instance.DeadBoxInventory;
+        else if (InventoryUIManager.Instance.IsDeadBoxOpen)
+            targetInventory = InventoryUIManager.Instance.DeadBoxInventory;
         else
         {
-            Debug.Log("PlayerInventory - targetInventory 켜져있지 않음.");
-            return;
+            targetInventory = InventoryUIManager.Instance.PlayerInventory;
         }
-        
+
         ItemStack itemStack = _itemStacks[index];
         if (itemStack.IsEmpty()) return;
         
@@ -88,6 +95,27 @@ public class PlayerInventory : InventoryBase
         }
         
         OnChanged?.Invoke();
+    }
+
+    private bool TryAddEquipmentItem(ItemStack itemStack)
+    {
+        if (itemStack.ItemType == ItemType.Weapon && _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX].IsEmpty())
+        {
+            _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX] = itemStack;
+            return true;
+        }
+        else if (itemStack.ItemType == ItemType.Helmet && _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1].IsEmpty())
+        {
+            _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1] = itemStack;
+            return true;
+        }
+        else if (itemStack.ItemType == ItemType.Vest && _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2].IsEmpty())
+        {
+            _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2] = itemStack;
+            return true;
+        }
+
+        return false;
     }
     
     private void RefreshAll()
