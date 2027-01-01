@@ -41,18 +41,36 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     
     private void OnDisable() => UnbindUIEvents();
 
-    public void HandleInventoryUI(InputAction.CallbackContext context)
+    public void OpenInventoryUI()
     {
-        if(IsInventoryOpen) InputActionManager.Instance.ActivatePlayerInputAction();
-        else InputActionManager.Instance.ActivateUIInputAction();
-        
-        OnPlayerInventoryUIOpen?.Invoke(!IsInventoryOpen);
+        IsInventoryOpen = true;
+        InputActionManager.Instance.ActivateUIInputAction();
+        OnPlayerInventoryUIOpen?.Invoke(IsInventoryOpen);
+    }
+    
+    public void CloseInvnetoryUI()
+    {
+        IsInventoryOpen = false;
+        InputActionManager.Instance.ActivatePlayerInputAction();
+        OnPlayerInventoryUIOpen?.Invoke(IsInventoryOpen);
     }
 
-    public void HandleLootBoxUI()
+    public void OpenLootBoxUI()
     {
-        OnPlayerInventoryUIOpen?.Invoke(!IsInventoryOpen);
-        OnLootBoxUIOpen?.Invoke(!IsLootBoxOpen);
+        IsInventoryOpen = true;
+        IsLootBoxOpen = true;
+        
+        OnPlayerInventoryUIOpen?.Invoke(IsInventoryOpen);
+        OnLootBoxUIOpen?.Invoke(IsLootBoxOpen);
+    }
+
+    public void CloseLootBoxUI()
+    {
+        IsInventoryOpen = false;
+        IsLootBoxOpen = false;
+        
+        OnPlayerInventoryUIOpen?.Invoke(IsInventoryOpen);
+        OnLootBoxUIOpen?.Invoke(IsLootBoxOpen);
     }
 
     public void OpenDeadBoxUI()
@@ -85,18 +103,15 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     private void OpenPlayerInventoryUIEvent(bool isOpen)
     {
         _inventoryUI.SetActive(isOpen);
-        IsInventoryOpen = isOpen;
     }
     
     private void OpenBindLootBoxUIEvent(bool isOpen)
     {
         _lootBoxUI.SetActive(isOpen);
-        IsLootBoxOpen = isOpen;
     }
     
     private void OpenBindDeadBoxUIEvent(bool isOpen)
     {
         _deadBoxUI.SetActive(isOpen);
-        IsDeadBoxOpen = isOpen;
     }
 }

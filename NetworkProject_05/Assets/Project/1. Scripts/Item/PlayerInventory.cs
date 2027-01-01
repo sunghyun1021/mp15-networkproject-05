@@ -159,6 +159,16 @@ public class PlayerInventory : InventoryBase
         }
     }
 
+    private void OpenInventoryUI(InputAction.CallbackContext ctx)
+    {
+        InventoryUIManager.Instance.OpenInventoryUI();
+    }
+
+    private void CloseInventoryUI(InputAction.CallbackContext ctx)
+    {
+        InventoryUIManager.Instance.CloseInvnetoryUI();
+    }
+
     private void BindChangeEvent()
     {
         OnChanged += RefreshAll;
@@ -171,14 +181,14 @@ public class PlayerInventory : InventoryBase
 
     private void BindInventoryEvent()
     {
-        _openInventoryAction.action.performed += InventoryUIManager.Instance.HandleInventoryUI;
-        _closeInventoryAction.action.performed += InventoryUIManager.Instance.HandleInventoryUI;
+        _openInventoryAction.action.performed += OpenInventoryUI;
+        _closeInventoryAction.action.performed += CloseInventoryUI;
     }
 
     private void UnbindInventoryEvent()
     {
-        _openInventoryAction.action.performed -= InventoryUIManager.Instance.HandleInventoryUI;
-        _closeInventoryAction.action.performed -= InventoryUIManager.Instance.HandleInventoryUI;
+        _openInventoryAction.action.performed -= OpenInventoryUI;
+        _closeInventoryAction.action.performed -= CloseInventoryUI;
     }
 
     // ----------- 테스트 코드 ------------
