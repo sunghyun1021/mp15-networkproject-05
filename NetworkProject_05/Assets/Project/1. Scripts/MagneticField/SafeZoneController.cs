@@ -167,6 +167,6 @@ public class SafeZoneController : NetworkBehaviour
     // TODO : 대미지 계산 때 적용
     private float GetCurrentDamage()
     {
-        return _currentWave * _safeZoneData.DamageRatePerWave * _safeZoneData.BaseDamage;
+        return ((_currentWave + 1) * _safeZoneData.DamageRatePerWave * _safeZoneData.BaseDamage) + _safeZoneData.BaseDamage;
     }
 }
