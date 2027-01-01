@@ -39,6 +39,7 @@ public class PlayerMovement : NetworkBehaviour
         SimulateOwnerMove();
         SimulateServerMove();
         SimulateOwnerRotate();
+        SimulateServerRotate();
         SimulateClientMovement();
     }
 
@@ -150,6 +151,17 @@ public class PlayerMovement : NetworkBehaviour
         }
     }
 
+    private void SimulateServerRotate()
+    {
+        if (IsOwner || !IsServer) return;
+
+        _visual.transform.forward = Vector3.Slerp(
+            _visual.transform.forward,
+            _serverSimulatedForward,
+            _slerpSpeed
+            );
+    }
+
     private void ReceivePlayerState()
     {
         int currentTick = NetworkManager.Singleton.ServerTime.Tick;
@@ -161,7 +173,7 @@ public class PlayerMovement : NetworkBehaviour
 
     private void SimulateClientMovement()
     {
-        if (IsOwner) return;
+        if (IsOwner || IsServer) return;
 
         float sqrDistance = Vector3.SqrMagnitude(transform.position - _serverSimulatedPosition);
 
