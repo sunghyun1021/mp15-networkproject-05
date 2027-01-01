@@ -9,6 +9,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PlayerVisual _visual;
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private PlayerTargetDetection _targetDetection;
+    [SerializeField] private CapsuleCollider _collider;
 
     private NetworkPlayerInput _lastReceivedPlayerInput;
     private NetworkPlayerState _lastReceivedPlayerState;
@@ -16,6 +17,7 @@ public class PlayerController : NetworkBehaviour
     public PlayerStats Stats => _stats;
     public PlayerAttack Attack => _attack;
     public PlayerVisual Visual => _visual;
+    public CapsuleCollider Collider => _collider;
     public PlayerTargetDetection TargetDetection => _targetDetection;
     public NetworkPlayerInput LastReceivedPlayerInput => _lastReceivedPlayerInput;
     public NetworkPlayerState LastReceivedPlayerState => _lastReceivedPlayerState;

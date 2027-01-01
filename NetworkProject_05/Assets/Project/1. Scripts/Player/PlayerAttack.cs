@@ -16,7 +16,6 @@ public class PlayerAttack : NetworkBehaviour
     [SerializeField] private LayerMask _playerLayerMask;
     [SerializeField] private float _attackCooldown;
     [SerializeField] private float _reloadTime;
-    private CapsuleCollider _collider;
     private float _lastAttackTime;
     private float _reloadStartTime;
     private bool _isAttacking;
@@ -27,6 +26,7 @@ public class PlayerAttack : NetworkBehaviour
     private bool _canAttack => _stats.LoadedAmmoCount.Value > 0 && !_isReloading;
     private bool _isCooledDown => Time.time - _lastAttackTime >= _attackCooldown;
     private bool _isLoadedAmmoFull => _stats.LoadedAmmoCount.Value == _stats.ReloadCapacity;
+    private bool _isTotalAmmoEmpty => _stats.TotalAmmoCount.Value == 0;
     private bool _isReloadFinished => Time.time - _reloadStartTime >= _reloadTime;
 
     public float ReloadTime => _reloadTime;
@@ -40,8 +40,6 @@ public class PlayerAttack : NetworkBehaviour
     public event Action FinishReloading;
     public event Action CancelReload;
     public event Action<bool> OnAttack;
-
-    private void Awake() => CacheComponents();
 
     public override void OnNetworkSpawn()
     {
@@ -80,7 +78,7 @@ public class PlayerAttack : NetworkBehaviour
         _lastAttackTime = Time.time;
 
         Vector3 position = Attack(
-             transform.position,
+             _muzzlePoint.position,
              _fieldOfView.transform.forward,
              _controller.LastReceivedPlayerState.ServerTick
              );
@@ -107,17 +105,26 @@ public class PlayerAttack : NetworkBehaviour
         _lastAttackTime = Time.time;
         _stats.UseLoadedAmmo();
 
+        float angle = Vector3.SignedAngle(Vector3.forward, playerInput.Forward, Vector3.down);
+        float cos = Mathf.Cos(angle * Mathf.Deg2Rad);
+        float sin = Mathf.Sin(angle * Mathf.Deg2Rad);
+        Vector3 muzzlePointLocalPosition = new Vector3(
+            _muzzlePoint.localPosition.x * cos - _muzzlePoint.localPosition.z * sin,
+            _muzzlePoint.transform.position.y,
+            _muzzlePoint.localPosition.x * sin + _muzzlePoint.localPosition.z * cos
+            );
+        Vector3 muzzlePointPosition = transform.position + muzzlePointLocalPosition;
         Vector3 position = Attack(
-            transform.position, 
-            _fieldOfView.transform.forward, 
+            muzzlePointPosition,
+            playerInput.Forward, 
             playerInput.LastReceivedStateServerTick
             );
-        SendAttackEffectRpc(position);
+        SendAttackEffectRpc(muzzlePointPosition, position);
     }
 
     private void SimulateClientReload()
     {
-        if (_isLoadedAmmoFull || IsServer || !_isReloading && !_pressedReload) return;
+        if (_isLoadedAmmoFull || _isTotalAmmoEmpty || IsServer || !_isReloading && !_pressedReload) return;
 
         if (_isReloading && _pressedReloadCancel)
         {
@@ -149,7 +156,7 @@ public class PlayerAttack : NetworkBehaviour
     {
         NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
 
-        if (_isLoadedAmmoFull || !_isReloading && !playerInput.PressedReload) return;
+        if (_isLoadedAmmoFull || _isTotalAmmoEmpty || !_isReloading && !playerInput.PressedReload) return;
 
         if (_isReloading && playerInput.PressedReloadCancel)
         {
@@ -180,6 +187,8 @@ public class PlayerAttack : NetworkBehaviour
 
     private Vector3 Attack(Vector3 attackPosition, Vector3 attackDirection, int lastReceivedStateServerTick)
     {
+        attackPosition.y = 0f;
+
         ulong targetClientId = OwnerClientId;
         float targetDistance = _fieldOfView.ViewOuterRadius;
         Vector3 targetPosition = Vector3.zero;
@@ -187,16 +196,16 @@ public class PlayerAttack : NetworkBehaviour
         foreach (ulong id in NetworkManager.Singleton.ConnectedClientsIds)
         {
             if (id == OwnerClientId) continue;
-
             NetworkPlayerState playerState =
                 PlayerDataManager.Instance.GetPlayerState(id, lastReceivedStateServerTick);
+
 
             float angle = Vector3.Angle(attackDirection, playerState.Position - attackPosition);
             float playerDistance = Vector3.Distance(playerState.Position, attackPosition);
             float projectionDistance = playerDistance * Mathf.Sin(angle * Mathf.Deg2Rad);
             float rayDistance = playerDistance * Mathf.Cos(angle * Mathf.Deg2Rad);
 
-            if (projectionDistance > _collider.radius || rayDistance > _fieldOfView.ViewOuterRadius) continue;
+            if (projectionDistance > _controller.Collider.radius || rayDistance > _fieldOfView.ViewOuterRadius) continue;
 
             if (!CanShootPlayer(attackPosition, attackDirection, rayDistance)) continue;
 
@@ -239,6 +248,7 @@ public class PlayerAttack : NetworkBehaviour
 
     private void AttackTargetPlayer(ulong id)
     {
+        if (NetworkManager.Singleton.ConnectedClients[id].PlayerObject == null) return;
         NetworkManager.Singleton.ConnectedClients[id].PlayerObject.GetComponent<PlayerStats>().TakeDamage(OwnerClientId, _stats.Attack.Value);
     }
 
@@ -252,11 +262,11 @@ public class PlayerAttack : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    private void SendAttackEffectRpc(Vector3 targetPosition)
+    private void SendAttackEffectRpc(Vector3 muzzlePointPosition, Vector3 targetPosition)
     {
         if (!IsOwner || IsServer)
         {
-            _attackEffect.Play(_muzzlePoint.position, targetPosition);
+            _attackEffect.Play(muzzlePointPosition, targetPosition);
         }
     }
 
@@ -324,10 +334,5 @@ public class PlayerAttack : NetworkBehaviour
         if (!IsServer) return;
         NetworkManager.Singleton.NetworkTickSystem.Tick -= SimulateServerAttack;
         NetworkManager.Singleton.NetworkTickSystem.Tick -= SimulateServerReload;
-    }
-
-    private void CacheComponents()
-    {
-        _collider = GetComponent<CapsuleCollider>();
     }
 }

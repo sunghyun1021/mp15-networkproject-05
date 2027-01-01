@@ -1052,7 +1052,6 @@ RectTransform:
   m_Children:
   - {fileID: 3548246822112511970}
   - {fileID: 8921899504040123837}
-  - {fileID: 5287055174802602984}
   m_Father: {fileID: 8007467353182360943}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2390,17 +2389,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1925420240160088999}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9076422655580865527}
-  m_Father: {fileID: 8980137534917585619}
+  m_Father: {fileID: 3548246822112511970}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 50, y: 50}
+  m_AnchoredPosition: {x: -310, y: -65}
   m_SizeDelta: {x: 220, y: 125}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &4044949526766439249
@@ -8128,6 +8127,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5287055174802602984}
   - {fileID: 7006589275821506496}
   - {fileID: 7166770614990890564}
   - {fileID: 2889505382217909564}
@@ -9429,7 +9429,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyController
   _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
-  _gameSceneName: SampleScene
+  _gameSceneName: Test_Player_Build
   _minPlayers: 2
   _lobbyPanel: {fileID: 5581802176104924375}
   _leaveButton: {fileID: 5398501705513505978}
