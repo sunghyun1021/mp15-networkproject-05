@@ -14,6 +14,9 @@ public class PlayerStats : NetworkBehaviour
     [SerializeField] private NetworkVariable<float> _armor;
     [SerializeField] private NetworkVariable<int> _totalAmmoCount;
     [SerializeField] private NetworkVariable<int> _loadedAmmoCount;
+    [SerializeField] private float _killCountTime;
+    private ulong _lastAttackerId;
+    private float _lastTimeDamagedByPlayer;
 
     public float MaxHealth => _initialHealth;
     public int ReloadCapacity => _reloadCapacity;
@@ -48,6 +51,8 @@ public class PlayerStats : NetworkBehaviour
     public void TakeDamage(ulong attackerId, float damage)
     {
         _health.Value = Mathf.Clamp(_health.Value - CalculateDamage(damage), 0, MaxHealth);
+        _lastAttackerId = attackerId;
+        _lastTimeDamagedByPlayer = Time.time;
 
         if (_health.Value <= 0)
         {
@@ -62,7 +67,14 @@ public class PlayerStats : NetworkBehaviour
 
         if (_health.Value <= 0)
         {
-            // TODO : 자기장으로 인한 사망
+            if (Time.time < _lastTimeDamagedByPlayer + _killCountTime)
+            {
+                SendPlayerDiedRpc(_lastAttackerId, OwnerClientId);
+            }
+            else
+            {
+                SendPlayerDiedRpc(OwnerClientId, OwnerClientId);
+            }
             NetworkObject.Despawn(true);
         }
     }

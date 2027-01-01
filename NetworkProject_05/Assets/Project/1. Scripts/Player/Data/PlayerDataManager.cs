@@ -79,12 +79,15 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 
     public void OnPlayerDead(ulong killerId, ulong victimId)
     {
-        if (!_playerKillDictionary.TryGetValue(killerId, out List<ulong> killList))
+        if (killerId != victimId)
         {
-            killList = new();
-            _playerKillDictionary.Add(killerId, killList);
+            if (!_playerKillDictionary.TryGetValue(killerId, out List<ulong> killList))
+            {
+                killList = new();
+                _playerKillDictionary.Add(killerId, killList);
+            }
+            killList.Add(victimId);
         }
-        killList.Add(victimId);
         PlayerDead?.Invoke(new KillData(killerId, victimId));
     }
 

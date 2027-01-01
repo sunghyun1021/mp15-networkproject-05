@@ -56,7 +56,7 @@ MonoBehaviour:
   _originalObject: {fileID: 8374164762243426836}
   _stencilMeshRenderer: {fileID: 5110769360659127805}
   _originalMeshRenderer: {fileID: 5015987848757445793}
-  _playerUI: {fileID: 4355375472492261126}
+  _healthUI: {fileID: 4355375472492261126}
 --- !u!114 &3372307288925506438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -848,6 +848,7 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+  _killCountTime: 15
 --- !u!114 &8552694380875241960
 MonoBehaviour:
   m_ObjectHideFlags: 0
