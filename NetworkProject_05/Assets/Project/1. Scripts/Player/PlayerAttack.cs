@@ -16,7 +16,6 @@ public class PlayerAttack : NetworkBehaviour
     [SerializeField] private LayerMask _playerLayerMask;
     [SerializeField] private float _attackCooldown;
     [SerializeField] private float _reloadTime;
-    private CapsuleCollider _collider;
     private float _lastAttackTime;
     private float _reloadStartTime;
     private bool _isAttacking;
@@ -41,8 +40,6 @@ public class PlayerAttack : NetworkBehaviour
     public event Action FinishReloading;
     public event Action CancelReload;
     public event Action<bool> OnAttack;
-
-    private void Awake() => CacheComponents();
 
     public override void OnNetworkSpawn()
     {
@@ -208,7 +205,7 @@ public class PlayerAttack : NetworkBehaviour
             float projectionDistance = playerDistance * Mathf.Sin(angle * Mathf.Deg2Rad);
             float rayDistance = playerDistance * Mathf.Cos(angle * Mathf.Deg2Rad);
 
-            if (projectionDistance > _collider.radius || rayDistance > _fieldOfView.ViewOuterRadius) continue;
+            if (projectionDistance > _controller.Collider.radius || rayDistance > _fieldOfView.ViewOuterRadius) continue;
 
             if (!CanShootPlayer(attackPosition, attackDirection, rayDistance)) continue;
 
@@ -337,10 +334,5 @@ public class PlayerAttack : NetworkBehaviour
         if (!IsServer) return;
         NetworkManager.Singleton.NetworkTickSystem.Tick -= SimulateServerAttack;
         NetworkManager.Singleton.NetworkTickSystem.Tick -= SimulateServerReload;
-    }
-
-    private void CacheComponents()
-    {
-        _collider = GetComponent<CapsuleCollider>();
     }
 }
