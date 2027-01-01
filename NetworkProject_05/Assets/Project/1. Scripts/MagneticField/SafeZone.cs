@@ -8,18 +8,25 @@ public class SafeZone : MonoBehaviour
     private float _radiusRate;
     private float _currentRadius => transform.localScale.x / _radiusRate; 
     private Coroutine _shrinkRoutine;
+    public float CurrentRadius => _currentRadius;
 
-    private void Start() => Init();
+    private void Awake() => Init();
 
     private void Init()
     {
-        _radiusRate = 1.0f / Vector3.Distance(transform.localPosition, _radiusPivot.position);
+        _radiusRate = transform.localScale.x / Vector3.Distance(transform.localPosition, _radiusPivot.position);
     }
 
-    public void StartShrink(float targetRadius, float duration, Vector3 targetPoint)
+    public void SetRadius(float radius)
+    {
+        float scale = radius * _radiusRate;
+        transform.localScale = new Vector3(scale, transform.localScale.y, scale);
+    }
+
+    public void StartShrink(Vector3 from, Vector3 to, float fromRadius, float toRadius, float duration, float elapsed)
     {
         if (_shrinkRoutine != null) StopShrink();
-        _shrinkRoutine = StartCoroutine(ShrinkRoutine(targetRadius, duration, targetPoint));
+        _shrinkRoutine = StartCoroutine(ShrinkRoutine(from, to, fromRadius, toRadius, duration, elapsed));
     }
 
     private void StopShrink()
@@ -29,48 +36,25 @@ public class SafeZone : MonoBehaviour
         _shrinkRoutine = null;
     }
 
-    private IEnumerator ShrinkRoutine(float targetRadius, float duration, Vector3 targetPoint)
+    private IEnumerator ShrinkRoutine(Vector3 from, Vector3 to, float fromRadius, float toRadius, float duration, float elapsed)
     {
-        float elapsed = 0.0f;
-        float subElapsed = 0.0f;
+        float moveTime = duration * 0.5f;
 
-        float firstRadius = _currentRadius;
-
-        Vector3 startScale = transform.localScale;
-
-        targetRadius *= _radiusRate;
-
-        while (elapsed < duration)
+        while (true)
         {
-            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / moveTime);
+            transform.position = Vector3.Lerp(from, to, t);
+            SetRadius(Mathf.Lerp(fromRadius, toRadius, t));
 
-            float distance = Vector3.Distance(transform.position, targetPoint);
-
-            if (distance * _radiusRate > transform.localScale.x - targetRadius)
-            {
-                subElapsed += Time.deltaTime;
-
-                float moveRate = Mathf.Clamp01(subElapsed / distance);
-                transform.position = Vector3.Lerp(transform.position, targetPoint, moveRate);
-            }
-            else subElapsed = 0.0f;
-
-            float rate = Mathf.Clamp01(elapsed / (duration * 0.5f));
-            rate = Mathf.SmoothStep(0.0f, 1.0f, rate);
-
-            transform.localScale = Vector3.Lerp(startScale, new Vector3(targetRadius, 1.0f, targetRadius), rate);
+            if (elapsed >= moveTime) yield break;
             yield return null;
+            elapsed += Time.deltaTime;
         }
     }
 
     public Vector3 GetValidPoint(float radius, Vector2 randomValue)
     {
-        Vector3 direction = new(randomValue.x, 0.0f, randomValue.y) ;
-        direction = direction.normalized;
-        direction *= _currentRadius;
-
-        Vector3 edge = transform.position + direction;
-        Vector3 targetPoint = Vector3.Lerp(edge, transform.position, radius / _currentRadius);
-        return targetPoint;
+        Vector3 direction = new Vector3(randomValue.x, 0.0f, randomValue.y).normalized;
+        return transform.position + direction * (CurrentRadius - radius);
     }
 }
