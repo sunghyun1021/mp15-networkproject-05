@@ -26,6 +26,7 @@ public class SessionListController : MonoBehaviour
     public event Action<ISession> OnEnterSession;
 
     private void OnEnable() => BindButtonEvents();
+    private void Start() => OnRefreshButtonClicked();
     private void OnDisable() => UnbindButtonEvents();
 
     private async void OnRefreshButtonClicked()
@@ -185,7 +186,7 @@ public class SessionListController : MonoBehaviour
 
     private void HideSessionListPanel()
     {
-        _sessionPanel.SetActive(false);
+        _returnToTitleButton.gameObject.SetActive(false);
     }
 
     private void BindButtonEvents()
