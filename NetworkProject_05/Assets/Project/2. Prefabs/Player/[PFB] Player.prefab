@@ -635,7 +635,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
@@ -685,6 +685,7 @@ MonoBehaviour:
   _visual: {fileID: 3371843418182879284}
   _fieldOfView: {fileID: 1928876853803730788}
   _targetDetection: {fileID: 7434374900070004222}
+  _collider: {fileID: 9033676387614670675}
 --- !u!114 &4988474667673911304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,6 +704,9 @@ MonoBehaviour:
   _controller: {fileID: 8594097353148978383}
   _visual: {fileID: 742800660087497487}
   _muzzlePoint: {fileID: 9054957444999830747}
+  _colliderLayerMask:
+    serializedVersion: 2
+    m_Bits: 128
   _moveSpeed: 5
   _lerpSpeed: 0.4
   _slerpSpeed: 0.4
@@ -1131,6 +1135,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 36903dd3c6d178f4c88b2fbc18c3bc55, type: 2}
+    - target: {fileID: 4903856608800329965, guid: ca7723b78d9cb3f4591d1de36bfaa445, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4903856608800329965, guid: ca7723b78d9cb3f4591d1de36bfaa445, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
