@@ -27,6 +27,7 @@ public class PlayerAttack : NetworkBehaviour
     private bool _canAttack => _stats.LoadedAmmoCount.Value > 0 && !_isReloading;
     private bool _isCooledDown => Time.time - _lastAttackTime >= _attackCooldown;
     private bool _isLoadedAmmoFull => _stats.LoadedAmmoCount.Value == _stats.ReloadCapacity;
+    private bool _isTotalAmmoEmpty => _stats.TotalAmmoCount.Value == 0;
     private bool _isReloadFinished => Time.time - _reloadStartTime >= _reloadTime;
 
     public float ReloadTime => _reloadTime;
@@ -126,7 +127,7 @@ public class PlayerAttack : NetworkBehaviour
 
     private void SimulateClientReload()
     {
-        if (_isLoadedAmmoFull || IsServer || !_isReloading && !_pressedReload) return;
+        if (_isLoadedAmmoFull || _isTotalAmmoEmpty || IsServer || !_isReloading && !_pressedReload) return;
 
         if (_isReloading && _pressedReloadCancel)
         {
@@ -158,7 +159,7 @@ public class PlayerAttack : NetworkBehaviour
     {
         NetworkPlayerInput playerInput = _controller.LastReceivedPlayerInput;
 
-        if (_isLoadedAmmoFull || !_isReloading && !playerInput.PressedReload) return;
+        if (_isLoadedAmmoFull || _isTotalAmmoEmpty || !_isReloading && !playerInput.PressedReload) return;
 
         if (_isReloading && playerInput.PressedReloadCancel)
         {
