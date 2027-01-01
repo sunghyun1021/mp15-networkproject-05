@@ -7,7 +7,7 @@ public class PlayerVisual : MonoBehaviour
     [SerializeField] private GameObject _originalObject;
     [SerializeField] private SkinnedMeshRenderer _stencilMeshRenderer;
     [SerializeField] private SkinnedMeshRenderer _originalMeshRenderer;
-    [SerializeField] private PlayerUI _playerUI;
+    [SerializeField] private HealthUI _healthUI;
     private bool _isShowing;
 
     public void Init(bool isOwner)
@@ -53,12 +53,12 @@ public class PlayerVisual : MonoBehaviour
 
     private void ShowUI()
     {
-        _playerUI.SetHealth();
-        _playerUI.gameObject.SetActive(true);
+        _healthUI.SetHealth();
+        _healthUI.gameObject.SetActive(true);
     }
 
     private void HideUI()
     {
-        _playerUI.gameObject.SetActive(false);
+        _healthUI.gameObject.SetActive(false);
     }
 }
