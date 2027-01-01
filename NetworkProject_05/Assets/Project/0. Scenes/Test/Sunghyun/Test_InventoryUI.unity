@@ -467,7 +467,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 318414141}
           m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
-          m_MethodName: OpenLootBoxUI
+          m_MethodName: HandleLootBoxUI
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

@@ -22,19 +22,21 @@ public class LootBox : NetworkBehaviour, IInteractable
 
     private void HandleOpenStateChanged(bool previous, bool current)
     {
-        SfxContext sfx = current ? _openSfx : _closeSfx;
-        SoundManager.Instance.PlaySfx(sfx, transform.position);
+        //SfxContext sfx = current ? _openSfx : _closeSfx;
+        //SoundManager.Instance.PlaySfx(sfx, transform.position);
     }
 
     public void Interact(IInteractor interactor)
     {
         RequestOpenRpc(interactor.ClientId);
+        InventoryUIManager.Instance.OpenLootBoxUI();
         OpenBox();
     }
 
     public void Release(IInteractor interactor)
     {
         RequestCloseRpc(interactor.ClientId);
+        InventoryUIManager.Instance.CloseLootBoxUI();
         CloseBox();
     }
 

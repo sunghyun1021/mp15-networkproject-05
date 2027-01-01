@@ -3006,7 +3006,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!114 &2482091070439067905
 MonoBehaviour:
@@ -3066,7 +3066,7 @@ MonoBehaviour:
   _deadBoxUI: {fileID: 2750938969168397212}
   _iconDraw: {fileID: 4485007718558945936}
   _inventoryCount: {fileID: 2578586846006521975}
-  PlayerInventory: {fileID: 3000004713384768675}
+  PlayerInventory: {fileID: 0}
   LootBoxInventory: {fileID: 664621230568656993}
   DeadBoxInventory: {fileID: 4055911728297484869}
   IsInventoryOpen: 0
@@ -12235,7 +12235,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5626618003689158671}
   - component: {fileID: 6226190963969693874}
-  - component: {fileID: 3000004713384768675}
   m_Layer: 5
   m_Name: Inventory
   m_TagString: Untagged
@@ -12275,39 +12274,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1f23123b3b658049858b4d962b11728, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
---- !u!114 &3000004713384768675
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6002510515525945459}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d95a44178b66eca439c660fd0efdb195, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  _weaponSlot: {fileID: 2849290697088925131}
-  _helmetSlot: {fileID: 2196330394476158279}
-  _vestSlot: {fileID: 2192068773920689612}
-  _quickSlots:
-  - {fileID: 6449688176981841003}
-  - {fileID: 6734721576214369624}
-  - {fileID: 4401174765305393060}
-  - {fileID: 1811548813045562405}
-  _inventorySlots:
-  - {fileID: 4268445747533731270}
-  - {fileID: 5382845919212062207}
-  - {fileID: 5777764400215140794}
-  - {fileID: 8787302152550191676}
-  - {fileID: 989691746690697746}
-  - {fileID: 691749780394320831}
-  - {fileID: 8120430231337133659}
-  - {fileID: 5141948975198067286}
-  - {fileID: 8904391966676509639}
-  - {fileID: 7719393900728824578}
-  - {fileID: 7761948304958569009}
-  - {fileID: 4004620019066387299}
 --- !u!1 &6083445203257593744
 GameObject:
   m_ObjectHideFlags: 0
