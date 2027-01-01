@@ -171,8 +171,6 @@ public class PlayerMovement : NetworkBehaviour
             _lerpSpeed
             );
 
-        Debug.Log($"Current forward {_visual.transform.forward} SimulatedForward {_serverSimulatedForward}");
-
         _visual.transform.forward = Vector3.Slerp(
             _visual.transform.forward,
             _serverSimulatedForward,

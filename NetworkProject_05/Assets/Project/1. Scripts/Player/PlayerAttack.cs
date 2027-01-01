@@ -239,6 +239,7 @@ public class PlayerAttack : NetworkBehaviour
 
     private void AttackTargetPlayer(ulong id)
     {
+        if (NetworkManager.Singleton.ConnectedClients[id].PlayerObject == null) return;
         NetworkManager.Singleton.ConnectedClients[id].PlayerObject.GetComponent<PlayerStats>().TakeDamage(OwnerClientId, _stats.Attack.Value);
     }
 
