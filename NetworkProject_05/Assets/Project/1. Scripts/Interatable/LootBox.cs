@@ -29,12 +29,14 @@ public class LootBox : NetworkBehaviour, IInteractable
     public void Interact(IInteractor interactor)
     {
         RequestOpenRpc(interactor.ClientId);
+        InventoryUIManager.Instance.OpenLootBoxUI();
         OpenBox();
     }
 
     public void Release(IInteractor interactor)
     {
         RequestCloseRpc(interactor.ClientId);
+        InventoryUIManager.Instance.CloseLootBoxUI();
         CloseBox();
     }
 
