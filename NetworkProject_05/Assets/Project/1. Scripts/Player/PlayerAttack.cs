@@ -92,12 +92,14 @@ public class PlayerAttack : NetworkBehaviour
 
         if (!playerInput.IsAttacking || !_canAttack)
         {
+            if (!IsSpawned) return;
             SendIsAttackingRpc(false);
             return;
         }
 
         if (!_isCooledDown)
         {
+            if (!IsSpawned) return;
             SendIsAttackingRpc(true);
             return;
         }
@@ -119,6 +121,8 @@ public class PlayerAttack : NetworkBehaviour
             playerInput.Forward, 
             playerInput.LastReceivedStateServerTick
             );
+
+        if (!IsSpawned) return;
         SendAttackEffectRpc(muzzlePointPosition, position);
     }
 

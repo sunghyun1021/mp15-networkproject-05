@@ -66,6 +66,10 @@ public class ObjectPool<T> where T : Component, IPoolable
             _poolParent = poolParentGameObject.transform;
             _poolParent.SetParent(_parent);
         }
+        else
+        {
+            _poolParent = _parent;
+        }
 
         for (int i = 0; i < _initialPoolSize; i++)
         {

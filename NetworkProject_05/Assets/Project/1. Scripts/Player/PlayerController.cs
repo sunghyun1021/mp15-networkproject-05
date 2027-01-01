@@ -80,6 +80,8 @@ public class PlayerController : NetworkBehaviour
             _attack.PressedReload,
             _attack.PressedReloadCancel
             );
+
+        if (!IsSpawned) return;
         PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
         SendPlayerInputRpc(playerInput);
     }
@@ -92,11 +94,13 @@ public class PlayerController : NetworkBehaviour
             transform.position,
             _lastReceivedPlayerInput.Forward.normalized
             );
+
+        if (!IsSpawned) return;
         SendPlayerStateRpc(playerState);
     }
 
     [Rpc(SendTo.Server)]
-    private void SendPlayerInputRpc(NetworkPlayerInput playerInput, RpcParams rpcParams = default)
+    private void SendPlayerInputRpc(NetworkPlayerInput playerInput)
     {
         PlayerDataManager.Instance.SetPlayerInput(OwnerClientId, playerInput);
         _lastReceivedPlayerInput = playerInput;

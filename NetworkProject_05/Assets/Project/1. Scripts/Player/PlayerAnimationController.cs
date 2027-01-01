@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class PlayerAnimationController : MonoBehaviour
 {
+    private const string PARAM_IS_MOVING = "IsMoving";
+    private const string PARAM_ISATTACKING = "IsAttacking";
+    private const string PARAM_DEAD = "Dead";
+
     [SerializeField] private PlayerMovement _movement;
     [SerializeField] private PlayerAttack _attack;
     [SerializeField] private PlayerStats _stats;
     [SerializeField] private Animator _stencilAnimator;
     [SerializeField] private Animator _originalAnimator;
-
-    private const string PARAM_IS_MOVING = "IsMoving";
-    private const string PARAM_ISATTACKING = "IsAttacking";
-    private const string PARAM_DEAD = "Dead";
 
     private int _isMovingId = Animator.StringToHash(PARAM_IS_MOVING);
     private int _isAttackingId = Animator.StringToHash(PARAM_ISATTACKING);
