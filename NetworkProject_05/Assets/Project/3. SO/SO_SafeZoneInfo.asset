@@ -15,6 +15,6 @@ MonoBehaviour:
   CoolDown: 2
   ShrinkTime: 2
   WaveCounts: 3
-  BaseDamage: 0
-  DamageRatePerWave: 0
-  Radius: 30
+  BaseDamage: 10
+  DamageRatePerWave: 1.25
+  Radius: 15
