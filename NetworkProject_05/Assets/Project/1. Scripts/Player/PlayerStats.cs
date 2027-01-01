@@ -56,6 +56,17 @@ public class PlayerStats : NetworkBehaviour
         }
     }
 
+    public void TakeDamage(float damage)
+    {
+        _health.Value = Mathf.Clamp(_health.Value - CalculateDamage(damage), 0, MaxHealth);
+
+        if (_health.Value <= 0)
+        {
+            // TODO : 자기장으로 인한 사망
+            NetworkObject.Despawn(true);
+        }
+    }
+
     public void UseLoadedAmmo()
     {
         if (_loadedAmmoCount.Value == 0) return;
