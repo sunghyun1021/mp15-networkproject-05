@@ -14,7 +14,14 @@ public class KillLogSlotController : MonoBehaviour
     {
         if (_coroutine != null) StopCoroutine(_coroutine);
 
-        _killerNameText.text = killerId.ToString();
+        if (killerId == victimId)
+        {
+            _killerNameText.text = "Magnetic Field";
+        }
+        else
+        {
+            _killerNameText.text = killerId.ToString();
+        }
         _victimNameText.text = victimId.ToString();
         _time = time;
 
