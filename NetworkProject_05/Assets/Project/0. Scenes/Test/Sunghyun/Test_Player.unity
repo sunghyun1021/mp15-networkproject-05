@@ -672,7 +672,7 @@ MonoBehaviour:
   - {fileID: 212639721}
   - {fileID: 1798847321}
   _openInventoryAction: {fileID: -91175197560075370, guid: a0c6aa5ad2ed56e43ae1aeef05f7d2eb, type: 3}
-  _closeInventoryAction: {fileID: 0}
+  _closeInventoryAction: {fileID: -9081494135300829851, guid: a0c6aa5ad2ed56e43ae1aeef05f7d2eb, type: 3}
 --- !u!4 &210520643
 Transform:
   m_ObjectHideFlags: 0
