@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : NetworkBehaviour
 {
+    private const float MOVE_THRESHOLD = 0.0000001f;
+
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _mousePositionAction;
     [SerializeField] private PlayerController _controller;
@@ -189,7 +191,7 @@ public class PlayerMovement : NetworkBehaviour
             _slerpSpeed
             );
 
-        if (sqrDistance < 0.1f) OnMove?.Invoke(false);
+        if (sqrDistance < MOVE_THRESHOLD) OnMove?.Invoke(false);
         else OnMove?.Invoke(true);
     }
 
