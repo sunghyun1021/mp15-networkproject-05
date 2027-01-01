@@ -9429,7 +9429,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyController
   _userInfo: {fileID: 11400000, guid: e0d6679f75696bb4c85d6abf88d9ead6, type: 2}
   _lobbyProperty: {fileID: 11400000, guid: 3af6b2702f31e1943b0635cb8550cacf, type: 2}
-  _gameSceneName: SampleScene
+  _gameSceneName: Test_Player_Build
   _minPlayers: 2
   _lobbyPanel: {fileID: 5581802176104924375}
   _leaveButton: {fileID: 5398501705513505978}
