@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 public class ReloadUI : HUDBase
 {
-    [SerializeField] private GameObject _reloadUI;
     [SerializeField] private Image _gaugeImage;
     private PlayerAttack _attack;
     private float _initialGaugeSizeX;
