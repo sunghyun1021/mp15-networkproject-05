@@ -346,17 +346,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2540792231310209124, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
+    - target: {fileID: 3616762054607027151, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 3616762054607027151, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.03
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3616762054607027151, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -16.63
       objectReference: {fileID: 0}
     - target: {fileID: 4690600827610273611, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
       propertyPath: m_Name
       value: Map
-      objectReference: {fileID: 0}
-    - target: {fileID: 5070554993881617240, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7595877493515654274, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
       propertyPath: m_LocalPosition.x
@@ -398,9 +402,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7931914227933029502, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2
+    - target: {fileID: 8526599557064373809, guid: e90df1746c3378740bdd76be5fbb6c07, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 37.55
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
