@@ -2614,51 +2614,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3200421688107556182, guid: 012e89473df531141870834e87ba06e2, type: 3}
   m_PrefabInstance: {fileID: 16018390}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &887315371
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 887315373}
-  - component: {fileID: 887315372}
-  m_Layer: 0
-  m_Name: TMP_FontChanger
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &887315372
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 887315371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8094adac6252fda4ea364d538dbacf6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TMP_FontChanger
-  FontAsset: {fileID: 11400000, guid: 1a5140200fe4a954d9879a8acd25478b, type: 2}
---- !u!4 &887315373
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 887315371}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 958.8073, y: -0.00006, z: 251.82828}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &896644600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4895,4 +4850,3 @@ SceneRoots:
   - {fileID: 307617775}
   - {fileID: 67767617}
   - {fileID: 2116973510}
-  - {fileID: 887315373}
