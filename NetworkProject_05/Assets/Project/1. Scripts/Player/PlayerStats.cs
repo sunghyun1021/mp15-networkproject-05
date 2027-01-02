@@ -31,10 +31,16 @@ public class PlayerStats : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if (!IsServer) return;
-        InitRandom();
-        InitStats();
-        BindEquipmentChangeEvent();
+        if (IsServer)
+        {
+            InitRandom();
+            InitStats();    
+        }
+
+        if (IsOwner)
+        {
+            BindEquipmentChangeEvent();
+        }
     }
 
     public override void OnDestroy()
@@ -133,10 +139,20 @@ public class PlayerStats : NetworkBehaviour
         return damage;
     }
 
-    [Rpc(SendTo.Server)]
-    private void SendAttackChangedRpc()
+    private void OnWeaponChanged()
     {
-        _attack.Value = _playerInventory.GetAttackValue();
+        SendAttackChangedRpc(_playerInventory.GetAttackValue());
+    }
+    
+    private void OnArmorChanged()
+    {
+        //SendArmorChangedRpc(_playerInventory.getar());
+    }
+    
+    [Rpc(SendTo.Server)]
+    private void SendAttackChangedRpc(float value)
+    {
+        _attack.Value = value;
         Debug.Log($"공격력 : {_attack.Value}");
     }
     
@@ -150,14 +166,16 @@ public class PlayerStats : NetworkBehaviour
     {
         _playerInventory = InventoryUIManager.Instance.PlayerInventory;
 
-        _playerInventory.OnWeaponSlotChanged += SendAttackChangedRpc;
-        _playerInventory.OnArmorSlotChanged += SendArmorChangedRpc;
+        _playerInventory.OnWeaponSlotChanged += OnWeaponChanged;
+        _playerInventory.OnArmorSlotChanged += OnArmorChanged;
     }
     
     private void UnbindEquipmentChangeEvent()
     {
-        _playerInventory.OnWeaponSlotChanged -= SendAttackChangedRpc;
-        _playerInventory.OnArmorSlotChanged -= SendArmorChangedRpc;
+        if (_playerInventory == null) return;
+        
+        _playerInventory.OnWeaponSlotChanged -= OnWeaponChanged;
+        _playerInventory.OnArmorSlotChanged -= OnArmorChanged;
         
         _playerInventory = null;
     }
