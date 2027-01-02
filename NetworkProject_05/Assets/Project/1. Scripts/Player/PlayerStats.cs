@@ -17,7 +17,8 @@ public class PlayerStats : NetworkBehaviour
     [SerializeField] private float _killCountTime;
     private ulong _lastAttackerId;
     private float _lastTimeDamagedByPlayer;
-
+    private PlayerInventory _playerInventory;
+    
     public float MaxHealth => _initialHealth;
     public int ReloadCapacity => _reloadCapacity;
     public NetworkVariable<float> Health => _health;
@@ -30,9 +31,21 @@ public class PlayerStats : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if (!IsServer) return;
-        InitRandom();
-        InitStats();
+        if (IsServer)
+        {
+            InitRandom();
+            InitStats();    
+        }
+
+        if (IsOwner)
+        {
+            BindEquipmentChangeEvent();
+        }
+    }
+
+    public override void OnDestroy()
+    {
+        UnbindEquipmentChangeEvent();   
     }
 
     public void InitStats()
@@ -122,5 +135,45 @@ public class PlayerStats : NetworkBehaviour
         damage = Mathf.Lerp(damage * 0.85f, damage, random);
 
         return damage;
+    }
+
+    private void OnWeaponChanged()
+    {
+        SendAttackChangedRpc(_playerInventory.GetAttackValue());
+    }
+    
+    private void OnArmorChanged()
+    {
+        SendArmorChangedRpc(_playerInventory.GetArmorValue());
+    }
+    
+    [Rpc(SendTo.Server)]
+    private void SendAttackChangedRpc(float value)
+    {
+        _attack.Value = value;
+    }
+    
+    [Rpc(SendTo.Server)]
+    private void SendArmorChangedRpc(float value)
+    {
+        _armor.Value = value;
+    }
+
+    private void BindEquipmentChangeEvent()
+    {
+        _playerInventory = InventoryUIManager.Instance.PlayerInventory;
+
+        _playerInventory.OnWeaponSlotChanged += OnWeaponChanged;
+        _playerInventory.OnArmorSlotChanged += OnArmorChanged;
+    }
+    
+    private void UnbindEquipmentChangeEvent()
+    {
+        if (_playerInventory == null) return;
+        
+        _playerInventory.OnWeaponSlotChanged -= OnWeaponChanged;
+        _playerInventory.OnArmorSlotChanged -= OnArmorChanged;
+        
+        _playerInventory = null;
     }
 }

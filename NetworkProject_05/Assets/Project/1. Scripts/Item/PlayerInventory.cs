@@ -16,6 +16,9 @@ public class PlayerInventory : InventoryBase
     private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
     private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
 
+    public event Action OnWeaponSlotChanged;
+    public event Action OnArmorSlotChanged;
+
     private void Awake()
     {
         InitSlots();
@@ -26,6 +29,11 @@ public class PlayerInventory : InventoryBase
     {
         BindChangeEvent();
         BindInventoryEvent();
+    }
+
+    private void Start()
+    {
+        InventoryUIManager.Instance.PlayerInventory = this;
     }
 
     private void OnDisable()
@@ -44,7 +52,18 @@ public class PlayerInventory : InventoryBase
         
         if (tempStack.ItemType == ItemType.Weapon || tempStack.ItemType == ItemType.Helmet || tempStack.ItemType == ItemType.Vest)
         {
-            if (TryAddEquipmentItem(tempStack)) amount = 0;
+            if (TryAddEquipmentItem(tempStack))
+            {
+                amount = 0;
+                if (tempStack.ItemType == ItemType.Weapon)
+                {
+                    OnWeaponSlotChanged?.Invoke();
+                }
+                else
+                {
+                    OnArmorSlotChanged?.Invoke();
+                }
+            }
         }
 
         for (int i = SlotLayout.QUICK_SLOT_START_INDEX; i < SlotLayout.TOTAL_SLOT; i++)
@@ -72,6 +91,33 @@ public class PlayerInventory : InventoryBase
         
         if(amount != startAmount) OnChanged?.Invoke();
         return amount;
+    }
+
+    public float GetAttackValue()
+    {
+        ItemStack weaponStack = _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX];
+        if (weaponStack.IsEmpty()) return 0;
+
+        if(ItemFactory.Create(weaponStack) is IWeapon weapon) return weapon.AttackValue;
+
+        return 0;
+    }
+
+    public float GetArmorValue()
+    {
+        ItemStack helmetStack = _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1];   
+        ItemStack vestStack = _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2];
+        
+        float helmetDefense = 0;
+        float vestDefense = 0;
+        
+        if(helmetStack.IsEmpty()) helmetDefense = 0;
+        if(vestStack.IsEmpty()) vestDefense = 0;
+        
+        if(ItemFactory.Create(helmetStack) is IArmor helmet) helmetDefense = helmet.Defense;
+        if(ItemFactory.Create(vestStack) is IArmor vest) vestDefense = vest.Defense;
+
+        return (helmetDefense + vestDefense);
     }
     
     public override void TryMoveItem(int index)
@@ -103,6 +149,15 @@ public class PlayerInventory : InventoryBase
         else
         {
             _itemStacks[index] = default;
+            if (index == SlotLayout.EQUIPMENT_SLOT_START_INDEX)
+            {
+                OnWeaponSlotChanged?.Invoke();
+            }
+            else if (index == SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1 ||
+                     index == SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2)
+            {
+                OnArmorSlotChanged?.Invoke();
+            }
         }
         
         OnChanged?.Invoke();

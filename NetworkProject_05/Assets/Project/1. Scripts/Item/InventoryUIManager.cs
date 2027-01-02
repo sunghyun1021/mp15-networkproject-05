@@ -1,7 +1,6 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
 {
@@ -10,8 +9,6 @@ public class InventoryUIManager : SingletonBehaviour<InventoryUIManager>
     [SerializeField] private GameObject _deadBoxUI;
     [SerializeField] private IconDraw _iconDraw;
     [SerializeField] private TextMeshProUGUI _inventoryCount;
-
-    private PlayerInventory _inventory;
 
     public Action<bool> OnPlayerInventoryUIOpen;
     public Action<bool> OnLootBoxUIOpen;
