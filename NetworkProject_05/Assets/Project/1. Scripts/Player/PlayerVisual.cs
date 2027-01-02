@@ -7,7 +7,7 @@ public class PlayerVisual : MonoBehaviour
     [SerializeField] private GameObject _originalObject;
     [SerializeField] private SkinnedMeshRenderer _stencilMeshRenderer;
     [SerializeField] private SkinnedMeshRenderer _originalMeshRenderer;
-    [SerializeField] private HealthUI _healthUI;
+    [SerializeField] private PlayerHealthUI _healthUI;
     private bool _isShowing;
 
     public void Init(bool isOwner)

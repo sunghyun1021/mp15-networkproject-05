@@ -3,7 +3,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HealthUI : MonoBehaviour
+public class PlayerHealthUI : MonoBehaviour
 {
     private const string PARAM_HIT = "Hit";
 
