@@ -30,6 +30,10 @@ public class UserRegisterController : MonoBehaviour
     [SerializeField] private Button _registerButton;
     [SerializeField] private Button _returnButton;
 
+    [Header("Caution Messages")]
+    [SerializeField] private TextMeshProUGUI _passwordUnmatchedCautionText;
+    [SerializeField] private TextMeshProUGUI _nicknameInputCautionText;
+
     private FirebaseAuth _auth;
     
     private bool _isNicknameValid;
@@ -56,6 +60,9 @@ public class UserRegisterController : MonoBehaviour
         _passwordInputField.text = string.Empty;
         _passwordConfirmInputField.text = string.Empty;
         _nicknameInputField.text = string.Empty;
+
+        _passwordUnmatchedCautionText.text = string.Empty;
+        _nicknameInputCautionText.text = string.Empty;
     }
 
     private void SetInteractable(bool isInteractable)
@@ -88,6 +95,7 @@ public class UserRegisterController : MonoBehaviour
         string confirmedPassword = _passwordConfirmInputField.text.Trim();
 
         bool isPasswordSame = password == confirmedPassword;
+        _passwordUnmatchedCautionText.text = isPasswordSame ? "valid password" : "invalid password";
 
         return isPasswordSame;
     }
@@ -97,6 +105,9 @@ public class UserRegisterController : MonoBehaviour
         if (string.IsNullOrEmpty(name))
         {
             Debug.Log("UserRegisterController : 유효하지 않은 닉네임");
+            _nicknameInputCautionText.text = "유효하지 않은 닉네임입니다!";
+            _nicknameInputCautionText.color = Color.red;
+
             return false;
         }
 
@@ -109,15 +120,20 @@ public class UserRegisterController : MonoBehaviour
                 if (name == (string)child.Child("_nickname").Value)
                 {
                     Debug.Log("UserRegisterController : 중복된 닉네임");
+                    _nicknameInputCautionText.text = "중복된 닉네임입니다!";
+                    _nicknameInputCautionText.color = Color.red;
                     return false;
                 }
             }
 
             Debug.Log("UserRegisterController : 사용 가능한 닉네임");
+            _nicknameInputCautionText.text = "사용 가능한 닉네임입니다.";
+            _nicknameInputCautionText.color = Color.blue;
             return true;
         }
         catch(FirebaseException e)
         {
+            Debug.Log($"UserRegistorController : 닉네임 확인 실패 {(AuthError)e.ErrorCode} / {e.Message}");
             return false;
         }
     }
@@ -141,19 +157,25 @@ public class UserRegisterController : MonoBehaviour
         string email = _emailInputField.text.Trim();
         string nickname = _nicknameInputField.text.Trim();
 
-        if (!TryGetPassword(out string password))
+        bool isPasswordMatched = TryGetPassword(out string password);
+
+        if (!isPasswordMatched)
         {
             Debug.Log("UserRegisterController : 비밀번호 불일치");
-            SetInteractable(true);
-
-            return;
+            _passwordUnmatchedCautionText.text = "비밀번호가 일치하지 않습니다!";
+            _passwordUnmatchedCautionText.color = Color.red;
         }
 
         if (!_isNicknameValid)
         {
             Debug.Log("UserRegisterController : 닉네임 유효성 검사 실패");
-            SetInteractable(true);
+            _nicknameInputCautionText.text = "닉네임을 검사해주세요!";
+            _nicknameInputCautionText.color = Color.red;
+        }
 
+        if(!isPasswordMatched || !_isNicknameValid)
+        {
+            SetInteractable(true);
             return;
         }
 
@@ -161,12 +183,13 @@ public class UserRegisterController : MonoBehaviour
         {
             AuthResult result = await _auth.CreateUserWithEmailAndPasswordAsync(email, password);
             await SaveNameAsync(nickname);
-            Debug.Log("UserRegisterController : 회원가입 성공");
+            Debug.Log("UserRegisterController : Reigster is Successed");
             ReturnToLoginPanel();
         }
         catch(FirebaseException e)
         {
-            Debug.Log($"UserRegisterController : 회원가입 실패 - {(AuthError)e.ErrorCode} / {e.Message}");
+            Debug.Log($"UserRegisterController : Fail to register - {(AuthError)e.ErrorCode} / {e.Message}");
+
         }
 
         SetInteractable(true);        
@@ -179,6 +202,7 @@ public class UserRegisterController : MonoBehaviour
         SetInteractable(false);
         string nickname = _nicknameInputField.text.Trim();
         _isNicknameValid = await TryCheckNameDuplicated(nickname);
+
         SetInteractable(true);
     }
     private void OnRegisterButtonClicked() => Register();
@@ -189,6 +213,8 @@ public class UserRegisterController : MonoBehaviour
         _nicknameInputField.onValueChanged.AddListener((name) =>
         {
             _isNicknameValid = false;
+            _nicknameInputCautionText.text = "닉네임을 검사해주세요!";
+            _nicknameInputCautionText.color = Color.red;
         });
     }
 

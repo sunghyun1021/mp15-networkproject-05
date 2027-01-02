@@ -83,11 +83,11 @@ public class AuthenticationProvider : MonoBehaviour
         }
         catch(FirebaseException e)
         {
-            Debug.Log("AuthenticationiProvider : 값 반환 실패");
+            Debug.Log($"AuthenticationiProvider : 값 반환 실패 - {(AuthError)e.ErrorCode} / {e.Message}");
             return false;
         }catch(Exception e)
         {
-            Debug.Log("AuthenticationiProvider : 값 반환 실패");
+            Debug.Log($"AuthenticationiProvider : 값 반환 실패 - {e.Message}");
             return false;
         }
     }
