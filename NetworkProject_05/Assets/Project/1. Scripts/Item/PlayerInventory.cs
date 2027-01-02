@@ -52,15 +52,16 @@ public class PlayerInventory : InventoryBase
         
         if (tempStack.ItemType == ItemType.Weapon || tempStack.ItemType == ItemType.Helmet || tempStack.ItemType == ItemType.Vest)
         {
-            string tempText = $"이전 무기 등급{_itemStacks[0].ItemGrade}";
             if (TryAddEquipmentItem(tempStack))
             {
                 amount = 0;
                 if (tempStack.ItemType == ItemType.Weapon)
                 {
-                    tempText += $"-> 현재 무기 등급 : {tempStack.ItemGrade}";
-                    Debug.Log(tempText);
                     OnWeaponSlotChanged?.Invoke();
+                }
+                else
+                {
+                    OnArmorSlotChanged?.Invoke();
                 }
             }
         }
@@ -102,10 +103,22 @@ public class PlayerInventory : InventoryBase
         return 0;
     }
 
-    //public float GetArmorValue()
-    //{
-    //    
-    //}
+    public float GetArmorValue()
+    {
+        ItemStack helmetStack = _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1];   
+        ItemStack vestStack = _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2];
+        
+        float helmetDefense = 0;
+        float vestDefense = 0;
+        
+        if(helmetStack.IsEmpty()) helmetDefense = 0;
+        if(vestStack.IsEmpty()) vestDefense = 0;
+        
+        if(ItemFactory.Create(helmetStack) is IArmor helmet) helmetDefense = helmet.Defense;
+        if(ItemFactory.Create(vestStack) is IArmor vest) vestDefense = vest.Defense;
+
+        return (helmetDefense + vestDefense);
+    }
     
     public override void TryMoveItem(int index)
     {
@@ -139,6 +152,11 @@ public class PlayerInventory : InventoryBase
             if (index == SlotLayout.EQUIPMENT_SLOT_START_INDEX)
             {
                 OnWeaponSlotChanged?.Invoke();
+            }
+            else if (index == SlotLayout.EQUIPMENT_SLOT_START_INDEX + 1 ||
+                     index == SlotLayout.EQUIPMENT_SLOT_START_INDEX + 2)
+            {
+                OnArmorSlotChanged?.Invoke();
             }
         }
         

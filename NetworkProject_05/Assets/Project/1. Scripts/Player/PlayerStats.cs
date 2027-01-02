@@ -45,7 +45,6 @@ public class PlayerStats : NetworkBehaviour
 
     public override void OnDestroy()
     {
-        Debug.Log($"PlayerStats OnDestroy");
         UnbindEquipmentChangeEvent();   
     }
 
@@ -130,7 +129,6 @@ public class PlayerStats : NetworkBehaviour
 
     private float CalculateDamage(float attackValue)
     {
-        Debug.Log($"attackValue : {attackValue}");
         float damage = Mathf.Clamp(attackValue - _armor.Value, attackValue / 20, attackValue);
         float random = UnityEngine.Random.Range(0f, 1f);
 
@@ -146,20 +144,19 @@ public class PlayerStats : NetworkBehaviour
     
     private void OnArmorChanged()
     {
-        //SendArmorChangedRpc(_playerInventory.getar());
+        SendArmorChangedRpc(_playerInventory.GetArmorValue());
     }
     
     [Rpc(SendTo.Server)]
     private void SendAttackChangedRpc(float value)
     {
         _attack.Value = value;
-        Debug.Log($"공격력 : {_attack.Value}");
     }
     
     [Rpc(SendTo.Server)]
-    private void SendArmorChangedRpc()
+    private void SendArmorChangedRpc(float value)
     {
-        
+        _armor.Value = value;
     }
 
     private void BindEquipmentChangeEvent()

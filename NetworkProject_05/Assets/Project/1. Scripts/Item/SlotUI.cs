@@ -52,8 +52,6 @@ public class SlotUI : MonoBehaviour,IPointerClickHandler
     {
         if (eventData.button != PointerEventData.InputButton.Right) return;
         
-        Debug.Log($"보내는 인벤토리 : {_owner.InventoryType.name} / 보내는 칸 인덱스 : {_index}");        
-        
         _owner.TryMoveItem(_index);
     }
 }
