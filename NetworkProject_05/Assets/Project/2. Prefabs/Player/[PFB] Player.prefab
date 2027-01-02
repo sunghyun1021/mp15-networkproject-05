@@ -86,7 +86,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d62c6a3ba85f0d943bffc31d930ebe98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackEffect
+  _attack: {fileID: 8552694380875241960}
+  _stats: {fileID: 7515201092150420168}
   _bulletEffectPrefab: {fileID: 505871269882447076, guid: a7e0253d6cc4d7043a123f931c7ad973, type: 3}
+  _attackContext:
+    Clip: {fileID: 8300000, guid: c6e82640c9a6c9643b3c85f0fe87b66c, type: 3}
+    PitchVariation: 0
+    Volume: 0.6
+    Distance: 40
+  _reloadStartContext:
+    Clip: {fileID: 8300000, guid: 22180c42994b6cf488e9b961f1cb9552, type: 3}
+    PitchVariation: 0
+    Volume: 1
+    Distance: 20
+  _reloadEndContext:
+    Clip: {fileID: 8300000, guid: dc532705074dcf94c95d81b49045e858, type: 3}
+    PitchVariation: 0
+    Volume: 0.6
+    Distance: 20
+  _hitContext:
+    Clip: {fileID: 8300000, guid: b9fcd21e3b42acd4d9b788420c7b5aad, type: 3}
+    PitchVariation: 0
+    Volume: 1
+    Distance: 30
+  _deadContext:
+    Clip: {fileID: 8300000, guid: 3b133fd31b2c6124f94887df3438da1f, type: 3}
+    PitchVariation: 0
+    Volume: 1
+    Distance: 30
 --- !u!1 &1084625803341697038
 GameObject:
   m_ObjectHideFlags: 0
@@ -728,7 +755,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1509830464
+  GlobalObjectIdHash: 2841534771
   InScenePlacedSourceGlobalObjectIdHash: 1509830464
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -868,7 +895,7 @@ MonoBehaviour:
   _controller: {fileID: 8594097353148978383}
   _stats: {fileID: 7515201092150420168}
   _fieldOfView: {fileID: 1928876853803730788}
-  _attackEffect: {fileID: 287025746281732189}
+  _effect: {fileID: 287025746281732189}
   _muzzlePoint: {fileID: 9054957444999830747}
   _playerLayerMask:
     serializedVersion: 2
