@@ -15,6 +15,7 @@ public class PlayerInventory : InventoryBase
     
     private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
     private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
+    
 
     private void Awake()
     {
@@ -26,6 +27,11 @@ public class PlayerInventory : InventoryBase
     {
         BindChangeEvent();
         BindInventoryEvent();
+    }
+
+    private void Start()
+    {
+        InventoryUIManager.Instance.PlayerInventory = this;
     }
 
     private void OnDisable()
