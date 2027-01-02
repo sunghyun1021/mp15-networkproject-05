@@ -16,6 +16,7 @@ public class HealthUI : MonoBehaviour
     [SerializeField] private Image _healthRedImage;
     [SerializeField] private float _lerpSpeed;
 
+    private float _initialHealthSizeX;
     private int _hitId = Animator.StringToHash(PARAM_HIT);
     private float _maxHealth => _stats.MaxHealth;
     private Coroutine _coroutine;
@@ -26,10 +27,10 @@ public class HealthUI : MonoBehaviour
 
     public void SetHealth()
     {
-        Vector3 healthScale = GetLocalScale(_stats.Health.Value / _stats.MaxHealth);
+        float rate = _stats.Health.Value / _stats.MaxHealth;
 
-        _healthRedImage.transform.localScale = healthScale;
-        _healthWhiteImage.transform.localScale = healthScale;
+        _healthRedImage.rectTransform.sizeDelta = GetHealthSizeDelta(rate);
+        _healthWhiteImage.rectTransform.sizeDelta = GetHealthSizeDelta(rate);
     }
 
     private void UpdateHealth(float previous, float current)
@@ -41,7 +42,7 @@ public class HealthUI : MonoBehaviour
         }
 
         float healthRate = current / _maxHealth;
-        _healthRedImage.transform.localScale = GetLocalScale(healthRate);
+        _healthRedImage.rectTransform.sizeDelta = GetHealthSizeDelta(healthRate);
 
         if (previous > current)
         {
@@ -54,7 +55,7 @@ public class HealthUI : MonoBehaviour
         float healthRate = current / _maxHealth;
 
         ActivateHealthBarHit(previous, current);
-        _healthWhiteImage.transform.localScale = GetLocalScale((previous + (current - previous) / 4) / _maxHealth);
+        _healthWhiteImage.rectTransform.sizeDelta = GetHealthSizeDelta((previous + (current - previous) / 4) / _maxHealth);
 
         yield return WaitCache.GetWaitForSeconds(0.15f);
 
@@ -62,25 +63,24 @@ public class HealthUI : MonoBehaviour
 
         while (true)
         {
-            if (Mathf.Abs(_healthWhiteImage.transform.localScale.x - healthRate) < 0.01f)
+            if (Mathf.Abs(_healthWhiteImage.rectTransform.sizeDelta.x / _initialHealthSizeX - healthRate) < 0.01f)
             {
-                _healthWhiteImage.transform.localScale = GetLocalScale(healthRate);
+                _healthWhiteImage.rectTransform.sizeDelta = GetHealthSizeDelta(healthRate);
                 _coroutine = null;
                 yield break;
             }
 
-            _healthWhiteImage.transform.localScale = GetLocalScale(
-                Mathf.Lerp(_healthWhiteImage.transform.localScale.x, healthRate, _lerpSpeed * Time.deltaTime));
+            _healthWhiteImage.rectTransform.sizeDelta = GetHealthSizeDelta(
+                Mathf.Lerp(_healthWhiteImage.rectTransform.sizeDelta.x / _initialHealthSizeX, healthRate, _lerpSpeed * Time.deltaTime));
             yield return null;
         }
     }
 
-    private Vector3 GetLocalScale(float scale)
+    private Vector2 GetHealthSizeDelta(float rate)
     {
-        return new Vector3(
-                scale,
-                _healthWhiteImage.transform.localScale.y,
-                _healthWhiteImage.transform.localScale.z
+        return new Vector2(
+                _initialHealthSizeX * rate,
+                _healthRedImage.rectTransform.sizeDelta.y
                 );
     }
 
@@ -88,10 +88,9 @@ public class HealthUI : MonoBehaviour
     {
         _animator.SetBool(_hitId, true);
 
-        Vector2 position = _healthWhiteImage.rectTransform.anchoredPosition
-            + new Vector2(_healthWhiteImage.rectTransform.sizeDelta.x * previous / _maxHealth, 0f);
-        Vector3 scale = new Vector3((current - previous) / _maxHealth, 2.5f, 1f);
-
+        Vector2 position = _healthRedImage.rectTransform.anchoredPosition
+            + new Vector2(_healthRedImage.rectTransform.sizeDelta.x, 0f);
+        Vector3 scale = new Vector3((previous - current) / _maxHealth, 2.5f, 1f);
         _effectManager.PlayEffect(_effectPrefab, position, scale, 0.2f);
     }
 
@@ -114,5 +113,6 @@ public class HealthUI : MonoBehaviour
     {
         transform.LookAt(_cinemachineFollow.FollowOffset);
         transform.Rotate(Vector3.up * 180f);
+        _initialHealthSizeX = _healthRedImage.rectTransform.sizeDelta.x;
     }
 }
