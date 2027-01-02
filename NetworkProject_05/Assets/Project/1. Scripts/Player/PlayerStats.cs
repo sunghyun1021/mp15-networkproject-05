@@ -26,6 +26,7 @@ public class PlayerStats : NetworkBehaviour
     public NetworkVariable<int> TotalAmmoCount => _totalAmmoCount;
     public NetworkVariable<int> LoadedAmmoCount => _loadedAmmoCount;
 
+    public event Action OnHit;
     public event Action OnDead;
 
     public override void OnNetworkSpawn()
@@ -59,6 +60,10 @@ public class PlayerStats : NetworkBehaviour
             SendPlayerDiedRpc(attackerId, OwnerClientId);
             NetworkObject.Despawn(true);
         }
+        else
+        {
+            SendPlayerHitRpc();
+        }
     }
 
     public void TakeDamage(float damage)
@@ -76,6 +81,10 @@ public class PlayerStats : NetworkBehaviour
                 SendPlayerDiedRpc(OwnerClientId, OwnerClientId);
             }
             NetworkObject.Despawn(true);
+        }
+        else
+        {
+            SendPlayerHitRpc();
         }
     }
 
@@ -99,6 +108,12 @@ public class PlayerStats : NetworkBehaviour
             _loadedAmmoCount.Value += _totalAmmoCount.Value;
             _totalAmmoCount.Value = 0;
         }
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void SendPlayerHitRpc()
+    {
+        OnHit?.Invoke();
     }
 
     [Rpc(SendTo.Everyone)]

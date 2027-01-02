@@ -11,7 +11,7 @@ public class PlayerAttack : NetworkBehaviour
     [SerializeField] private PlayerController _controller;
     [SerializeField] private PlayerStats _stats;
     [SerializeField] private FieldOfView _fieldOfView;
-    [SerializeField] private PlayerAttackEffect _attackEffect;
+    [SerializeField] private PlayerEffect _effect;
     [SerializeField] private Transform _muzzlePoint;
     [SerializeField] private LayerMask _playerLayerMask;
     [SerializeField] private float _attackCooldown;
@@ -82,7 +82,7 @@ public class PlayerAttack : NetworkBehaviour
              _fieldOfView.transform.forward,
              _controller.LastReceivedPlayerState.ServerTick
              );
-        _attackEffect.Play(_muzzlePoint.position, position);
+        _effect.PlayAttack(_muzzlePoint.position, position);
         OnAttack?.Invoke(true);
     }
 
@@ -270,7 +270,7 @@ public class PlayerAttack : NetworkBehaviour
     {
         if (!IsOwner || IsServer)
         {
-            _attackEffect.Play(muzzlePointPosition, targetPosition);
+            _effect.PlayAttack(muzzlePointPosition, targetPosition);
         }
     }
 
@@ -303,7 +303,9 @@ public class PlayerAttack : NetworkBehaviour
     private void SendFinishReloadingRpc()
     {
         if (!IsOwner && !IsServer)
+        {
             _isReloading = false;
+        }
         FinishReloading?.Invoke();
     }
 
