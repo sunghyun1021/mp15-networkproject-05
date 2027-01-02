@@ -4527,6 +4527,8 @@ MonoBehaviour:
   _nicknameCheckButton: {fileID: 645954016}
   _registerButton: {fileID: 267731804}
   _returnButton: {fileID: 1026405558}
+  _emailCautionText: {fileID: 1961487577}
+  _weakPasswordCautionText: {fileID: 1221563891}
   _passwordUnmatchedCautionText: {fileID: 510288615}
   _nicknameInputCautionText: {fileID: 627487376}
 --- !u!4 &620877604

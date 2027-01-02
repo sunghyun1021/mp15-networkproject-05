@@ -31,6 +31,8 @@ public class UserRegisterController : MonoBehaviour
     [SerializeField] private Button _returnButton;
 
     [Header("Caution Messages")]
+    [SerializeField] private TextMeshProUGUI _emailCautionText;
+    [SerializeField] private TextMeshProUGUI _weakPasswordCautionText;
     [SerializeField] private TextMeshProUGUI _passwordUnmatchedCautionText;
     [SerializeField] private TextMeshProUGUI _nicknameInputCautionText;
 
@@ -63,6 +65,8 @@ public class UserRegisterController : MonoBehaviour
 
         _passwordUnmatchedCautionText.text = string.Empty;
         _nicknameInputCautionText.text = string.Empty;
+        _emailCautionText.text = string.Empty;
+        _weakPasswordCautionText.text = string.Empty;
     }
 
     private void SetInteractable(bool isInteractable)
@@ -161,6 +165,9 @@ public class UserRegisterController : MonoBehaviour
 
         bool isPasswordMatched = TryGetPassword(out string password);
 
+        _weakPasswordCautionText.text = string.Empty;
+        _emailCautionText.text = string.Empty;
+
         if (!isPasswordMatched)
         {
             Debug.Log("UserRegisterController : 비밀번호 불일치");
@@ -191,7 +198,18 @@ public class UserRegisterController : MonoBehaviour
         catch(FirebaseException e)
         {
             Debug.Log($"UserRegisterController : Fail to register - {(AuthError)e.ErrorCode} / {e.Message}");
+            if((AuthError)e.ErrorCode == AuthError.WeakPassword)
+            {
+                _weakPasswordCautionText.text = "비밀번호를 더 강력하게 설정하세요";
+                _weakPasswordCautionText.color = Color.red;
+            }
 
+            if((AuthError)e.ErrorCode == AuthError.EmailAlreadyInUse)
+            {
+                _emailCautionText.text = "이미 등록된 이메일 입니다";
+                _emailCautionText.color= Color.red;
+            }
+            
         }
 
         SetInteractable(true);        
