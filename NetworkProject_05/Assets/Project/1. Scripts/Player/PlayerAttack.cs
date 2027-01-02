@@ -191,7 +191,8 @@ public class PlayerAttack : NetworkBehaviour
 
     private Vector3 Attack(Vector3 attackPosition, Vector3 attackDirection, int lastReceivedStateServerTick)
     {
-        attackPosition.y = 0f;
+        Vector3 attackGroundPosition = attackPosition;
+        attackGroundPosition.y = 0f;
 
         ulong targetClientId = OwnerClientId;
         float targetDistance = _fieldOfView.ViewOuterRadius;
@@ -206,15 +207,14 @@ public class PlayerAttack : NetworkBehaviour
             NetworkPlayerState playerState =
                 PlayerDataManager.Instance.GetPlayerState(id, lastReceivedStateServerTick);
 
-
-            float angle = Vector3.Angle(attackDirection, playerState.Position - attackPosition);
-            float playerDistance = Vector3.Distance(playerState.Position, attackPosition);
+            float angle = Vector3.Angle(attackDirection, playerState.Position - attackGroundPosition);
+            float playerDistance = Vector3.Distance(playerState.Position, attackGroundPosition);
             float projectionDistance = playerDistance * Mathf.Sin(angle * Mathf.Deg2Rad);
             float rayDistance = playerDistance * Mathf.Cos(angle * Mathf.Deg2Rad);
 
-            if (projectionDistance > _controller.Collider.radius || rayDistance > _fieldOfView.ViewOuterRadius) continue;
+            if (projectionDistance > _controller.Collider.radius || rayDistance > _fieldOfView.ViewOuterRadius || rayDistance <= 0) continue;
 
-            if (!CanShootPlayer(attackPosition, attackDirection, rayDistance)) continue;
+            if (!CanShootPlayer(attackGroundPosition, attackDirection, rayDistance)) continue;
 
             if (rayDistance < targetDistance)
             {
@@ -230,22 +230,30 @@ public class PlayerAttack : NetworkBehaviour
             return targetPosition;
         }
 
-        return attackPosition + attackDirection * GetShootDistance(attackPosition, attackDirection, _fieldOfView.ViewOuterRadius);
+        return attackPosition + attackDirection * GetShootDistance(attackGroundPosition, attackDirection, _fieldOfView.ViewOuterRadius);
     }
 
     private float GetShootDistance(Vector3 attackPosition, Vector3 attackDirection, float rayDistance)
     {
-        Ray ray = new Ray(attackPosition, attackDirection);
+        Vector3 muzzlePointLocalPosition = _muzzlePoint.transform.localPosition;
+        muzzlePointLocalPosition.y = 0f;
+
+        Vector3 position = attackPosition - attackDirection * muzzlePointLocalPosition.magnitude;
+        Ray ray = new Ray(position, attackDirection);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, rayDistance, _fieldOfView.ObstacleLayerMask)) return hit.distance;
+        if (Physics.Raycast(ray, out hit, rayDistance + muzzlePointLocalPosition.magnitude, _fieldOfView.ObstacleLayerMask)) return (hit.distance - muzzlePointLocalPosition.magnitude);
 
         return rayDistance;
     }
 
     private bool CanShootPlayer(Vector3 attackPosition, Vector3 attackDirection, float rayDistance)
     {
-        Ray ray = new Ray(attackPosition, attackDirection);
+        Vector3 muzzlePointLocalPosition = _muzzlePoint.transform.localPosition;
+        muzzlePointLocalPosition.y = 0f;
+
+        Vector3 position = attackPosition - attackDirection * muzzlePointLocalPosition.magnitude;
+        Ray ray = new Ray(position, attackDirection);
         RaycastHit hit;
 
         if (Physics.Raycast(ray, out hit, rayDistance, _fieldOfView.ObstacleLayerMask)) return false;
