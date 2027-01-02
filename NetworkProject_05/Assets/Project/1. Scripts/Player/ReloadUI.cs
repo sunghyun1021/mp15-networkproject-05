@@ -1,38 +1,47 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ReloadUI : MonoBehaviour
+public class ReloadUI : HUDBase
 {
     [SerializeField] private GameObject _reloadUI;
     [SerializeField] private Image _gaugeImage;
     private PlayerAttack _attack;
+    private float _initialGaugeSizeX;
 
-    private void Start()
-    {
-        BindPlayerEvents();
-        Hide();
-    }
+    private void Awake() => Init();
+    private void Start() => Hide();
     private void Update() => UpdateGauge();
     private void OnDestroy() => UnbindPlayerEvents();
+
+    protected override void BindHUDEvents()
+    {
+        _attack = _player.Attack;
+        _attack.StartReloading += Show;
+        _attack.CancelReload += Hide;
+        _attack.FinishReloading += Hide;
+    }
+
+    protected override void UnbindHUDEvents()
+    {
+        if (_attack == null) return;
+        _attack.StartReloading -= Show;
+        _attack.CancelReload -= Hide;
+        _attack.FinishReloading -= Hide;
+        Hide();
+    }
 
     private void UpdateGauge()
     {
         if (_attack == null || !_attack.IsReloading) return;
 
-        _gaugeImage.transform.localScale = new Vector3(
-            _attack.ElapsedTime / _attack.ReloadTime,
-            _gaugeImage.transform.localScale.y,
-            _gaugeImage.transform.localScale.z
-            );
+        if (_reloadUI.activeSelf == false) _reloadUI.SetActive(true);
+
+        _gaugeImage.rectTransform.sizeDelta = GetSizeDelta(_attack.ElapsedTime / _attack.ReloadTime);
     }
 
     private void Show()
     {
-        _gaugeImage.transform.localScale = new Vector3(
-            0f,
-            _gaugeImage.transform.localScale.y,
-            _gaugeImage.transform.localScale.z
-            );
+        _gaugeImage.rectTransform.sizeDelta = GetSizeDelta(0f);
 
         _reloadUI.SetActive(true);
     }
@@ -42,37 +51,16 @@ public class ReloadUI : MonoBehaviour
         _reloadUI.SetActive(false);
     }
 
-    private void CacheComponents()
+    private Vector2 GetSizeDelta(float rate)
     {
-        _attack = PlayerDataManager.Instance.GetLocalPlayer().Attack;
-        BindReloadEvents();
+        return new Vector2(
+                _initialGaugeSizeX * rate,
+                _gaugeImage.rectTransform.sizeDelta.y
+                );
     }
 
-    private void BindReloadEvents()
+    private void Init()
     {
-        _attack.StartReloading += Show;
-        _attack.CancelReload += Hide;
-        _attack.FinishReloading += Hide;
-    }
-
-    private void UnbindReloadEvents()
-    {
-        if (_attack == null) return;
-        _attack.StartReloading -= Show;
-        _attack.CancelReload -= Hide;
-        _attack.FinishReloading -= Hide;
-    }
-
-    private void BindPlayerEvents()
-    {
-        PlayerDataManager.Instance.LocalPlayerRegistered += CacheComponents;
-        PlayerDataManager.Instance.LocalPlayerUnregistered += UnbindReloadEvents;
-    }
-
-    private void UnbindPlayerEvents()
-    {
-        if (PlayerDataManager.Instance == null) return;
-        PlayerDataManager.Instance.LocalPlayerRegistered -= CacheComponents;
-        PlayerDataManager.Instance.LocalPlayerUnregistered -= UnbindReloadEvents;
+        _initialGaugeSizeX = _gaugeImage.rectTransform.sizeDelta.x;
     }
 }

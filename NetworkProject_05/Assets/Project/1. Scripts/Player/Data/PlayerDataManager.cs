@@ -13,7 +13,7 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 
     public event Action PlayerRegistered;
     public event Action PlayerUnregisterd;
-    public event Action LocalPlayerRegistered;
+    public event Action<ulong> LocalPlayerRegistered;
     public event Action LocalPlayerUnregistered;
     public event Action<KillData> PlayerDead;
 
@@ -62,7 +62,7 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         _playerHistoryDictionary.Add(clientId, new PlayerHistory());
 
         if (clientId == NetworkManager.Singleton.LocalClientId)
-            LocalPlayerRegistered?.Invoke();
+            LocalPlayerRegistered?.Invoke(clientId);
         PlayerRegistered?.Invoke();
     }
 

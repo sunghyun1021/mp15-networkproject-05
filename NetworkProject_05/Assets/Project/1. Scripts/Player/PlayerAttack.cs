@@ -167,7 +167,7 @@ public class PlayerAttack : NetworkBehaviour
             _isReloading = false;
             _hasRefreshedCooltime = false;
             _pressedReload = false;
-            if (IsOwner) CancelReload?.Invoke();
+            SendCancelReloadRpc();
             return;
         }
 
@@ -177,7 +177,7 @@ public class PlayerAttack : NetworkBehaviour
             _pressedReloadCancel = false;
             _hasRefreshedCooltime = true;
             _reloadStartTime = Time.time;
-            if (IsOwner) StartReloading?.Invoke();
+            SendStartReloadingRpc();
         }
 
         if (_isReloadFinished)
@@ -274,15 +274,36 @@ public class PlayerAttack : NetworkBehaviour
         }
     }
 
-    private void Reload() 
+    private void Reload()
     {
         _stats.Reload();
-        SendReloadRpc();
+        SendFinishReloadingRpc();
     }
 
-    [Rpc(SendTo.Owner)]
-    private void SendReloadRpc()
+    [Rpc(SendTo.Everyone)]
+    private void SendStartReloadingRpc()
     {
+        if (!IsOwner && !IsServer)
+        {
+            _isReloading = true;
+            _reloadStartTime = Time.time;
+        }
+        StartReloading?.Invoke();
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void SendCancelReloadRpc()
+    {
+        if (!IsOwner && !IsServer)
+            _isReloading = false;
+        CancelReload?.Invoke();
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void SendFinishReloadingRpc()
+    {
+        if (!IsOwner && !IsServer)
+            _isReloading = false;
         FinishReloading?.Invoke();
     }
 
@@ -298,7 +319,7 @@ public class PlayerAttack : NetworkBehaviour
 
     private void HandleReloadAction(InputAction.CallbackContext context)
     {
-        if (_isReloading) return;
+        if (_isReloading || _isLoadedAmmoFull || _isTotalAmmoEmpty) return;
         _pressedReload = true;
     }
 
