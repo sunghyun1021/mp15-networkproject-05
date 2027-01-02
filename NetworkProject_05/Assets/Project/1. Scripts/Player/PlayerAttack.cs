@@ -319,7 +319,7 @@ public class PlayerAttack : NetworkBehaviour
 
     private void HandleReloadAction(InputAction.CallbackContext context)
     {
-        if (_isReloading) return;
+        if (_isReloading || _isLoadedAmmoFull || _isTotalAmmoEmpty) return;
         _pressedReload = true;
     }
 
