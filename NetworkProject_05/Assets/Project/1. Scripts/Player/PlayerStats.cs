@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -17,7 +18,9 @@ public class PlayerStats : NetworkBehaviour
     [SerializeField] private float _killCountTime;
     private ulong _lastAttackerId;
     private float _lastTimeDamagedByPlayer;
+    private bool _isDead;
 
+    public bool IsDead => _isDead;
     public float MaxHealth => _initialHealth;
     public int ReloadCapacity => _reloadCapacity;
     public NetworkVariable<float> Health => _health;
@@ -25,7 +28,6 @@ public class PlayerStats : NetworkBehaviour
     public NetworkVariable<float> Armor => _armor;
     public NetworkVariable<int> TotalAmmoCount => _totalAmmoCount;
     public NetworkVariable<int> LoadedAmmoCount => _loadedAmmoCount;
-
     public event Action OnHit;
     public event Action OnDead;
 
@@ -58,7 +60,7 @@ public class PlayerStats : NetworkBehaviour
         if (_health.Value <= 0)
         {
             SendPlayerDiedRpc(attackerId, OwnerClientId);
-            NetworkObject.Despawn(true);
+            StartCoroutine(DieRoutine());
         }
         else
         {
@@ -80,7 +82,7 @@ public class PlayerStats : NetworkBehaviour
             {
                 SendPlayerDiedRpc(OwnerClientId, OwnerClientId);
             }
-            NetworkObject.Despawn(true);
+            StartCoroutine(DieRoutine());
         }
         else
         {
@@ -120,7 +122,15 @@ public class PlayerStats : NetworkBehaviour
     private void SendPlayerDiedRpc(ulong killerId, ulong victimId)
     {
         OnDead?.Invoke();
+        _isDead = true;
         PlayerDataManager.Instance.OnPlayerDead(killerId, victimId);
+        if (IsOwner) InputActionManager.Instance.DeactivateCurrentInputAction();
+    }
+
+    private IEnumerator DieRoutine()
+    {
+        yield return WaitCache.GetWaitForSeconds(2f);
+        NetworkObject.Despawn(true);
     }
 
     private void InitRandom()

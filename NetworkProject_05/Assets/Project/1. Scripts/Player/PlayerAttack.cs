@@ -200,6 +200,9 @@ public class PlayerAttack : NetworkBehaviour
         foreach (ulong id in NetworkManager.Singleton.ConnectedClientsIds)
         {
             if (id == OwnerClientId) continue;
+            if (PlayerDataManager.Instance.GetPlayer(id) == null || 
+                PlayerDataManager.Instance.GetPlayer(id).Stats.IsDead) continue;
+
             NetworkPlayerState playerState =
                 PlayerDataManager.Instance.GetPlayerState(id, lastReceivedStateServerTick);
 
