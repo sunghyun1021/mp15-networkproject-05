@@ -95,7 +95,8 @@ public class UserRegisterController : MonoBehaviour
         string confirmedPassword = _passwordConfirmInputField.text.Trim();
 
         bool isPasswordSame = password == confirmedPassword;
-        _passwordUnmatchedCautionText.text = isPasswordSame ? "valid password" : "invalid password";
+        _passwordUnmatchedCautionText.text = isPasswordSame ? string.Empty : "비밀번호가 일치하지 않습니다";
+        _passwordUnmatchedCautionText.color = isPasswordSame ? Color.blue : Color.red;
 
         return isPasswordSame;
     }
@@ -129,6 +130,7 @@ public class UserRegisterController : MonoBehaviour
             Debug.Log("UserRegisterController : 사용 가능한 닉네임");
             _nicknameInputCautionText.text = "사용 가능한 닉네임입니다.";
             _nicknameInputCautionText.color = Color.blue;
+            _nicknameCheckButton.interactable = false;
             return true;
         }
         catch(FirebaseException e)
@@ -215,6 +217,7 @@ public class UserRegisterController : MonoBehaviour
             _isNicknameValid = false;
             _nicknameInputCautionText.text = "닉네임을 검사해주세요!";
             _nicknameInputCautionText.color = Color.red;
+            _nicknameCheckButton.interactable = true;
         });
     }
 
