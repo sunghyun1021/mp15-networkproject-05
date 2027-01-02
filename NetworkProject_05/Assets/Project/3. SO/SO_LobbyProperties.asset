@@ -16,17 +16,18 @@ MonoBehaviour:
   Ready: READY
   Wait: WAIT
   Host: HOST
+  NameKey: NAME_KEY
   SkinKey: SKIN_KEY
   SkinNames:
   - SkinName: CAT_01
     SkinImage: {fileID: 8400000, guid: 50e0eb389f4795743904b9d22ed061a1, type: 2}
-    PlayerPrefab: {fileID: 4849736366069653622, guid: ab0bcf09dce6a22448ea54b3e5d8cee2, type: 3}
+    PlayerPrefab: {fileID: 2592382110400195339, guid: 4aaeb343c4376634da9b60aacf2153b1, type: 3}
   - SkinName: CAT_02
     SkinImage: {fileID: 8400000, guid: 6a39ac17e6e4d6a4f8397a9810f4153f, type: 2}
-    PlayerPrefab: {fileID: 4849736366069653622, guid: ab0bcf09dce6a22448ea54b3e5d8cee2, type: 3}
+    PlayerPrefab: {fileID: 8510591225686484873, guid: cdf513aaa963f594ea4ee0374027213d, type: 3}
   - SkinName: CAT_03
     SkinImage: {fileID: 8400000, guid: 6738cdd2d9111dc4dbabc115ba502b10, type: 2}
-    PlayerPrefab: {fileID: 4849736366069653622, guid: ab0bcf09dce6a22448ea54b3e5d8cee2, type: 3}
+    PlayerPrefab: {fileID: 8510591225686484873, guid: f7053e7792268ea46956f894247e7c08, type: 3}
   - SkinName: CAT_04
-    SkinImage: {fileID: 8400000, guid: 50e0eb389f4795743904b9d22ed061a1, type: 2}
-    PlayerPrefab: {fileID: 4849736366069653622, guid: ab0bcf09dce6a22448ea54b3e5d8cee2, type: 3}
+    SkinImage: {fileID: 8400000, guid: b54175f5a389fcb41940267662ea8755, type: 2}
+    PlayerPrefab: {fileID: 8510591225686484873, guid: 83944cca15cb4f343b9ec949ac939820, type: 3}
