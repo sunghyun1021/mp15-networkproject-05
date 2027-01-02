@@ -27,6 +27,7 @@ public class ReloadUI : HUDBase
         _attack.StartReloading -= Show;
         _attack.CancelReload -= Hide;
         _attack.FinishReloading -= Hide;
+        Hide();
     }
 
     private void UpdateGauge()

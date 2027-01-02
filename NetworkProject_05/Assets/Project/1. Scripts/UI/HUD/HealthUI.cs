@@ -27,7 +27,7 @@ public class HealthUI : HUDBase
 
     protected override void UnbindHUDEvents()
     {
-        _player.Stats.Health.OnValueChanged += OnHealthChanged;
+        _player.Stats.Health.OnValueChanged -= OnHealthChanged;
     }
 
     private void OnHealthChanged(float previous, float current)

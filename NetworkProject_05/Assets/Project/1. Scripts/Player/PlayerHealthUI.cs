@@ -22,7 +22,11 @@ public class PlayerHealthUI : MonoBehaviour
     private Coroutine _coroutine;
 
     private void Awake() => Init();
-    private void OnEnable() => BindHealthEvents();
+    private void OnEnable()
+    {
+        BindHealthEvents();
+        _effectManager.ReturnAllToPool();
+    }
     private void OnDisable() => UnbindHealthEvents();
 
     public void SetHealth()
