@@ -1,81 +1,73 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Netcode;
+using Unity.Services.Multiplayer;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-public class PlayerSpawner : MonoBehaviour
+public class PlayerSpawner : NetworkBehaviour
 {
-    [SerializeField] private NetworkObject _playerPrefab;
+    [SerializeField] private LobbyProperties _lobbyProperty;
     [SerializeField] private Transform[] _spawnPoints;
 
+    private readonly Dictionary<ulong, string> _requests = new();
+
     private int _nextSpawnIndex;
-    private readonly HashSet<ulong> _spawnedClients = new HashSet<ulong>();
-    private bool _isSceneLoaded;
+    public event Action OnAllPlayerSpawned;
 
-    private void OnEnable()
+    public override void OnNetworkSpawn() => SpawnPlayers();
+
+    private void SpawnPlayers()
     {
-        if(NetworkManager.Singleton == null || NetworkManager.Singleton.SceneManager == null) return;
+        ISession session = MultiplayerService.Instance.Sessions.Values.FirstOrDefault();
+        session.CurrentPlayer.Properties.TryGetValue(_lobbyProperty.SkinKey, out PlayerProperty skinName);
 
-        NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += HandleLoadEventCompleted;
-        NetworkManager.Singleton.OnClientConnectedCallback += HandleClientConnected;
-        NetworkManager.Singleton.OnClientDisconnectCallback += HandleClientDisconnected;
+        RequestSpawnRpc(NetworkManager.LocalClientId, skinName.Value);
     }
 
-    private void OnDisable()
+    private void CheckAllSpawned()
     {
-        if (NetworkManager.Singleton == null)return;
-        if (NetworkManager.Singleton.SceneManager != null)
+        bool allSpawned = true;
+
+        foreach(NetworkClient client in NetworkManager.ConnectedClientsList)
         {
-            NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= HandleLoadEventCompleted;
-            NetworkManager.Singleton.OnClientConnectedCallback -= HandleClientConnected;
-        }
-    }
-
-    
-
-    private void HandleLoadEventCompleted(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
-    {
-        if (!NetworkManager.Singleton.IsServer) return;
-        if(sceneName != gameObject.scene.name) return;
-        _isSceneLoaded = true;
-        foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
-        {
-            TrySpawnPlayer(clientId);
-        }
-    }
-    private void HandleClientConnected(ulong clientId)
-    {
-        if(!NetworkManager.Singleton.IsServer || !_isSceneLoaded)return;
-        TrySpawnPlayer(clientId);
-    }
-    private void HandleClientDisconnected(ulong clientId)
-    {
-        if(!NetworkManager.Singleton.IsServer) return; 
-        _spawnedClients.Remove(clientId);
-    }
-
-    private void TrySpawnPlayer(ulong clientId)
-    {
-        if(_spawnedClients.Contains(clientId)) return;
-        if (NetworkManager.Singleton.ConnectedClients.TryGetValue(clientId, out var client) &&
-            client.PlayerObject != null)
-        {
-            _spawnedClients.Add(clientId);
-            return;
+            if(client.PlayerObject == null)
+            {
+                allSpawned = false;
+                break;
+            }
         }
 
-        if (_spawnPoints == null || _spawnPoints.Length == 0)
-        {
-            Debug.Log($"PlayerSpawner : {name} spawnPoints가 비어 있음");
-            return;
-        }
-        Transform point = _spawnPoints[_nextSpawnIndex % _spawnPoints.Length];
-        _nextSpawnIndex++;
-        
-        NetworkObject player = Instantiate(_playerPrefab, point.position, point.rotation);
+        if (allSpawned) AllSpawnedRpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void RequestSpawnRpc(ulong clientId, string skinName)
+    {
+        _requests[clientId] = skinName;
+
+        if (_requests.Count < NetworkManager.ConnectedClientsIds.Count) return;
+
+        foreach (var request in _requests) SpawnPlayer(request.Key, request.Value);
+
+        CheckAllSpawned();
+    }
+
+    private void SpawnPlayer(ulong clientId, string skinName)
+    {
+        if (!NetworkManager.ConnectedClients.TryGetValue(clientId, out NetworkClient client)) return;
+        if (client.PlayerObject != null) return;
+
+        Transform point = _spawnPoints[_nextSpawnIndex++ % _spawnPoints.Length];
+        NetworkObject player = Instantiate(
+            _lobbyProperty.SearchPrefabByName(skinName), point.position, point.rotation);
         player.SpawnAsPlayerObject(clientId, true);
-        _spawnedClients.Add(clientId);
     }
-    
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void AllSpawnedRpc()
+    {
+        Debug.Log("PlayerSpawner : 전원 소환 완료");
+        OnAllPlayerSpawned?.Invoke();
+    }
 }
