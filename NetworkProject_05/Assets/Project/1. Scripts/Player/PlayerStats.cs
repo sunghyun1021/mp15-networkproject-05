@@ -17,7 +17,8 @@ public class PlayerStats : NetworkBehaviour
     [SerializeField] private float _killCountTime;
     private ulong _lastAttackerId;
     private float _lastTimeDamagedByPlayer;
-
+    private PlayerInventory _playerInventory;
+    
     public float MaxHealth => _initialHealth;
     public int ReloadCapacity => _reloadCapacity;
     public NetworkVariable<float> Health => _health;
@@ -33,6 +34,13 @@ public class PlayerStats : NetworkBehaviour
         if (!IsServer) return;
         InitRandom();
         InitStats();
+        BindEquipmentChangeEvent();
+    }
+
+    public override void OnDestroy()
+    {
+        Debug.Log($"PlayerStats OnDestroy");
+        UnbindEquipmentChangeEvent();   
     }
 
     public void InitStats()
@@ -116,11 +124,41 @@ public class PlayerStats : NetworkBehaviour
 
     private float CalculateDamage(float attackValue)
     {
+        Debug.Log($"attackValue : {attackValue}");
         float damage = Mathf.Clamp(attackValue - _armor.Value, attackValue / 20, attackValue);
         float random = UnityEngine.Random.Range(0f, 1f);
 
         damage = Mathf.Lerp(damage * 0.85f, damage, random);
 
         return damage;
+    }
+
+    [Rpc(SendTo.Server)]
+    private void SendAttackChangedRpc()
+    {
+        _attack.Value = _playerInventory.GetAttackValue();
+        Debug.Log($"공격력 : {_attack.Value}");
+    }
+    
+    [Rpc(SendTo.Server)]
+    private void SendArmorChangedRpc()
+    {
+        
+    }
+
+    private void BindEquipmentChangeEvent()
+    {
+        _playerInventory = InventoryUIManager.Instance.PlayerInventory;
+
+        _playerInventory.OnWeaponSlotChanged += SendAttackChangedRpc;
+        _playerInventory.OnArmorSlotChanged += SendArmorChangedRpc;
+    }
+    
+    private void UnbindEquipmentChangeEvent()
+    {
+        _playerInventory.OnWeaponSlotChanged -= SendAttackChangedRpc;
+        _playerInventory.OnArmorSlotChanged -= SendArmorChangedRpc;
+        
+        _playerInventory = null;
     }
 }

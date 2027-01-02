@@ -15,7 +15,9 @@ public class PlayerInventory : InventoryBase
     
     private SlotUI[] _slots = new SlotUI[SlotLayout.TOTAL_SLOT];
     private ItemStack[] _itemStacks = new ItemStack[SlotLayout.TOTAL_SLOT];
-    
+
+    public event Action OnWeaponSlotChanged;
+    public event Action OnArmorSlotChanged;
 
     private void Awake()
     {
@@ -50,7 +52,17 @@ public class PlayerInventory : InventoryBase
         
         if (tempStack.ItemType == ItemType.Weapon || tempStack.ItemType == ItemType.Helmet || tempStack.ItemType == ItemType.Vest)
         {
-            if (TryAddEquipmentItem(tempStack)) amount = 0;
+            string tempText = $"이전 무기 등급{_itemStacks[0].ItemGrade}";
+            if (TryAddEquipmentItem(tempStack))
+            {
+                amount = 0;
+                if (tempStack.ItemType == ItemType.Weapon)
+                {
+                    tempText += $"-> 현재 무기 등급 : {tempStack.ItemGrade}";
+                    Debug.Log(tempText);
+                    OnWeaponSlotChanged?.Invoke();
+                }
+            }
         }
 
         for (int i = SlotLayout.QUICK_SLOT_START_INDEX; i < SlotLayout.TOTAL_SLOT; i++)
@@ -79,6 +91,21 @@ public class PlayerInventory : InventoryBase
         if(amount != startAmount) OnChanged?.Invoke();
         return amount;
     }
+
+    public float GetAttackValue()
+    {
+        ItemStack weaponStack = _itemStacks[SlotLayout.EQUIPMENT_SLOT_START_INDEX];
+        if (weaponStack.IsEmpty()) return 0;
+
+        if(ItemFactory.Create(weaponStack) is IWeapon weapon) return weapon.AttackValue;
+
+        return 0;
+    }
+
+    //public float GetArmorValue()
+    //{
+    //    
+    //}
     
     public override void TryMoveItem(int index)
     {
@@ -109,6 +136,10 @@ public class PlayerInventory : InventoryBase
         else
         {
             _itemStacks[index] = default;
+            if (index == SlotLayout.EQUIPMENT_SLOT_START_INDEX)
+            {
+                OnWeaponSlotChanged?.Invoke();
+            }
         }
         
         OnChanged?.Invoke();
