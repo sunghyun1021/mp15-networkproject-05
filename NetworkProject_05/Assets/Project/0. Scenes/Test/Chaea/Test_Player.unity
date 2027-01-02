@@ -2646,6 +2646,43 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1293715400}
   m_SourcePrefab: {fileID: 100100000, guid: 1c4851360ccc00342803df6ae357bbce, type: 3}
+--- !u!1 &916336548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 916336549}
+  m_Layer: 5
+  m_Name: ReloadUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &916336549
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 916336548}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2114729476}
+  - {fileID: 819114749}
+  m_Father: {fileID: 1594220135}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &950071033
 GameObject:
   m_ObjectHideFlags: 0
@@ -3879,8 +3916,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2114729476}
-  - {fileID: 819114749}
+  - {fileID: 916336549}
   m_Father: {fileID: 1850350506}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -3900,7 +3936,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18dbff38f15dd8841adb000f8262bbfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReloadUI
-  _reloadUI: {fileID: 0}
+  _reloadUI: {fileID: 916336548}
   _gaugeImage: {fileID: 520248305}
 --- !u!1 &1607644762
 GameObject:
@@ -5785,11 +5821,11 @@ RectTransform:
   m_Children:
   - {fileID: 1458901921}
   - {fileID: 520248304}
-  m_Father: {fileID: 1594220135}
+  m_Father: {fileID: 916336549}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -11.630493}
   m_SizeDelta: {x: 1181.1003, y: 169.1875}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &2126933015
@@ -5851,7 +5887,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1594220135}
+    m_TransformParent: {fileID: 916336549}
     m_Modifications:
     - target: {fileID: 1078275350960456630, guid: 0c78561e89d12c44c82bf658cd19b264, type: 3}
       propertyPath: m_Pivot.x

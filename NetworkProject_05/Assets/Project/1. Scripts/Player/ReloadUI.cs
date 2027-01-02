@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class ReloadUI : HUDBase
 {
+    [SerializeField] private GameObject _reloadUI;
     [SerializeField] private Image _gaugeImage;
     private PlayerAttack _attack;
     private float _initialGaugeSizeX;
@@ -33,6 +34,8 @@ public class ReloadUI : HUDBase
     {
         if (_attack == null || !_attack.IsReloading) return;
 
+        if (_reloadUI.activeSelf == false) _reloadUI.SetActive(true);
+
         _gaugeImage.rectTransform.sizeDelta = GetSizeDelta(_attack.ElapsedTime / _attack.ReloadTime);
     }
 
@@ -40,12 +43,12 @@ public class ReloadUI : HUDBase
     {
         _gaugeImage.rectTransform.sizeDelta = GetSizeDelta(0f);
 
-        gameObject.SetActive(true);
+        _reloadUI.SetActive(true);
     }
 
     private void Hide()
     {
-        gameObject.SetActive(false);
+        _reloadUI.SetActive(false);
     }
 
     private Vector2 GetSizeDelta(float rate)
