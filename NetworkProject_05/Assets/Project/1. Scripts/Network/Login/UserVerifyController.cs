@@ -109,6 +109,7 @@ public class UserVerifyController : MonoBehaviour
 
     private void UnbindAuthStateEvents()
     {
+        if (_auth == null) return;
         _auth.StateChanged -= OnAuthStateChanged;
     }
 }
