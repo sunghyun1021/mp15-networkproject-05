@@ -925,11 +925,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
-  cloudProjectId: 97f4e5c7-683d-471e-8a07-d6fd7172d920
+  cloudProjectId: 3d325025-4e69-44ae-a26c-b44ad0dd3922
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: NetworkProject_05
-  organizationId: sunghyun1021
+  projectName: cat-astrophe
+  organizationId: pkoj0328_unity
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}

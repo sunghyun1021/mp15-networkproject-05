@@ -4,17 +4,17 @@
             {
                 "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
                 "key": "tokenKey",
-                "value": "{\"m_Value\":\"p0GK6hXOw44fNCtdJQjnKMPDtVhB5Krd\"}"
+                "value": "{\"m_Value\":\"PqDx505e6F2TOJswqMsgvGfTTnczhhrj\"}"
             },
             {
                 "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
                 "key": "tokenIssuer",
-                "value": "{\"m_Value\":\"14569-netwo-35209\"}"
+                "value": "{\"m_Value\":\"14569-cat-a-71231\"}"
             },
             {
                 "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
                 "key": "server",
-                "value": "{\"m_Value\":\"https://unity.vivox.com/appconfig/14569-netwo-35209\"}"
+                "value": "{\"m_Value\":\"https://unity.vivox.com/appconfig/14569-cat-a-71231\"}"
             },
             {
                 "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
